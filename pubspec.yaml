@@ -1,5 +1,5 @@
 name: flutter_design_patterns
-description: Flutter Design Patterns Library
+description: مكتبة أنماط التصميم في Flutter — نسخة عربية مصرية
 
 publish_to: "none"
 
@@ -70,3 +70,8 @@ flutter:
     - family: RobotoMedium
       fonts:
         - asset: assets/fonts/Roboto-Medium.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
