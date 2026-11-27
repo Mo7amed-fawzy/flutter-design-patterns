@@ -1,138 +1,73 @@
 import 'package:flutter/material.dart';
 
-import '../../../../constants/constants.dart';
-import '../../../../data/models/design_pattern.dart';
 import '../../../../data/models/design_pattern_category.dart';
-import '../../../helpers/helpers.dart';
-import '../../../navigation/router.dart';
+import '../../../../themes.dart';
+import 'category_header.dart';
+import 'design_pattern_tile.dart';
 
-class MainMenuCard extends StatelessWidget {
-  const MainMenuCard({required this.category, required this.isDesktop});
+class MainMenuCard extends StatefulWidget {
+  const MainMenuCard({required this.category, required this.isDesktop, super.key});
 
   final DesignPatternCategory category;
   final bool isDesktop;
 
   @override
+  State<MainMenuCard> createState() => _MainMenuCardState();
+}
+
+class _MainMenuCardState extends State<MainMenuCard> {
+  bool _isExpanded = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-      margin: EdgeInsets.zero,
-      color: Color(category.color),
-      elevation: 8.0,
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: isDesktop
-            ? _CategoryPatternsScrollableView(category: category)
-            : _CategoryPatternsExpandableView(category: category),
+    final category = widget.category;
+    final color = Color(category.color);
+    final animationDuration = MediaQuery.maybeDisableAnimationsOf(context) ?? false
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [BoxShadow(color: appShadow, blurRadius: 18, offset: Offset(0, 8))],
       ),
-    );
-  }
-}
-
-class _CategoryPatternsScrollableView extends StatelessWidget {
-  const _CategoryPatternsScrollableView({required this.category});
-
-  final DesignPatternCategory category;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: LayoutConstants.paddingL, vertical: LayoutConstants.paddingM),
-          child: _CategoryTitle(title: category.title, itemsCount: category.patterns.length),
-        ),
-        Expanded(
-          child: ListView.separated(
-            itemBuilder: (context, index) {
-              return _DesignPatternTile(designPattern: category.patterns[index]);
-            },
-            itemCount: category.patterns.length,
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: LayoutConstants.spaceXS);
-            },
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _CategoryPatternsExpandableView extends StatelessWidget {
-  const _CategoryPatternsExpandableView({required this.category});
-
-  final DesignPatternCategory category;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExpansionTile(
-      tilePadding: const EdgeInsets.symmetric(horizontal: LayoutConstants.paddingL, vertical: LayoutConstants.paddingM),
-      iconColor: Colors.white,
-      collapsedIconColor: Colors.white,
-      title: _CategoryTitle(title: category.title, itemsCount: category.patterns.length),
-      children: category.patterns
-          .map<Widget>((designPattern) => _DesignPatternTile(designPattern: designPattern))
-          .toList()
-          .addBetween(const SizedBox(height: LayoutConstants.spaceXS)),
-    );
-  }
-}
-
-class _CategoryTitle extends StatelessWidget {
-  const _CategoryTitle({required this.title, required this.itemsCount});
-
-  final String title;
-  final int itemsCount;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 26.0, color: Colors.white),
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: LayoutConstants.spaceL),
-        Text(
-          itemsCount == 1 ? '$itemsCount pattern' : '$itemsCount patterns',
-          style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Colors.white),
-        ),
-      ],
-    );
-  }
-}
-
-class _DesignPatternTile extends StatelessWidget {
-  const _DesignPatternTile({required this.designPattern});
-
-  final DesignPattern designPattern;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      child: InkWell(
-        onTap: () => DesignPatternDetailsRoute(designPattern.id).go(context),
-        child: Padding(
-          padding: const EdgeInsets.only(
-            top: LayoutConstants.paddingM,
-            left: LayoutConstants.paddingL,
-            right: LayoutConstants.paddingL,
-          ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Card(
+          shape: const RoundedRectangleBorder(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(designPattern.title, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: LayoutConstants.spaceM),
-              Text(
-                designPattern.description,
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.justify,
+              CategoryHeader(
+                category: category,
+                isDesktop: widget.isDesktop,
+                isExpanded: _isExpanded,
+                onTap: () => setState(() => _isExpanded = !_isExpanded),
               ),
-              const SizedBox(height: LayoutConstants.spaceM),
+              if (widget.isDesktop)
+                Expanded(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    itemBuilder: (context, index) =>
+                        DesignPatternTile(designPattern: category.patterns[index], color: color),
+                    separatorBuilder: (context, index) => const Divider(height: 1, indent: 20, endIndent: 20),
+                    itemCount: category.patterns.length,
+                  ),
+                )
+              else
+                AnimatedSize(
+                  duration: animationDuration,
+                  curve: Curves.easeOut,
+                  child: _isExpanded
+                      ? Column(
+                          children: [
+                            const Divider(height: 1),
+                            for (final designPattern in category.patterns)
+                              DesignPatternTile(designPattern: designPattern, color: color),
+                          ],
+                        )
+                      : const SizedBox.shrink(),
+                ),
             ],
           ),
         ),
