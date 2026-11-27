@@ -12,10 +12,13 @@ class App extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'Flutter Design Patterns',
+      title: 'أنماط التصميم — النسخة المصرية',
       routerConfig: router,
       theme: lightTheme,
       debugShowCheckedModeBanner: false,
+      builder: (context, child) {
+        return Directionality(textDirection: TextDirection.rtl, child: child ?? const SizedBox.shrink());
+      },
     );
   }
 }

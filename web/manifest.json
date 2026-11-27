@@ -1,12 +1,14 @@
 {
-  "name": "Flutter Design Patterns",
-  "short_name": "Flutter Design Patterns",
+  "name": "أنماط التصميم — النسخة المصرية",
+  "short_name": "أنماط التصميم",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#ECECEC",
-  "theme_color": "#ECECEC",
-  "description": "A Flutter Design Patterns Library.",
-  "orientation": "portrait-primary",
+  "background_color": "#EEF2FF",
+  "theme_color": "#EEF2FF",
+  "description": "مكتبة أنماط التصميم في Flutter — شرح بسيط وأمثلة حقيقية باللهجة المصرية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "orientation": "any",
   "prefer_related_applications": false,
   "icons": [
     {

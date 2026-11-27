@@ -17,7 +17,7 @@ class MarkdownView extends ConsumerWidget {
     final markdown = ref.watch(markdownProvider(designPattern.id));
 
     return ScrollConfiguration(
-      behavior: const ScrollBehavior(),
+      behavior: const ScrollBehavior().copyWith(scrollbars: true),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(LayoutConstants.paddingL),
         child: Column(
@@ -33,13 +33,13 @@ class MarkdownView extends ConsumerWidget {
             const SizedBox(height: LayoutConstants.spaceL),
             markdown.when(
               data: (data) => RichMarkdownBody(data: data),
-              loading: () => Center(
+              loading: () => const Center(
                 child: CircularProgressIndicator(
-                  backgroundColor: lightBackgroundColor,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black.withValues(alpha: 0.65)),
+                  backgroundColor: appSoftSurface,
+                  valueColor: AlwaysStoppedAnimation<Color>(appPrimary),
                 ),
               ),
-              error: (_, _) => const Text('Oops, something went wrong...'),
+              error: (_, _) => const Text('آه، حصل حاجة غلط...'),
             ),
           ],
         ),

@@ -19,22 +19,30 @@ class MainMenuPage extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: ScrollConfiguration(
-          behavior: const ScrollBehavior(),
+          behavior: const ScrollBehavior().copyWith(scrollbars: true),
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(LayoutConstants.paddingL),
-            child: Column(
-              children: <Widget>[
-                const MainMenuHeader(),
-                const SizedBox(height: LayoutConstants.spaceXL),
-                designPatternCategories.when(
-                  data: (categories) => _MainMenuCardsListView(categories: categories),
-                  loading: () => CircularProgressIndicator(
-                    backgroundColor: lightBackgroundColor,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.black.withValues(alpha: 0.65)),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    children: <Widget>[
+                      const MainMenuHeader(),
+                      const SizedBox(height: LayoutConstants.spaceXL),
+                      designPatternCategories.when(
+                        data: (categories) => _MainMenuCardsListView(categories: categories),
+                        loading: () => const CircularProgressIndicator(
+                          backgroundColor: appSoftSurface,
+                          valueColor: AlwaysStoppedAnimation<Color>(appPrimary),
+                        ),
+                        error: (_, _) => const Text('آه، حصل حاجة غلط...'),
+                      ),
+                    ],
                   ),
-                  error: (_, _) => const Text('Oops, something went wrong...'),
                 ),
-              ],
+              ),
             ),
           ),
         ),
