@@ -1,54 +1,53 @@
-name: flutterdesignpatterns.com deployment
+name: أنماط التصميم — نشر على GitHub Pages
+
 on:
   push:
     branches: ["master"]
 
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Grant GITHUB_TOKEN the permissions required to deploy to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment, skipping runs queued between the run
-# in-progress and the latest queued one
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
   build:
-    name: 🔨 Build website
+    name: 🔨 بناء الموقع
     runs-on: ubuntu-latest
 
     steps:
-      - name: 🚚 Get latest code
+      - name: 🚚 جلب الكود
         uses: actions/checkout@v4
 
-      - name: 📦 Setup Flutter
+      - name: 📦 تجهيز Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
           cache: true
 
-      - name: 🔨 Build website
-        run: flutter build web --release --base-href "/"
+      - name: 🔨 بناء نسخة الويب
+        env:
+          BASE_HREF: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}/', github.event.repository.name) }}
+        run: flutter build web --release --base-href "$BASE_HREF"
 
-      - name: 🧭 Add SPA fallback for deep links
+      - name: 🧭 دعم الروابط المباشرة
         run: cp build/web/index.html build/web/404.html
 
-      - name: ⚙️ Setup Pages
+      - name: ⚙️ تجهيز Pages
         uses: actions/configure-pages@v5
 
-      - name: 📤 Upload artifact
+      - name: 📤 رفع الملفات
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./build/web
 
   deploy:
-    name: 🚀 Deploy to flutterdesignpatterns.com
+    name: 🚀 نشر الموقع
     needs: build
     runs-on: ubuntu-latest
 
@@ -57,6 +56,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: 🚀 Deploy to GitHub Pages
+      - name: 🚀 نشر على GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
