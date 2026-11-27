@@ -1,41 +1,37 @@
 [![flutterdesignpatterns.com deployment](https://github.com/mkobuolys/flutter-design-patterns/actions/workflows/main.yml/badge.svg)](https://github.com/mkobuolys/flutter-design-patterns/actions/workflows/main.yml)
 
-# Flutter Design Patterns
+# أنماط التصميم في Flutter — النسخة المصرية
 
-An open-source [OOP design patterns](https://en.wikipedia.org/wiki/Design_Patterns) application built with Dart and Flutter.
+تطبيق مفتوح المصدر بيشرح [أنماط التصميم في البرمجة الكائنية](https://en.wikipedia.org/wiki/Design_Patterns) بـ Dart و Flutter. النسخة دي مترجمة للعربية المصرية، بكلام بسيط وودود، مع ديزاين جديد واتجاه RTL.
 
-https://flutterdesignpatterns.com/
+المشروع الأصلي: https://flutterdesignpatterns.com/
 
-This application is an implementation part of the "Flutter Design Patterns" [article series](https://kazlauskas.dev/blog/flutter-design-patterns-0-introduction).
+التطبيق ده هو الجزء العملي من [سلسلة مقالات Flutter Design Patterns](https://kazlauskas.dev/blog/flutter-design-patterns-0-introduction) للمؤلف Mangirdas Kazlauskas — واحنا احتفظنا بحقه في المشروع الأصلي.
 
 <p float="left">
-	<img src="./images/home.png" alt="Home Page" width="250">
-	<img src="./images/creational.png" alt="Creational Design Patterns" width="250">
-	<img src="./images/structural.png" alt="Structural Design Patterns" width="250">
-	<img src="./images/behavioral.png" alt="Behavioral Design Patterns" width="250">
-    <img src="./images/markdown.png" alt="Design Pattern Markdown" width="250">
-	<img src="./images/flyweight.png" alt="Flyweight Design Pattern Example" width="250">
-	<img src="./images/command.png" alt="Command Design Pattern Example" width="250">
-	<img src="./images/iterator.png" alt="Iterator Design Pattern Example" width="250">
-	<img src="./images/prototype.png" alt="Prototype Design Pattern Example" width="250">
+	<img src="./images/home.png" alt="الصفحة الرئيسية" width="250">
+	<img src="./images/creational.png" alt="الأنماط الإنشائية" width="250">
+	<img src="./images/structural.png" alt="الأنماط الهيكلية" width="250">
+	<img src="./images/behavioral.png" alt="الأنماط السلوكية" width="250">
+    <img src="./images/markdown.png" alt="شرح الأنماط" width="250">
+	<img src="./images/flyweight.png" alt="مثال نمط الوزن الخفيف" width="250">
+	<img src="./images/command.png" alt="مثال نمط الأمر" width="250">
+	<img src="./images/iterator.png" alt="مثال نمط المكرر" width="250">
+	<img src="./images/prototype.png" alt="مثال نمط النساخ" width="250">
 </p>
 
-## Building
+## إزاي تشغّله؟
 
-You can follow these instructions to build the app and install it onto your device.
+لو أول مرة تستخدم Flutter، ابدأ بدليل [تثبيت Flutter](https://flutter.dev/setup/).
 
-### Prerequisites
-
-If you are new to Flutter, please first follow the [Flutter Setup](https://flutter.dev/setup/) guide.
-
-### Building and installing the Flutter Design Patterns app
+بعدين شغّل الأوامر دي:
 
 ```
-git clone https://github.com/mkobuolys/flutter-design-patterns.git
+git clone https://github.com/Mo7amed-fawzy/flutter-design-patterns.git
 cd flutter-design-patterns
 flutter pub get
 flutter pub run build_runner build --delete-conflicting-outputs
 flutter run
 ```
 
-The `flutter run` command both builds and installs the Flutter app to your device or emulator.
+أمر `flutter run` بيبني التطبيق وينصّبه على جهازك أو المحاكي.
