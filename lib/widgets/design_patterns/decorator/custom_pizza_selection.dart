@@ -17,7 +17,7 @@ class CustomPizzaSelection extends StatelessWidget {
       children: <Widget>[
         for (var i = 0; i < pizzaToppingsDataMap.length; i++)
           i == 0
-              ? _ChoiceChip(label: 'Pizza Base', selected: true, onSelected: (_) {})
+              ? _ChoiceChip(label: 'قاعدة البيتزا', selected: true, onSelected: (_) {})
               : _ChoiceChip(
                   label: pizzaToppingsDataMap[i]!.label,
                   selected: pizzaToppingsDataMap[i]!.selected,

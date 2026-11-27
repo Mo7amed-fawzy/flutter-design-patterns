@@ -2,10 +2,10 @@ import '../../ingredient.dart';
 
 class McChickenPatty extends Ingredient {
   McChickenPatty() {
-    name = 'McChicken Patty';
+    name = 'قطعة McChicken';
     allergens = [
-      'Wheat',
-      'Cooked in the same fryer that we use for Buttermilk Crispy Chicken which contains a milk allergen',
+      'قمح',
+      'مطبوخة في نفس الزيت اللي بنستخدمه لـ Buttermilk Crispy Chicken، وده بيحتوي على مسبب حساسية للبن',
     ];
   }
 }

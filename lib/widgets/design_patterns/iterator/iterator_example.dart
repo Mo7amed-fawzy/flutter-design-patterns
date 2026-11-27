@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/iterator/iterator.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'box.dart';
 import 'tree_collection_selection.dart';
@@ -86,16 +87,16 @@ class _IteratorExampleState extends State<IteratorExample> {
               alignment: WrapAlignment.center,
               children: <Widget>[
                 PlatformButton(
-                  materialColor: Colors.black,
+                  materialColor: appPrimary,
                   materialTextColor: Colors.white,
                   onPressed: _currentNodeIndex == 0 ? _traverseTree : null,
-                  text: 'Traverse',
+                  text: 'تصفّح',
                 ),
                 PlatformButton(
-                  materialColor: Colors.black,
+                  materialColor: appPrimary,
                   materialTextColor: Colors.white,
                   onPressed: _isTraversing || _currentNodeIndex == 0 ? null : _reset,
-                  text: 'Reset',
+                  text: 'إعادة ضبط',
                 ),
               ],
             ),

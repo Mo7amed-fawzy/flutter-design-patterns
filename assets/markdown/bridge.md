@@ -1,39 +1,39 @@
-## Class diagram
+## مخطط الكلاس
 
-![Bridge Class Diagram](resource:assets/images/bridge/bridge.png)
+![مخطط كلاس نمط الجسر](resource:assets/images/bridge/bridge.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Bridge** design pattern.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **الجسر**.
 
-![Bridge Implementation Class Diagram](resource:assets/images/bridge/bridge_implementation.png)
+![مخطط كلاس تنفيذ الجسر](resource:assets/images/bridge/bridge_implementation.png)
 
-The `EntityBase` is an abstract class which is used as a base class for all the entity classes. The class contains an `id` property and a named constructor `EntityBase.fromJson` to map the JSON object to the class field.
+`EntityBase` كلاس مجرّد بنستخدمه ككلاس أساسي لكل كلاسات الكيانات. الكلاس فيه خاصية `id` وconstructor باسم `EntityBase.fromJson` عشان يحوّل كائن JSON لحقل في الكلاس.
 
-`Customer` and `Order` are concrete entities which extend the abstract class `EntityBase`. `Customer` class contains `name` and `email` properties, `Customer.fromJson` named constructor to map the JSON object to class fields and a `toJson()` method to map class fields to the corresponding JSON map object. `Order` class contain `dishes` (a list of dishes of that order) and `total` fields, a named constructor `Order.fromJson` and a `toJson()` method respectively.
+`Customer` و`Order` كيانات ملموسة بتمدّد الكلاس المجرّد `EntityBase`. كلاس `Customer` فيه خاصيتين `name` و`email`، وconstructor باسم `Customer.fromJson` عشان يحوّل كائن JSON لحقول الكلاس، ودالة `toJson()` عشان تحوّل حقول الكلاس لكائن خريطة JSON مناظر. وكلاس `Order` فيه حقل `dishes` (ليستة الأطباق في الطلب) و`total`، مع constructor باسم `Order.fromJson` ودالة `toJson()`.
 
-`IRepository` defines a common interface for the repositories:
+`IRepository` بيعرّف واجهة مشتركة للمستودعات:
 
-- `getAll()` - returns all records from the repository;
-- `save()` - saves an entity of type `EntityBase` in the repository.
+- `getAll()` - بيرجّع كل السجلات من المستودع;
+- `save()` - بيحفظ كيان من نوع `EntityBase` في المستودع.
 
-`CustomersRepository` and `OrdersRepository` are concrete implementations of the `IRepository` interface. Also, these classes contain a storage property of type `IStorage` which is injected into the repository via the constructor.
+`CustomersRepository` و`OrdersRepository` هم تنفيذات ملموسة للواجهة `IRepository`. وكلاساتهم كمان فيها خاصية تخزين من نوع `IStorage` بتتحقن في المستودع عبر الـ constructor.
 
-`IStorage` defines a common interface for the storages:
+`IStorage` بيعرّف واجهة مشتركة للمخازن:
 
-- `getTitle()` - returns the title of the storage. The method is used in UI;
-- `fetchAll<T>()` - returns all the records of type `T` from the storage;
-- `store<T>()` - stores a record of type `T` in the storage.
+- `getTitle()` - بيرجّع عنوان المخزن. الدالة بتُستخدم في الواجهة;
+- `fetchAll<T>()` - بيرجّع كل السجلات من نوع `T` المخزّنة;
+- `store<T>()` - بيخزّن سجل من نوع `T`.
 
-`FileStorage` and `SqlStorage` are concrete implementations of the `IStorage` interface. Additionally, `FileStorage` class uses the `JsonHelper` class and its static methods to serialise/deserialise JSON objects.
+`FileStorage` و`SqlStorage` هم تنفيذات ملموسة للواجهة `IStorage`. وكمان كلاس `FileStorage` بيستخدم كلاس `JsonHelper` ودواله الساكنة عشان يتسلسل/يفك تسلسل كائنات JSON.
 
-`BridgeExample` initialises and contains both - customer and order - repositories which are used to retrieve the corresponding data. Additionally, the storage type of these repositories could be changed between the `FileStorage` and `SqlStorage` separately and at the run-time.
+`BridgeExample` بيهيّئ ويحتوي على المستودعين (العميل والطلب) اللي بيتستخدموا لجلب البيانات المناظرة. وكمان نوع التخزين بتاع كل مستودع يتغيّر لوحده بين `FileStorage` و`SqlStorage` في وقت التشغيل.
 
 ### EntityBase
 
-An abstract class that stores the id field and is extended by all of the entity classes.
+كلاس مجرّد بيخزّن حقل الـ id وكل كلاسات الكيانات بتمدّده.
 
 ```dart
 abstract class EntityBase {
@@ -47,7 +47,7 @@ abstract class EntityBase {
 
 ### Customer
 
-A simple class to store information about the customer: its name and email. Also, the constructor generates random values when initialising the Customer object.
+كلاس بسيط لتخزين معلومات العميل: اسمه وإيميله. وكمان الـ constructor بيولّد قيم عشوائية لما كائن Customer يتهيّئ.
 
 ```dart
 class Customer extends EntityBase {
@@ -73,7 +73,7 @@ class Customer extends EntityBase {
 
 ### Order
 
-A simple class to store information about the order: a list of dishes it contains and the total price of the order. Also, the constructor generates random values when initialising the Order object.
+كلاس بسيط لتخزين معلومات الطلب: ليستة الأطباق اللي فيه والسعر الإجمالي. وكمان الـ constructor بيولّد قيم عشوائية لما كائن Order يتهيّئ.
 
 ```dart
 class Order extends EntityBase {
@@ -102,7 +102,7 @@ class Order extends EntityBase {
 
 ### JsonHelper
 
-A helper classes used by the `FileStorage` to serialise objects of type `EntityBase` to JSON objects and deserialize them from the JSON string.
+كلاس مساعد بتستخدمه `FileStorage` عشان تحوّل كائنات من نوع `EntityBase` إلى كائنات JSON وتفكّهم من نص JSON.
 
 ```dart
 class JsonHelper {
@@ -126,7 +126,7 @@ class JsonHelper {
 
 ### IRepository
 
-An interface that defines methods to be implemented by the derived repository classes.
+واجهة بعرّف دوال لازم كلاسات المستودعات المشتقة تنفّذها.
 
 ```dart
 abstract interface class IRepository {
@@ -135,9 +135,9 @@ abstract interface class IRepository {
 }
 ```
 
-### Concrete repositories
+### المستودعات الملموسة
 
-- `CustomersRepository` - a specific implementation of the `IRepository` interface to store customers' data.
+- `CustomersRepository` - تنفيذ محدد للواجهة `IRepository` لتخزين بيانات العملاء.
 
 ```dart
 class CustomersRepository implements IRepository {
@@ -155,7 +155,7 @@ class CustomersRepository implements IRepository {
 }
 ```
 
-- `OrdersRepository` - a specific implementation of the `IRepository` interface to store orders' data.
+- `OrdersRepository` - تنفيذ محدد للواجهة `IRepository` لتخزين بيانات الطلبات.
 
 ```dart
 class OrdersRepository implements IRepository {
@@ -175,7 +175,7 @@ class OrdersRepository implements IRepository {
 
 ### IStorage
 
-An interface that defines methods to be implemented by the derived storage classes.
+واجهة بعرّف دوال لازم كلاسات التخزين المشتقة تنفّذها.
 
 ```dart
 abstract interface class IStorage {
@@ -185,9 +185,9 @@ abstract interface class IStorage {
 }
 ```
 
-### Concrete storages
+### المخازن الملموسة
 
-- `FileStorage` - a specific implementation of the `IStorage` interface to store an object in the storage as a file - this behaviour is mocked by storing an object as a JSON string.
+- `FileStorage` - تنفيذ محدد للواجهة `IStorage` عشان يخزّن كائن كملف — والسلوك ده متقلَّد بتخزين الكائن كنص JSON.
 
 ```dart
 class FileStorage implements IStorage {
@@ -214,7 +214,7 @@ class FileStorage implements IStorage {
 }
 ```
 
-- `SqlStorage` - a specific implementation of the `IStorage` interface to store an object in the storage as an entity - this behaviour is mocked by using the Map data structure and appending entities of the same type to the list.
+- `SqlStorage` - تنفيذ محدد للواجهة `IStorage` عشان يخزّن كائن ككيان — والسلوك ده متقلَّد باستخدام بنية بيانات Map وإضافة كيانات من نفس النوع لليستة.
 
 ```dart
 class SqlStorage implements IStorage {
@@ -236,11 +236,11 @@ class SqlStorage implements IStorage {
 }
 ```
 
-### Example
+### المثال
 
-`BridgeExample` contains a list of storages - instances of `SqlStorage` and `FileStorage` classes. Also, it initialises `Customer` and `Order` repositories. In the repositories the concrete type of storage could be interchanged by triggering the `onSelectedCustomerStorageIndexChanged()` for the `CustomersRepository` and `onSelectedOrderStorageIndexChanged()` for the `OrdersRepository` respectively.
+`BridgeExample` فيه ليستة مخازن — نسخ من `SqlStorage` و`FileStorage`. وكمان بيهيّئ مستودعات `Customer` و`Order`. في المستودعات تقدر تبدّل نوع التخزين الملموس بتحريك `onSelectedCustomerStorageIndexChanged()` لـ `CustomersRepository` و`onSelectedOrderStorageIndexChanged()` لـ `OrdersRepository`.
 
-The concrete repository does not care about the specific type of storage it uses as long as the storage implements the IStorage interface and all of its methods. As a result, the abstraction (repository) is separated from the implementor (storage) - the concrete implementation of the storage could be changed for the repository at run-time, the repository does not depend on its implementation details.
+المستودع الملموس مش مهتم بنوع التخزين اللي بيستخدمه طول ما التخزين بينفّذ واجهة IStorage وكل دوالها. يعني التجريد (المستودع) منفصل عن المنفِّذ (التخزين) — تقدر تغيّر التنفيذ الملموس للتخزين عند المستودع في وقت التشغيل، والمستودع مش تابع لتفاصيل تنفيذه.
 
 ```dart
 class BridgeExample extends StatefulWidget {

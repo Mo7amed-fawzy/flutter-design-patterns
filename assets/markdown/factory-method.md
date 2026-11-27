@@ -1,30 +1,30 @@
-## Class diagram
+## مخطط الكلاس
 
-![Factory Method Class Diagram](resource:assets/images/factory_method/factory_method.png)
+![مخطط كلاس طريقة المصنع](resource:assets/images/factory_method/factory_method.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Factory Method** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **طريقة المصنع**.
 
-![Factory Method Implementation Class Diagram](resource:assets/images/factory_method/factory_method_implementation.png)
+![مخطط تنفيذ كلاس طريقة المصنع](resource:assets/images/factory_method/factory_method_implementation.png)
 
-`CustomDialog` is an abstract class that is used as a base class for all the specific alert dialogs:
+`CustomDialog` كلاس مجرّد بيستخدم كأساس لكل نوافذ التنبيه المحددة:
 
-- `getTitle()` - an abstract method which returns the title of the alert dialog. Used in the UI;
-- `create()` - an abstract method which returns the specific implementation (UI component/widget) of the alert dialog;
-- `show()` - calls the `create()` method to build (create) the alert dialog and show it in the UI.
+- `getTitle()` - ميثود مجرّد بترجّع عنوان نافذة التنبيه. بتتستخدم في الـ UI؛
+- `create()` - ميثود مجرّد بترجّع التنفيذ المحدد (مكوّن/ويدجت الـ UI) لنافذة التنبيه؛
+- `show()` - بتستدعي الميثود `create()` عشان تبني (تنشئ) نافذة التنبيه وتعرضها في الـ UI.
 
-`AndroidAlertDialog` and `IosAlertDialog` are concrete classes which extend the `CustomDialog` class and implement its abstract methods. `AndroidAlertDialog` creates a Material style alert dialog of type `AlertDialog` while the `IosAlertDialog` creates a Cupertino style alert dialog of type `CupertinoAlertDialog`.
+`AndroidAlertDialog` و`IosAlertDialog` كلاسات ملموسة بترث من `CustomDialog` وبتنفّذ الدوالات المجردة بتاعته. `AndroidAlertDialog` بينشئ نافذة تنبيه بستايل Material من نوع `AlertDialog`، أما `IosAlertDialog` بينشئ نافذة تنبيه بستايل Cupertino من نوع `CupertinoAlertDialog`.
 
-`Widget`, `CupertinoAlertDialog` and `AlertDialog` are already implemented classes (widgets) of the Flutter library.
+`Widget` و`CupertinoAlertDialog` و`AlertDialog` كلاسات (ويدجتات) جاهزة أصلاً في مكتبة Flutter.
 
-`FactoryMethodExample` contains the `CustomDialog` class to show the specific alert dialog of that type using the `show()` method.
+`FactoryMethodExample` بيحتوي على كلاس `CustomDialog` عشان يعرض نافذة التنبيه المحددة من النوع ده باستخدام ميثود `show()`.
 
 ### CustomDialog
 
-An abstract class for showing custom dialogs. `CustomDialog` class implements the main logic to show the dialog (`show()` method). For the dialog creation itself, only the header of `create()` method is provided and every specific class extending the `CustomDialog` should implement it by returning a custom `Widget` object of that particular alert dialog.
+كلاس مجرّد لعرض نوافذ تنبيه مخصّصة. كلاس `CustomDialog` بينفّذ المنطق الأساسي لعرض النافذة (ميثود `show()`). أما إنشاء النافذة نفسه، فالميثود `create()` موجود كتوقيع بس، وكل كلاس ملموس بيرث من `CustomDialog` لازم ينفّذه ويرجّع كائن `Widget` مخصّص لنافذة التنبيه دي.
 
 ```dart
 abstract class CustomDialog {
@@ -41,9 +41,9 @@ abstract class CustomDialog {
 }
 ```
 
-### Alert dialogs
+### نوافذ التنبيه
 
-- `AndroidAlertDialog` - a concrete alert dialog class that extends the `CustomDialog` and implements the `create()` method by using the Material `AlertDialog` widget.
+- `AndroidAlertDialog` - كلاس تنبيه ملموس بيرث من `CustomDialog` وينفّذ ميثود `create()` باستخدام ويدجت `AlertDialog` بتاع Material.
 
 ```dart
 class AndroidAlertDialog extends CustomDialog {
@@ -68,7 +68,7 @@ class AndroidAlertDialog extends CustomDialog {
 }
 ```
 
-- `IosAlertDialog` - a concrete alert dialog class that extends the `CustomDialog` and implements the `create()` method by using the Cupertino (iOS) `CupertinoAlertDialog` widget.
+- `IosAlertDialog` - كلاس تنبيه ملموس بيرث من `CustomDialog` وينفّذ ميثود `create()` باستخدام ويدجت `CupertinoAlertDialog` بتاع Cupertino (iOS).
 
 ```dart
 class IosAlertDialog extends CustomDialog {
@@ -93,10 +93,10 @@ class IosAlertDialog extends CustomDialog {
 }
 ```
 
-### Example
+### مثال
 
-`FactoryMethodExample` contains a list of `CustomDialog` objects. After selecting the specific dialog from the list and triggering the `showCustomDialog()` method, a selected dialog is shown by calling the `show()` method on it.
-As you can see in the `showCustomDialog()` method, it does not care about the specific implementation of the alert dialog as long as it extends the `CustomDialog` class and provides the `show()` method. Also, the implementation of the dialog widget is encapsulated and defined in a separate factory method (inside the specific implementation of `CustomDialog` class - `create()` method). Hence, the UI logic is not tightly coupled to any specific alert dialog class which implementation details could be changed independently without affecting the implementation of the UI itself.
+`FactoryMethodExample` بيحتوي على قائمة بكائنات `CustomDialog`. بعد ما نختار النافذة المحددة من القائمة ونستدعي ميثود `showCustomDialog()`، النافذة المختارة بتتعرض باستدعاء ميثود `show()` عليها.
+زي ما تشوف في ميثود `showCustomDialog()`، هي مش مهمّها التنفيذ المحدد لنافذة التنبيه طالما إنها بترث من كلاس `CustomDialog` وبتدّي ميثود `show()`. كمان تنفيذ ويدجت النافذة متغلف ومعرّف في ميثود مصنع منفصلة (جوه التنفيذ المحدد لكلاس `CustomDialog` - ميثود `create()`). فمنطق الـ UI مش مرتبط بقوة بأي كلاس تنبيه معيّن، وتفاصيل تنفيذه ممكن تتغيّر بشكل مستقل من غير ما تأثّر على تنفيذ الـ UI نفسه.
 
 ```dart
 class FactoryMethodExample extends StatefulWidget {

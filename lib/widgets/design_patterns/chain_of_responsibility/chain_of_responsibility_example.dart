@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/chain_of_responsibility/chain_of_responsibility.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'log_messages_column.dart';
 
@@ -42,22 +43,22 @@ class _ChainOfResponsibilityExampleState extends State<ChainOfResponsibilityExam
         child: Column(
           children: <Widget>[
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: () => logger.logDebug(randomLog),
-              text: 'Log debug',
+              text: 'سجّل رسالة تصحيح',
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: () => logger.logInfo(randomLog),
-              text: 'Log info',
+              text: 'سجّل رسالة معلومة',
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: () => logger.logError(randomLog),
-              text: 'Log error',
+              text: 'سجّل رسالة خطأ',
             ),
             const Divider(),
             Row(

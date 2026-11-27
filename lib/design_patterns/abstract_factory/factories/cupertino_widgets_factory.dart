@@ -10,7 +10,7 @@ class CupertinoWidgetsFactory implements IWidgetsFactory {
   const CupertinoWidgetsFactory();
 
   @override
-  String getTitle() => 'iOS widgets';
+  String getTitle() => 'ويدجتس iOS';
 
   @override
   IActivityIndicator createActivityIndicator() => const IosActivityIndicator();

@@ -4,7 +4,7 @@ class Sauce extends PizzaDecorator {
   const Sauce(super.pizza);
 
   @override
-  String getDescription() => '${pizza.getDescription()}\n- Sauce';
+  String getDescription() => '${pizza.getDescription()}\n- صوص';
 
   @override
   double getPrice() => pizza.getPrice() + 0.3;

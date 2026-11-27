@@ -7,7 +7,7 @@ class XmlVisitor implements IVisitor {
   const XmlVisitor();
 
   @override
-  String getTitle() => 'Export as XML';
+  String getTitle() => 'تصدير كـ XML';
 
   @override
   String visitAudioFile(AudioFile file) {

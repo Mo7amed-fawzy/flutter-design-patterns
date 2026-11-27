@@ -15,11 +15,11 @@ class CustomerDetailsColumn extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        CustomerInfoGroup(label: 'E-mail', text: customerDetails.email),
+        CustomerInfoGroup(label: 'البريد الإلكتروني', text: customerDetails.email),
         const SizedBox(height: LayoutConstants.spaceL),
-        CustomerInfoGroup(label: 'Position', text: customerDetails.position),
+        CustomerInfoGroup(label: 'الوظيفة', text: customerDetails.position),
         const SizedBox(height: LayoutConstants.spaceL),
-        CustomerInfoGroup(label: 'Hobby', text: customerDetails.hobby),
+        CustomerInfoGroup(label: 'الهواية', text: customerDetails.hobby),
       ],
     );
   }

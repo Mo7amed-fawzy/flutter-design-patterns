@@ -6,14 +6,14 @@ class AndroidAlertDialog extends CustomDialog {
   const AndroidAlertDialog();
 
   @override
-  String getTitle() => 'Android Alert Dialog';
+  String getTitle() => 'مربع حوار تنبيه Android';
 
   @override
   Widget create(BuildContext context) {
     return AlertDialog(
       title: Text(getTitle()),
-      content: const Text('This is the material-style alert dialog!'),
-      actions: <Widget>[TextButton(onPressed: Navigator.of(context).pop, child: const Text('Close'))],
+      content: const Text('ده مربع حوار بطراز Material!'),
+      actions: <Widget>[TextButton(onPressed: Navigator.of(context).pop, child: const Text('إغلاق'))],
     );
   }
 }

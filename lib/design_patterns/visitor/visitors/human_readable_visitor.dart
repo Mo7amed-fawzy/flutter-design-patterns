@@ -7,15 +7,15 @@ class HumanReadableVisitor implements IVisitor {
   const HumanReadableVisitor();
 
   @override
-  String getTitle() => 'Export as text';
+  String getTitle() => 'تصدير كنص';
 
   @override
   String visitAudioFile(AudioFile file) {
     final fileInfo = <String, String>{
-      'Type': 'Audio',
-      'Album': file.albumTitle,
-      'Extension': file.fileExtension,
-      'Size': FileSizeConverter.bytesToString(file.getSize()),
+      'النوع': 'صوت',
+      'الألبوم': file.albumTitle,
+      'الامتداد': file.fileExtension,
+      'الحجم': FileSizeConverter.bytesToString(file.getSize()),
     };
 
     return _formatFile(file.title, fileInfo);
@@ -35,10 +35,10 @@ class HumanReadableVisitor implements IVisitor {
   @override
   String visitImageFile(ImageFile file) {
     final fileInfo = <String, String>{
-      'Type': 'Image',
-      'Resolution': file.resolution,
-      'Extension': file.fileExtension,
-      'Size': FileSizeConverter.bytesToString(file.getSize()),
+      'النوع': 'صورة',
+      'الدقة': file.resolution,
+      'الامتداد': file.fileExtension,
+      'الحجم': FileSizeConverter.bytesToString(file.getSize()),
     };
 
     return _formatFile(file.title, fileInfo);
@@ -49,10 +49,10 @@ class HumanReadableVisitor implements IVisitor {
     final fileContentPreview = file.content.length > 30 ? '${file.content.substring(0, 30)}...' : file.content;
 
     final fileInfo = <String, String>{
-      'Type': 'Text',
-      'Preview': fileContentPreview,
-      'Extension': file.fileExtension,
-      'Size': FileSizeConverter.bytesToString(file.getSize()),
+      'النوع': 'نص',
+      'معاينة': fileContentPreview,
+      'الامتداد': file.fileExtension,
+      'الحجم': FileSizeConverter.bytesToString(file.getSize()),
     };
 
     return _formatFile(file.title, fileInfo);
@@ -61,10 +61,10 @@ class HumanReadableVisitor implements IVisitor {
   @override
   String visitVideoFile(VideoFile file) {
     final fileInfo = <String, String>{
-      'Type': 'Video',
-      'Directed by': file.directedBy,
-      'Extension': file.fileExtension,
-      'Size': FileSizeConverter.bytesToString(file.getSize()),
+      'النوع': 'فيديو',
+      'المخرج': file.directedBy,
+      'الامتداد': file.fileExtension,
+      'الحجم': FileSizeConverter.bytesToString(file.getSize()),
     };
 
     return _formatFile(file.title, fileInfo);

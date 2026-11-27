@@ -12,9 +12,9 @@ class CommandHistoryColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text('Command history:', style: Theme.of(context).textTheme.titleLarge),
+        Text('سجل الأوامر:', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: LayoutConstants.spaceS),
-        if (commandList.isEmpty) const Text('Command history is empty.'),
+        if (commandList.isEmpty) const Text('سجل الأوامر فاضي.'),
         for (final (i, command) in commandList.indexed) Text('${i + 1}. $command'),
       ],
     );

@@ -31,7 +31,7 @@ class PlatformButton extends StatelessWidget {
               child: Text(text, textAlign: TextAlign.center),
             )
           : CupertinoButton(
-              color: Colors.black,
+              color: materialColor,
               onPressed: onPressed,
               child: Text(text, textAlign: TextAlign.center),
             ),

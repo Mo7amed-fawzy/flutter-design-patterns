@@ -19,10 +19,10 @@ class CustomersDatatable extends StatelessWidget {
         dataRowMinHeight: LayoutConstants.spaceXL,
         columns: const <DataColumn>[
           DataColumn(
-            label: Text('Name', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الاسم', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
           ),
           DataColumn(
-            label: Text('E-mail', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('البريد الإلكتروني', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
           ),
         ],
         rows: <DataRow>[

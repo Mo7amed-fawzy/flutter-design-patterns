@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/bridge/bridge.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'data_tables/customers_data_table.dart';
 import 'data_tables/orders_data_table.dart';
@@ -78,39 +79,39 @@ class _BridgeExampleState extends State<BridgeExample> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(children: <Widget>[Text('Select customers storage:', style: Theme.of(context).textTheme.titleLarge)]),
+            Row(children: <Widget>[Text('اختار مكان تخزين العملاء:', style: Theme.of(context).textTheme.titleLarge)]),
             StorageSelection(
               storages: _storages,
               selectedIndex: _selectedCustomerStorageIndex,
               onChanged: _onSelectedCustomerStorageIndexChanged,
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _addCustomer,
-              text: 'Add',
+              text: 'أضف',
             ),
             if (_customers.isNotEmpty)
               CustomersDatatable(customers: _customers)
             else
-              Text('0 customers found', style: Theme.of(context).textTheme.titleSmall),
+              Text('مفيش عملاء', style: Theme.of(context).textTheme.titleSmall),
             const Divider(),
-            Row(children: <Widget>[Text('Select orders storage:', style: Theme.of(context).textTheme.titleLarge)]),
+            Row(children: <Widget>[Text('اختار مكان تخزين الطلبات:', style: Theme.of(context).textTheme.titleLarge)]),
             StorageSelection(
               storages: _storages,
               selectedIndex: _selectedOrderStorageIndex,
               onChanged: _onSelectedOrderStorageIndexChanged,
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _addOrder,
-              text: 'Add',
+              text: 'أضف',
             ),
             if (_orders.isNotEmpty)
               OrdersDatatable(orders: _orders)
             else
-              Text('0 orders found', style: Theme.of(context).textTheme.titleSmall),
+              Text('مفيش طلبات', style: Theme.of(context).textTheme.titleSmall),
           ],
         ),
       ),

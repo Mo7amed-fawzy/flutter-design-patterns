@@ -6,7 +6,7 @@ class FileStorage implements IStorage {
   final Map<Type, List<String>> fileStorage = {};
 
   @override
-  String getTitle() => 'File Storage';
+  String getTitle() => 'تخزين في ملفات';
 
   @override
   List<T> fetchAll<T extends EntityBase>() {

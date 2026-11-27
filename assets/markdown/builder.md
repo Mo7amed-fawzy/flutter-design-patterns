@@ -1,44 +1,44 @@
-## Class diagram
+## مخطط الكلاس
 
-![Builder Class Diagram](resource:assets/images/builder/builder.png)
+![مخطط كلاس نمط الباني](resource:assets/images/builder/builder.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of **Builder** design pattern.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **الباني**.
 
-![Builder Implementation Class Diagram](resource:assets/images/builder/builder_implementation.png)
+![مخطط كلاس تنفيذ الباني](resource:assets/images/builder/builder_implementation.png)
 
-The `Ingredient` is an abstract class that is used as a base class for all the ingredient classes. The class contains `allergens` and `name` properties as well as `getAllergens()` and `getName()` methods to return values of these properties.
+`Ingredient` كلاس مجرّد بنستخدمه كأساس لكل كلاسات المكوّنات. الكلاس فيه خاصيتين `allergens` و`name`، ودوال `getAllergens()` و`getName()` لرجوع قيمهم.
 
-There are a lot of concrete ingredient classes: `BigMacBun`, `RegularBun`, `BeefPatty`, `McChickenPatty`, `BigMacSauce`, `Ketchup`, `Mayonnaise`, `Mustard`, `Onions`, `PickleSlices`, `ShreddedLettuce`, `Cheese` and `GrillSeasoning`. All of these classes represent a specific ingredient of a burger and contains a default constructor to set the `allergens` and `name` property values of the base class.
+فيه كلاسات مكوّنات ملموسة كتير: `BigMacBun`، `RegularBun`، `BeefPatty`، `McChickenPatty`، `BigMacSauce`، `Ketchup`، `Mayonnaise`، `Mustard`، `Onions`، `PickleSlices`، `ShreddedLettuce`، `Cheese` و`GrillSeasoning`. كلهم بيمثّلوا مكوّن معيّن في البرجر وفيه constructor افتراضي بيضبط قيم `allergens` و`name` في الكلاس الأساسي.
 
-`Burger` is a simple class representing the product of a builder. It contains `ingredients` list and `price` property to store the corresponding values. Also, the class contains several methods:
+`Burger` كلاس بسيط بيمثّل ناتج الباني. فيه ليستة `ingredients` وخاصية `price` لتخزين القيم المناظرة. وكمان فيه دوال كتير:
 
-- `addIngredient()` - adds an ingredient to the burger;
-- `getFormattedIngredients()` - returns a formatted ingredients' list of a burger (separated by commas);
-- `getFormattedAllergens()` - returns a formatted allergens' list of a burger (separated by commas);
-- `getFormattedPrice()` - returns a formatted price of a burger;
-- `setPrice()` - sets the price for the burger.
+- `addIngredient()` - بيضيف مكوّن للبرجر;
+- `getFormattedIngredients()` - بيرجّع ليستة مكوّنات البرجر بصيغة منظّمة (مفصولة بفواصل);
+- `getFormattedAllergens()` - بيرجّع ليستة مسببات الحساسية في البرجر بصيغة منظّمة (مفصولة بفواصل);
+- `getFormattedPrice()` - بيرجّع سعر البرجر بصيغة منظّمة;
+- `setPrice()` - بيضبط سعر البرجر.
 
-`BurgerBuilderBase` is an abstract class that is used as a base class for all the burger builder classes. It contains `burger` and `price` properties to store the final product - burger - and its price correspondingly. Additionally, the class stores some methods with default implementation:
+`BurgerBuilderBase` كلاس مجرّد بنستخدمه كأساس لكل كلاسات باني البرجر. فيه خاصيتين `burger` و`price` لتخزين الناتج النهائي (البرجر) وسعره. وكمان فيه دوال بتنفيذ افتراضي:
 
-- `createBurger()` - initialises a `Burger` class object;
-- `getBurger()` - returns the built burger result;
-- `setBurgerPrice()` - sets the price for the burger object.
+- `createBurger()` - بيهيّئ كائن من كلاس `Burger`;
+- `getBurger()` - بيرجّع نتيجة البرجر اللي اتبنى;
+- `setBurgerPrice()` - بيضبط سعر كائن البرجر.
 
-`BurgerBuilderBase` also contain several abstract methods which must be implemented in the specific implementation classes of the burger builder: `addBuns()`, `addCheese()`, `addPatties()`, `addSauces()`, `addSeasoning()` and `addVegetables()`.
+`BurgerBuilderBase` كمان فيه دوال مجرّدة لازم تتنفّذ في كلاسات باني البرجر المحددة: `addBuns()`، `addCheese()`، `addPatties()`، `addSauces()`، `addSeasoning()` و`addVegetables()`.
 
-`BigMacBuilder`, `CheeseburgerBuilder`, `HamburgerBuilder` and `McChickenBuilder` are concrete builder classes that extend the abstract class `BurgerBuilderBase` and implement its abstract methods.
+`BigMacBuilder` و`CheeseburgerBuilder` و`HamburgerBuilder` و`McChickenBuilder` هم بانيات ملموسة بتمدّد الكلاس المجرّد `BurgerBuilderBase` وتنفّذ دواله المجرّدة.
 
-`BurgerMaker` is director class that manages the burger's build process. It contains a specific builder implementation as a `burgerBuilder` property, `prepareBurger()` method to build the burger and a `getBurger()` method to return it. Also, the builder's implementation could be changed using the `changeBurgerBuilder()` method.
+`BurgerMaker` هو كلاس المدير اللي بيدير عملية بناء البرجر. فيه تنفيذ محدد للباني كخاصية `burgerBuilder`، ودالة `prepareBurger()` لبناء البرجر، ودالة `getBurger()` لرجوعه. وكمان تقدر تغيّر تنفيذ الباني بدالة `changeBurgerBuilder()`.
 
-`BuilderExample` initialises and contains the `BurgerMaker` class. Also, it references all the specific burger builders which could be changed at run-time using the UI dropdown selection.
+`BuilderExample` بيهيّئ ويحتوي على كلاس `BurgerMaker`. وكمان بيشير لكل بانيات البرجر المحددة اللي تتغيّر في وقت التشغيل باختيار من القائمة في الواجهة.
 
 ### Ingredient
 
-An abstract class that stores the `allergens`, `name` fields and is extended by all of the ingredient classes.
+كلاس مجرّد بيخزّن حقلَي `allergens` و`name` وكل كلاسات المكوّنات بتمدّده.
 
 ```dart
 abstract class Ingredient {
@@ -53,9 +53,9 @@ abstract class Ingredient {
 }
 ```
 
-### Concrete ingredients
+### المكوّنات الملموسة
 
-All of these classes represent a specific ingredient by extending the `Ingredient` class and specifying an allergens' list as well as the name value.
+كلهم بيمثّلوا مكوّن معيّن بتمديد كلاس `Ingredient` وتحديد ليستة مسببات الحساسية وقيمة الاسم.
 
 ```dart
 class BigMacBun extends Ingredient {
@@ -179,7 +179,7 @@ class GrillSeasoning extends Ingredient {
 
 ### Burger
 
-A simple class to store information about the burger: its price and a list of ingredients it contains. Also, class methods, such as `getFormattedIngredients()`, `getFormattedAllergens()` and `getFormattedPrice()`, returns these values in human-readable format.
+كلاس بسيط لتخزين معلومات البرجر: سعره وليستة المكوّنات اللي فيه. ودوال الكلاس زي `getFormattedIngredients()` و`getFormattedAllergens()` و`getFormattedPrice()` بترجّع القيم دي بصيغة سهلة القراءة.
 
 ```dart
 class Burger {
@@ -203,7 +203,7 @@ class Burger {
 
 ### BurgerBuilderBase
 
-An abstract class that stores `burger` and `price` properties, defines some default methods to create/return the burger object and set its price. Also, the class defines several abstract methods which must be implemented by the derived burger builder classes.
+كلاس مجرّد بيخزّن خاصيتَي `burger` و`price`، ويعرّف دوال افتراضية لخلق/رجوع كائن البرجر وضبط سعره. وكمان الكلاس بيعرّف دوال مجرّدة لازم كلاسات باني البرجر المشتقة تنفّذها.
 
 ```dart
 abstract class BurgerBuilderBase {
@@ -227,9 +227,9 @@ abstract class BurgerBuilderBase {
 }
 ```
 
-### Concrete builders
+### البانّون الملموسون
 
-- `BigMacBuilder` - builds a Big Mac using the following ingredients: `BigMacBun`, `Cheese`, `BeefPatty`, `BigMacSauce`, `GrillSeasoning`, `Onions`, `PickleSlices` and `ShreddedLettuce`.
+- `BigMacBuilder` - بيبني Big Mac بالمكوّنات دي: `BigMacBun`، `Cheese`، `BeefPatty`، `BigMacSauce`، `GrillSeasoning`، `Onions`، `PickleSlices` و`ShreddedLettuce`.
 
 ```dart
 class BigMacBuilder extends BurgerBuilderBase {
@@ -271,7 +271,7 @@ class BigMacBuilder extends BurgerBuilderBase {
 }
 ```
 
-- `CheeseburgerBuilder` - builds a cheeseburger using the following ingredients: `RegularBun`, `Cheese`, `BeefPatty`, `Ketchup`, `Mustard`, `GrillSeasoning`, `Onions` and `PickleSlices`.
+- `CheeseburgerBuilder` - بيبني تشيز برجر بالمكوّنات دي: `RegularBun`، `Cheese`، `BeefPatty`، `Ketchup`، `Mustard`، `GrillSeasoning`، `Onions` و`PickleSlices`.
 
 ```dart
 class CheeseburgerBuilder extends BurgerBuilderBase {
@@ -313,7 +313,7 @@ class CheeseburgerBuilder extends BurgerBuilderBase {
 }
 ```
 
-- `HamburgerBuilder` - builds a cheeseburger using the following ingredients: `RegularBun`, `BeefPatty`, `Ketchup`, `Mustard`, `GrillSeasoning`, `Onions` and `PickleSlices`. `AddCheese()` method is not relevant for this builder, hence the implementation is not provided (skipped).
+- `HamburgerBuilder` - بيبني تشيز برجر بالمكوّنات دي: `RegularBun`، `BeefPatty`، `Ketchup`، `Mustard`، `GrillSeasoning`، `Onions` و`PickleSlices`. دالة `AddCheese()` مش متناسبة مع الباني ده، علشان كده التنفيذ مش متوفر (اتتخطى).
 
 ```dart
 class HamburgerBuilder extends BurgerBuilderBase {
@@ -355,7 +355,7 @@ class HamburgerBuilder extends BurgerBuilderBase {
 }
 ```
 
-- `McChickenBuilder` - builds a cheeseburger using the following ingredients: `RegularBun`, `McChickenPatty`, `Mayonnaise` and `ShreddedLettuce`. `AddCheese()` and `addSeasoning()` methods are not relevant for this builder, hence the implementation is not provided (skipped).
+- `McChickenBuilder` - بيبني تشيز برجر بالمكوّنات دي: `RegularBun`، `McChickenPatty`، `Mayonnaise` و`ShreddedLettuce`. دالتَي `AddCheese()` و`addSeasoning()` مش مناسبين للباني ده، علشان كده التنفيذ مش متوفر (اتتخطى).
 
 ```dart
 class McChickenBuilder extends BurgerBuilderBase {
@@ -397,7 +397,7 @@ class McChickenBuilder extends BurgerBuilderBase {
 
 ### BurgerMaker
 
-A director class that manages the burger's build process and returns the build result. A specific implementation of the builder is injected into the class via constructor.
+كلاس مدير بيدير عملية بناء البرجر وبيرجّع النتيجة. تنفيذ محدد للباني بيتحقن في الكلاس عبر الـ constructor.
 
 ```dart
 class BurgerMaker {
@@ -425,11 +425,11 @@ class BurgerMaker {
 }
 ```
 
-### Example
+### المثال
 
-`BuilderExample` initialises and contains the `BurgerMaker` class object. Also, it contains a list of `BurgerMenuItem` objects/selection items which is used to select the specific builder using UI.
+`BuilderExample` بيهيّئ ويحتوي على كائن من كلاس `BurgerMaker`. وكمان فيه ليستة كائنات/خيارات `BurgerMenuItem` اللي بتُستخدم لاختيار الباني المحدد من الواجهة.
 
-The director class `BurgerMaker` does not care about the specific implementation of the builder - the specific implementation could be changed at run-time, hence providing a different result. Also, this kind of implementation allows easily adding a new builder (as long as it extends the `BurgerBuilderBase` class) to provide another different product's representation without breaking the existing code.
+كلاس المدير `BurgerMaker` مش مهتم بالتنفيذ المحدد للباني — تقدر تغيّره في وقت التشغيل فتطلع نتيجة مختلفة. وكمان التنفيذ ده بيخلّي إضافة باني جديد سهلة (طول ما بيمدّد كلاس `BurgerBuilderBase`) عشان يقدّم تمثيل مختلف لمنتج تاني من غير ما يكسر الكود الموجود.
 
 ```dart
 class BuilderExample extends StatefulWidget {

@@ -1,35 +1,35 @@
-## Class diagram
+## مخطط الكلاس
 
-![Iterator Class Diagram](resource:assets/images/iterator/iterator.png)
+![مخطط كلاس المكرّر](resource:assets/images/iterator/iterator.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Iterator** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **المكرّر**.
 
-![Iterator Implementation Class Diagram](resource:assets/images/iterator/iterator_implementation.png)
+![مخطط تنفيذ كلاس المكرّر](resource:assets/images/iterator/iterator_implementation.png)
 
-`ITreeCollection` defines a common interface for all the specific tree collections:
+`ITreeCollection` بيعرّف واجهة مشتركة لكل مجموعات الشجرة المحددة:
 
-- `createIterator()` - creates an iterator for the specific tree collection;
-- `getTitle()` - returns the title of the tree collection which is used in the UI.
+- `createIterator()` - بينشئ مكرّر لمجموعة الشجرة المحددة؛
+- `getTitle()` - بيرجّع عنوان مجموعة الشجرة اللي بيستخدم في الـ UI.
 
-`DepthFirstTreeCollection` and `BreadthFirstTreeCollection` are concrete implementations of the `ITreeCollection` interface. `DepthFirstTreeCollection` creates the `DepthFirstIterator` while `BreadthFirstTreeCollection` creates the `BreadthFirstIterator`. Also, both of these collections stores the `Graph` object to save the tree data structure itself.
+`DepthFirstTreeCollection` و`BreadthFirstTreeCollection` تنفيذين ملموسين لواجهة `ITreeCollection`. `DepthFirstTreeCollection` بينشئ `DepthFirstIterator`، أما `BreadthFirstTreeCollection` فبينشئ `BreadthFirstIterator`. وكلهم بيخزّنوا كائن `Graph` عشان يحفظوا بنية بيانات الشجرة نفسها.
 
-`ITreeIterator` defines a common interface for all specific iterators of the tree collection:
+`ITreeIterator` بيعرّف واجهة مشتركة لكل المكرّرات المحددة لمجموعة الشجرة:
 
-- `hasNext()` - returns true if the iterator did not reach the end of the collection yet, otherwise false;
-- `getNext()` - returns the next value of the collection;
-- `reset()` - resets the iterator and sets the current position of it to the beginning.
+- `hasNext()` - بيرجّع true لو المكرّر لسه ما وصلش لنهاية المجموعة، وfalse غير كده؛
+- `getNext()` - بيرجّع القيمة الجاية من المجموعة؛
+- `reset()` - بيعيد المكرّر للأول وبيحط موضعه الحالي في البداية.
 
-`DepthFirstIterator` and `BreadthFirstIterator` are concrete implementations of the `ITreeIterator` interface. `DepthFirstIterator` implements the **depth-first** algorithm to traverse the tree collection. Correspondingly, `BreadthFirstIterator` implements the **breadth-first** algorithm. The main difference between these two algorithms is the order in which all of the nodes are visited. Hence, the depth-first algorithm is implemented using the **stack** data structure while the breadth-first algorithm uses the **queue** data structure to store nodes (vertices) which should be visited next.
+`DepthFirstIterator` و`BreadthFirstIterator` تنفيذين ملموسين لواجهة `ITreeIterator`. `DepthFirstIterator` بينفّذ خوارزمية **العمق أولاً** عشان يمشي على مجموعة الشجرة. وبنفس الطريقة `BreadthFirstIterator` بينفّذ خوارزمية **العرض أولاً**. الفرق الأساسي بين الخوارزميتين هو ترتيب زيارة العُقد كلها. فخوارزمية العمق أولاً اتنفّذت باستخدام بنية بيانات **الستاك**، أما خوارزمية العرض أولاً فبتستخدم بنية بيانات **الطابور** عشان تخزّن العُقد (الـ vertices) اللي لازم تتزار بعدين.
 
-`IteratorExample` references both interfaces - `ITreeCollection` and `ITreeIterator` - to specify the required tree collection and create an appropriate iterator for it.
+`IteratorExample` بيشير للواجهتين - `ITreeCollection` و`ITreeIterator` - عشان يحدد مجموعة الشجرة المطلوبة وينشئ مكرّر مناسب لها.
 
 ### Graph
 
-A class which stores the adjacency list of the graph. It is stored as a map data structure where the key represents the node's (vertix) id and the value is a list of vertices (ids of other nodes) adjacent to the vertex of that id (key). Also, this class defines the `addEdge()` method to add an edge to the adjacency list.
+كلاس بيخزّن قائمة التجاور (adjacency list) للجراف. بتتخزّن كخريطة (map): المفتاح بيمثّل id العقدة (vertix) والقيمة هي قائمة بالرؤوس (ids لعُقد تانية) المجاورة للرأس صاحب الـ id ده (المفتاح). وكمان الكلاس بيعرّف ميثود `addEdge()` عشان يضيف حافة لقائمة التجاور.
 
 ```dart
 class Graph {
@@ -43,7 +43,7 @@ class Graph {
 
 ### ITreeCollection
 
-An interface that defines methods to be implemented by all specific tree collection classes.
+واجهة بعرّف دوالات لازم كل كلاسات مجموعات الشجرة المحددة تنفّذها.
 
 ```dart
 abstract interface class ITreeCollection {
@@ -52,9 +52,9 @@ abstract interface class ITreeCollection {
 }
 ```
 
-### Tree collections
+### مجموعات الشجرة
 
-- `DepthFirstTreeCollection` - a tree collection class that stores the graph object and implements the `createIterator()` method to create an iterator which uses the depth-first algorithm to traverse the graph.
+- `DepthFirstTreeCollection` - كلاس مجموعة شجرة بيخزّن كائن الـ graph وينفّذ ميثود `createIterator()` عشان ينشئ مكرّر بيستخدم خوارزمية العمق أولاً عشان يمشي على الجراف.
 
 ```dart
 class DepthFirstTreeCollection implements ITreeCollection {
@@ -70,7 +70,7 @@ class DepthFirstTreeCollection implements ITreeCollection {
 }
 ```
 
-- `BreadthFirstTreeCollection` - a tree collection class that stores the graph object and implements the `createIterator()` method to create an iterator which uses the breadth-first algorithm to traverse the graph.
+- `BreadthFirstTreeCollection` - كلاس مجموعة شجرة بيخزّن كائن الـ graph وينفّذ ميثود `createIterator()` عشان ينشئ مكرّر بيستخدم خوارزمية العرض أولاً عشان يمشي على الجراف.
 
 ```dart
 class BreadthFirstTreeCollection implements ITreeCollection {
@@ -88,7 +88,7 @@ class BreadthFirstTreeCollection implements ITreeCollection {
 
 ### ITreeIterator
 
-An interface that defines methods to be implemented by all specific iterators of the tree collection.
+واجهة بعرّف دوالات لازم كل المكرّرات المحددة لمجموعة الشجرة تنفّذها.
 
 ```dart
 abstract interface class ITreeIterator {
@@ -98,9 +98,9 @@ abstract interface class ITreeIterator {
 }
 ```
 
-### Tree iterators
+### مكرّرات الشجرة
 
-- `DepthFirstIterator` - a specific implementation of the tree iterator which traverses the tree collection by using the depth-first algorithm. This algorithm uses the **stack** data structure to store vertices (nodes) which should be visited next using the `getNext()` method.
+- `DepthFirstIterator` - تنفيذ محدد لمكرّر الشجرة بيمشي على مجموعة الشجرة باستخدام خوارزمية العمق أولاً. الخوارزمية دي بتستخدم بنية بيانات **الستاك** عشان تخزّن الرؤوس (العُقد) اللي لازم تتزار بعدين بميثود `getNext()`.
 
 ```dart
 class DepthFirstIterator implements ITreeIterator {
@@ -148,7 +148,7 @@ class DepthFirstIterator implements ITreeIterator {
 }
 ```
 
-- `BreadthFirstIterator` - a specific implementation of the tree iterator which traverses the tree collection by using the breadth-first algorithm. This algorithm uses the **queue** data structure to store vertices (nodes) which should be visited next using the `getNext()` method.
+- `BreadthFirstIterator` - تنفيذ محدد لمكرّر الشجرة بيمشي على مجموعة الشجرة باستخدام خوارزمية العرض أولاً. الخوارزمية دي بتستخدم بنية بيانات **الطابور** عشان تخزّن الرؤوس (العُقد) اللي لازم تتزار بعدين بميثود `getNext()`.
 
 ```dart
 class BreadthFirstIterator implements ITreeIterator {
@@ -196,10 +196,10 @@ class BreadthFirstIterator implements ITreeIterator {
 }
 ```
 
-### Example
+### مثال
 
-`IteratorExample` widget is responsible for building the tree (graph) using the `Graph` class and contains a list of tree collection objects. After selecting the specific tree collection from the list and triggering the `traverseTree()` method, an appropriate iterator of that particular tree collection is created and used to traverse the tree data structure.
-As you can see in the `traverseTree()` method, all the implementation details of the tree collection's traversal are hidden from the client, it only uses the `hasNext()` and `getNext()` methods defined by the `ITreeIterator` interface to iterate through all of the vertices (nodes) of the built `Graph` object (tree).
+ويدجت `IteratorExample` مسؤول عن بناء الشجرة (الجراف) باستخدام كلاس `Graph` وفيه قائمة بكائنات مجموعات الشجرة. بعد ما نختار مجموعة الشجرة المحددة من القائمة ونستدعي ميثود `traverseTree()`، مكرّر مناسب للمجموعة دي يتعمل ويستخدم عشان يمشي على بنية بيانات الشجرة.
+زي ما تشوف في ميثود `traverseTree()`، كل تفاصيل تنفيذ المشي على مجموعة الشجرة مخفية عن العميل، وبيستخدم بس ميثودي `hasNext()` و`getNext()` المعرّفين في واجهة `ITreeIterator` عشان يمرّ على كل الرؤوس (العُقد) في كائن `Graph` المبني (الشجرة).
 
 ```dart
 class IteratorExample extends StatefulWidget {

@@ -4,7 +4,7 @@ class Oregano extends PizzaDecorator {
   const Oregano(super.pizza);
 
   @override
-  String getDescription() => '${pizza.getDescription()}\n- Oregano';
+  String getDescription() => '${pizza.getDescription()}\n- أوريجانو';
 
   @override
   double getPrice() => pizza.getPrice() + 0.2;

@@ -13,12 +13,9 @@ class NotificationList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('Last notifications', style: Theme.of(context).textTheme.titleLarge),
+        Text('آخر الإشعارات', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: LayoutConstants.spaceM),
-        Text(
-          'Note: click on the card to send a notification from the team member.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        Text('ملاحظة: اضغط على الكرت عشان تبعت إشعار من عضو الفريق.', style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: LayoutConstants.spaceS),
         for (final member in members)
           Card(

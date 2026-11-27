@@ -1,40 +1,40 @@
-## Class diagram
+## مخطط الكلاس
 
-![Chain of Responsibility Class Diagram](resource:assets/images/chain_of_responsibility/chain_of_responsibility.png)
+![مخطط كلاس نمط سلسلة المسؤولية](resource:assets/images/chain_of_responsibility/chain_of_responsibility.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Chain of Responsibility** design pattern:
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **سلسلة المسؤولية**:
 
-![Chain of Responsibility Implementation Class Diagram](resource:assets/images/chain_of_responsibility/chain_of_responsibility_implementation.png)
+![مخطط كلاس تنفيذ سلسلة المسؤولية](resource:assets/images/chain_of_responsibility/chain_of_responsibility_implementation.png)
 
-The `LogLevel` is an enumerator class defining possible log levels - Debug, Info and Error.
+`LogLevel` كلاس تعدادي بيعرّف مستويات السجل الممكنة: Debug وInfo وError.
 
-`LogMessage` class is used to store information about the log message: its log level and the message text. It also provides a public `getFormattedMessage()` method to format the log entry as a Widget object (for that, a private helper method `getLogEntryColor()` and a getter `logLevelString` are used).
+كلاس `LogMessage` بيخزّن معلومات رسالة السجل: مستوى السجل ونص الرسالة. وكمان بيوفّر دالة عامة `getFormattedMessage()` عشان يهيّئ السجل ككائن ويدجت (بيستخدموا فيها دالة مساعدة خاصة `getLogEntryColor()` و getter اسمه `logLevelString`).
 
-`LoggerBase` is an abstract class which is used as a base class for all the specific loggers:
+`LoggerBase` كلاس مجرّد بنستخدمه كأساس لكل المسجّلين المحددين:
 
-- `logMessage()` - logs message using the `log()` method and passes the request along the chain;
-- `logDebug()` - logs the message with a log level of Debug;
-- `logInfo()` - logs the message with a log level of Info;
-- `logError()` - logs the message with a log level of Error;
-- `log()` - an abstract method to log the message (must be implemented by specific logger).
+- `logMessage()` - بيسجّل الرسالة بدالة `log()` وبيمرّر الطلب للسلسلة;
+- `logDebug()` - بيسجّل الرسالة بمستوى Debug;
+- `logInfo()` - بيسجّل الرسالة بمستوى Info;
+- `logError()` - بيسجّل الرسالة بمستوى Error;
+- `log()` - دالة مجرّدة لتسجيل الرسالة (لازم كل مسجّل محدد ينفّذها).
 
-Also, the `LoggerBase` contains a reference to the next logger (`nextLogger`) and logger's log level (`logLevel`).
+وكمان `LoggerBase` فيه إشارة للمسجّل اللي بعده (`nextLogger`) ومستوى السجل بتاعه (`logLevel`).
 
-`DebugLogger`, `InfoLogger` and `ErrorLogger` are concrete logger classes which extend the `LoggerBase` class and implement the abstract `log()` method. `InfoLogger` uses the `ExternalLoggingService` to log messages, `ErrorLogger` - the `MailService`.
+`DebugLogger` و`InfoLogger` و`ErrorLogger` هم مسجّلون ملموسون بيمدّدوا `LoggerBase` وينفّذوا دالة `log()` المجرّدة. `InfoLogger` بيستخدم `ExternalLoggingService` عشان يسجّل الرسائل، و`ErrorLogger` بيستخدم `MailService`.
 
-All the specific loggers use or inject the `LogBloc` class to mock the actual logging and provide log entries to the UI.
+كل المسجّلين المحددين بيستخدموا أو بيحقنوا كلاس `LogBloc` عشان يقلّدوا التسجيل الحقيقي ويقدّموا السجلات للواجهة.
 
-`LogBloc` stores a list of logs and exposes them through the stream - `outLogStream`. Also, it defines the `log()` method to add a new log to the list and notify `outLogStream` subscribers with an updated log entries list.
+`LogBloc` بيخزّن ليستة سجلات وبيعرّضها عبر الـ stream `outLogStream`. وكمان بيعرّف دالة `log()` عشان تضيف سجل جديد لليستة وتبلّغ مشتركين `outLogStream` بالليستة المحدّثة.
 
-`ChainOfResponsibilityExample` creates a chain of loggers and uses public methods defined in `LoggerBase` to log messages. It also initialises and contains the `LogBloc` instance to store log entries and later show them in the UI.
+`ChainOfResponsibilityExample` بينشئ سلسلة مسجّلين ويستخدم الدوال العامة في `LoggerBase` عشان يسجّل الرسائل. وكمان بيهيّئ ويحتوي على نسخة `LogBloc` لتخزين السجلات وعرضها بعدين في الواجهة.
 
 ### LogLevel
 
-A special kind of class - `enumeration` - to define different log levels. Also, the `<=` operator is overridden to compare whether one log level is lower or equal to the other.
+نوع خاص من الكلاسات — `enumeration` — لتعريف مستويات السجل المختلفة. وكمان المعامل `<=` اتعاد تعريفه عشان يقارن لو مستوى سجل أقل أو يساوي التاني.
 
 ```dart
 enum LogLevel {
@@ -48,7 +48,7 @@ enum LogLevel {
 
 ### LogMessage
 
-A simple class to store information about the log entry: log level and message. Also, this class defines a private getter `logLevelString` to return the text representation of a specific log level and a private method `getLogEntryColor()` to return the log entry color based on the log level. The `getFormattedMessage()` method returns the formatted log entry as a `Text` widget which is used in the UI.
+كلاس بسيط لتخزين معلومات السجل: مستوى السجل والرسالة. الكلاس كمان بيعرّف getter خاص `logLevelString` لرجوع تمثيل نصي لمستوى سجل معيّن، ودالة خاصة `getLogEntryColor()` لرجوع لون السجل حسب مستواه. دالة `getFormattedMessage()` بترجّع السجل بصيغة منظّمة كويدجت `Text` بيُستخدم في الواجهة.
 
 ```dart
 class LogMessage {
@@ -81,7 +81,7 @@ class LogMessage {
 
 ### LogBloc
 
-A Business Logic component (BLoC) class to store log messages and provide them to the UI through a public stream. New log entries are added to the logs list via the `log()` method while all the logs could be accessed through the public `outLogStream`.
+كلاس مكوّن منطق عمل (BLoC) لتخزين رسائل السجل وتقديمها للواجهة عبر stream عام. السجلات الجديدة بتتضاف لليستة بدالة `log()`، وكل السجلات تتقرأ من `outLogStream`.
 
 ```dart
 class LogBloc {
@@ -104,7 +104,7 @@ class LogBloc {
 
 ### ExternalLoggingService
 
-A simple class that represents the actual external logging service. Instead of sending the log message to some kind of 3rd party logging service (which, in fact, could be called in the `logMessage()` method), it just logs the message to UI through the `LogBloc`.
+كلاس بسيط بيمثّل خدمة تسجيل خارجية حقيقية. بدل ما يبعت رسالة السجل لخدمة طرف تالت (اللي فعليًا ممكن تتندى في دالة `logMessage()`)، بيكتفي بعرض الرسالة في الواجهة عبر `LogBloc`.
 
 ```dart
 class ExternalLoggingService {
@@ -125,7 +125,7 @@ class ExternalLoggingService {
 
 ### MailService
 
-A simple class that represents the actual mail logging service. Instead of sending the log message as an email to the user, it just logs the message to UI through the `LogBloc`.
+كلاس بسيط بيمثّل خدمة تسجيل بريد حقيقية. بدل ما يبعت رسالة السجل كإيميل للمستخدم، بيكتفي بعرض الرسالة في الواجهة عبر `LogBloc`.
 
 ```dart
 class MailService {
@@ -146,7 +146,7 @@ class MailService {
 
 ### LoggerBase
 
-An abstract class for the base logger implementation. It stores the log level and a reference (successor) to the next logger in the chain. Also, the class implements a common `logMessage()` method that logs the message if its log level is lower than the current logger's and then forwards the message to the successor (if there is one). The abstract `log()` method must be implemented by specific loggers extending the `LoggerBase` class.
+كلاس مجرّد للتنفيذ الأساسي للمسجّل. بيخزّن مستوى السجل وإشارة (خليفة) للمسجّل اللي بعده في السلسلة. والكلاس كمان بينفّذ دالة مشتركة `logMessage()` اللي بتسجّل الرسالة لو مستواها أقل من مستوى المسجّل الحالي، وبعدين بتمرّرها للخليفة (لو فيه). دالة `log()` المجرّدة لازم المسجّلين المحددين اللي بيمدّدوا `LoggerBase` ينفّذوها.
 
 ```dart
 abstract class LoggerBase {
@@ -173,9 +173,9 @@ abstract class LoggerBase {
 }
 ```
 
-### Concrete loggers
+### المسجّلون الملموسون
 
-- `DebugLogger` - a specific implementation of the logger that sets the log level to `Debug` and simply logs the message to UI through the `LogBloc`.
+- `DebugLogger` - تنفيذ محدد للمسجّل بيضبط مستوى السجل على `Debug` وبيكتفي بعرض الرسالة في الواجهة عبر `LogBloc`.
 
 ```dart
 class DebugLogger extends LoggerBase {
@@ -195,7 +195,7 @@ class DebugLogger extends LoggerBase {
 }
 ```
 
-- `InfoLogger` - a specific implementation of the logger that sets the log level to `Info` and uses the `ExternalLoggingService` to log the message.
+- `InfoLogger` - تنفيذ محدد للمسجّل بيضبط مستوى السجل على `Info` وبيستخدم `ExternalLoggingService` عشان يسجّل الرسالة.
 
 ```dart
 class InfoLogger extends LoggerBase {
@@ -214,7 +214,7 @@ class InfoLogger extends LoggerBase {
 }
 ```
 
-- `ErrorLogger` - a specific implementation of the logger that sets the log level to `Error` and uses the `MailService` to log the message.
+- `ErrorLogger` - تنفيذ محدد للمسجّل بيضبط مستوى السجل على `Error` وبيستخدم `MailService` عشان يسجّل الرسالة.
 
 ```dart
 class ErrorLogger extends LoggerBase {
@@ -233,11 +233,11 @@ class ErrorLogger extends LoggerBase {
 }
 ```
 
-### Example
+### المثال
 
-The `ChainOfResponsibilityExample` widget initialises and contains the loggers' chain object (see the `initState()` method). Also, for demonstration purposes, the `LogBloc` object is initialised there, too, and used to send logs and retrieve a list of them through the stream - `outLogStream`.
+ويدجت `ChainOfResponsibilityExample` بيهيّئ ويحتوي على كائن سلسلة المسجّلين (شوف دالة `initState()`). وكمان — عشان العرض — كائن `LogBloc` اتهيّأ هناك وبيُستخدم لإرسال السجلات وجلب ليستة منهم عبر الـ stream `outLogStream`.
 
-By creating a chain of loggers, the client - `ChainOfResponsibilityExample` widget - does not care about the details on which specific logger should handle the log entry, it just passes (logs) the message to a chain of loggers. This way, the sender (client) and receiver (logger) are decoupled, the loggers' chain itself could be built at run-time in any order or structure e.g. you can skip the Debug logger for non-local environments and only use the Info -> Error chain.
+بإنشا سلسلة مسجّلين، العميل — ويدجت `ChainOfResponsibilityExample` — مش مهتم بتفاصيل مين المسجّل اللي هيتعامل مع السجل، بيكتفي إنه يمرّر (يسجّل) الرسالة لسلسلة المسجّلين. بالطريقة دي المرسِل (العميل) والمستقبِل (المسجّل) منفصلين عن بعض، والسلسلة نفسها تتبنى وقت التشغيل بأي ترتيب أو شكل — مثلاً تقدر تتخطى مسجّل Debug في البيئات غير المحلية وتستخدم بس Info -> Error.
 
 ```dart
 class ChainOfResponsibilityExample extends StatefulWidget {

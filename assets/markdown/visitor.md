@@ -1,43 +1,43 @@
-## Class diagram
+## مخطط الكلاس
 
-![Visitor Class Diagram](resource:assets/images/visitor/visitor.png)
+![مخطط كلاس الزائر](resource:assets/images/visitor/visitor.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Visitor** design pattern:
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **الزائر**:
 
-![Visitor Implementation Class Diagram](resource:assets/images/visitor/visitor_implementation.png)
+![مخطط تنفيذ نمط الزائر](resource:assets/images/visitor/visitor_implementation.png)
 
-`IFile` defines a common interface for both `File` and `Directory` classes:
+`IFile` بيعرّف واجهة مشتركة لكلاسات `File` و`Directory`:
 
-- `getSize()` - returns the size of the file;
-- `render()` - renders the component's UI;
-- `accept()` - delegates request to a visitor.
+- `getSize()` - بيرجّع حجم الملف؛
+- `render()` - بيرسم واجهة المكوّن؛
+- `accept()` - بيحوّل الطلب لزائر.
 
-`File` class implements the `getSize()` and `render()` methods, additionally contains `title`, `fileExtension`, `size` and `icon` properties.
+كلاس `File` بينفّذ الميثودز `getSize()` و`render()`، وكمان فيه الخصائص `title` و`fileExtension` و`size` و`icon`.
 
-`AudioFile`, `ImageFile`, `TextFile` and `VideoFile` are concrete file classes implementing the `accept()` method from `IFile` interface and containing some additional information about the specific file.
+`AudioFile` و`ImageFile` و`TextFile` و`VideoFile` كلاسات ملفات محددة بتنفّذ الميثود `accept()` من الواجهة `IFile` وبتحمل معلومات إضافية عن كل نوع ملف.
 
-`Directory` implements the same required methods as `File`, but it also contains `title`, `level`, `isInitiallyExpanded` properties and `files` list, containing the `IFile` objects. It also defines the `addFile()` method, which allows adding `IFile` objects to the directory (`files` list). Similarly as in specific file classes, `accept()` method is implemented here as well.
+`Directory` بينفّذ نفس الميثودز المطلوبة زي `File`، بس كمان فيه الخصائص `title` و`level` و`isInitiallyExpanded` وقائمة `files` اللي فيها كائنات `IFile`. وبيعرّف كمان الميثود `addFile()` اللي بتسمح بإضافة كائنات `IFile` للمجلد (قائمة `files`). وزي ما بيحصل في كلاسات الملفات المحددة، الميثود `accept()` متنفّذة هنا كمان.
 
-`IVisitor` defines a common interface for the specific visitor classes:
+`IVisitor` بيعرّف واجهة مشتركة لكلاسات الزائر المحددة:
 
-- `getTitle()` - returns the title of the visitor that is used in the UI;
-- `visitDirectory()` - defines a visiting method for the `Directory` class;
-- `visitAudioFile()` - defines a visiting method for the `AudioFile` class;
-- `visitImageFile()` - defines a visiting method for the `ImageFile` class;
-- `visitTextFile()` - defines a visiting method for the `TextFile` class;
-- `visitVideoFile()` - defines a visiting method for the `VideoFile` class.
+- `getTitle()` - بيرجّع عنوان الزائر اللي بيُستخدم في الواجهة؛
+- `visitDirectory()` - بيعرّف ميثود زيارة لكلاس `Directory`؛
+- `visitAudioFile()` - بيعرّف ميثود زيارة لكلاس `AudioFile`؛
+- `visitImageFile()` - بيعرّف ميثود زيارة لكلاس `ImageFile`؛
+- `visitTextFile()` - بيعرّف ميثود زيارة لكلاس `TextFile`؛
+- `visitVideoFile()` - بيعرّف ميثود زيارة لكلاس `VideoFile`.
 
-`HumanReadableVisitor` and `XmlVisitor` are concrete visitor classes that implement visit methods for each specific file type.
+`HumanReadableVisitor` و`XmlVisitor` كلاسات زائر محددة بتنفّذ ميثودز الزيارة لكل نوع ملف.
 
-`VisitorExample` contains a list of visitors implementing the `IVisitor` interface and the composite file structure. The selected visitor is used to format the visible files structure as text and provide it to the UI.
+`VisitorExample` فيه قائمة زوار بينفّذوا الواجهة `IVisitor`، والهيكل المركّب للملفات. الزائر المختار بيُستخدم لتنسيق هيكل الملفات الظاهر كنص وتقديمه للواجهة.
 
 ### IFile
 
-An interface that defines methods to be implemented by specific files and directories. The interface also defines an `accept()` method which is used for the Visitor design pattern implementation.
+واجهة بعرّف ميثودز لازم الملفات والمجلدات المحددة تنفّذها. الواجهة كمان بعرّف الميثود `accept()` اللي بتُستخدم في تنفيذ نمط الزائر.
 
 ```dart
 abstract interface class IFile {
@@ -49,7 +49,7 @@ abstract interface class IFile {
 
 ### File
 
-A concrete implementation of the `IFile` interface. In `File` class, `getSize()` method simply returns the file size, `render()` - returns file's UI widget which is used in the example screen.
+تنفيذ محدد للواجهة `IFile`. في كلاس `File`، الميثود `getSize()` بترجّع حجم الملف بس، و`render()` بترجّع ويدجت الواجهة بتاع الملف اللي بيُستخدم في شاشة المثال.
 
 ```dart
 abstract class File extends StatelessWidget implements IFile {
@@ -95,11 +95,11 @@ abstract class File extends StatelessWidget implements IFile {
 }
 ```
 
-### Concrete file classes
+### كلاسات الملفات المحددة
 
-All of the specific file type classes implement the `accept()` method that delegates request to the specific visitor's method.
+كل كلاسات أنواع الملفات المحددة بتنفّذ الميثود `accept()` اللي بتحوّل الطلب للميثود المناسبة في الزائر.
 
-- `AudioFile` - a specific file class representing the audio file type that contains an additional `albumTitle` property.
+- `AudioFile` - كلاس ملف محدد بيمثّل نوع الملف الصوتي وفيه خاصية إضافية اسمها `albumTitle`.
 
 ```dart
 class AudioFile extends File {
@@ -117,7 +117,7 @@ class AudioFile extends File {
 }
 ```
 
-- `ImageFile` - a specific file class representing the image file type that contains an additional `resolution` property.
+- `ImageFile` - كلاس ملف محدد بيمثّل نوع ملف الصورة وفيه خاصية إضافية اسمها `resolution`.
 
 ```dart
 class ImageFile extends File {
@@ -135,7 +135,7 @@ class ImageFile extends File {
 }
 ```
 
-- `TextFile` - a specific file class representing the text file type that contains an additional `content` property.
+- `TextFile` - كلاس ملف محدد بيمثّل نوع الملف النصي وفيه خاصية إضافية اسمها `content`.
 
 ```dart
 class TextFile extends File {
@@ -153,7 +153,7 @@ class TextFile extends File {
 }
 ```
 
-- `VideoFile` - a specific file class representing the video file type that contains an additional `directedBy` property.
+- `VideoFile` - كلاس ملف محدد بيمثّل نوع ملف الفيديو وفيه خاصية إضافية اسمها `directedBy`.
 
 ```dart
 class VideoFile extends File {
@@ -173,7 +173,7 @@ class VideoFile extends File {
 
 ### Directory
 
-A concrete implementation of the `IFile` interface. Similarly as in `File` class, `render()` returns directory's UI widget which is used in the example screen. However, in this class `getSize()` method calculates the directory size by calling the `getSize()` method for each item in the `files` list and adding up the results. Also, the class implements the `accept()` method that delegates request to the specific visitor's method for the directory.
+تنفيذ محدد للواجهة `IFile`. زي ما بيحصل في كلاس `File`، الميثود `render()` بترجّع ويدجت الواجهة بتاع المجلد اللي بيُستخدم في شاشة المثال. بس في الكلاس ده الميثود `getSize()` بتحسب حجم المجلد باستدعاء الميثود `getSize()` لكل عنصر في قائمة `files` وجمع النتائج. والكلاس كمان بينفّذ الميثود `accept()` اللي بتحوّل الطلب للميثود المناسبة في الزائر للمجلد.
 
 ```dart
 class Directory extends StatelessWidget implements IFile {
@@ -233,7 +233,7 @@ class Directory extends StatelessWidget implements IFile {
 
 ### IVisitor
 
-An interface which defines methods to be implemented by all specific visitors.
+واجهة بعرّف ميثودز لازم كل الزوار المحددين ينفّذوها.
 
 ```dart
 abstract interface class IVisitor {
@@ -246,9 +246,9 @@ abstract interface class IVisitor {
 }
 ```
 
-### Concrete visitors
+### الزوار المحددون
 
-- `HumanReadableVisitor` - implements the specific visitor that provides file information of each file type in a human-readable format.
+- `HumanReadableVisitor` - بينفّذ الزائر المحدد اللي بيقدّم معلومات كل نوع ملف بصيغة مفهومة للإنسان.
 
 ```dart
 class HumanReadableVisitor implements IVisitor {
@@ -334,7 +334,7 @@ class HumanReadableVisitor implements IVisitor {
 }
 ```
 
-- `XmlVisitor` - implements the specific visitor that provides file information of each file type in XML format.
+- `XmlVisitor` - بينفّذ الزائر المحدد اللي بيقدّم معلومات كل نوع ملف بصيغة XML.
 
 ```dart
 class XmlVisitor implements IVisitor {
@@ -429,11 +429,11 @@ class XmlVisitor implements IVisitor {
 }
 ```
 
-### Example
+### مثال
 
-The `VisitorExample` widget contains the `buildMediaDirectory()` method which builds the file structure for the example. Also, it contains a list of different visitors and provides it to the `FilesVisitorSelection` widget where the index of a specific visitor is selected by triggering the `setSelectedVisitorIndex()` method.
+ويدجت `VisitorExample` فيه الميثود `buildMediaDirectory()` اللي بتبني هيكل الملفات للمثال. وكمان فيه قائمة زوار مختلفين وبيقدّمها لويدجت `FilesVisitorSelection` اللي بيتم اختيار فهرس زائر محدد فيه عن طريق تحفيز الميثود `setSelectedVisitorIndex()`.
 
-When exporting files' information and providing it in the modal via the `showFilesDialog()` method, the example widget does not care about the concrete selected visitor as long as it implements the `IVisitor` interface. The selected visitor is just applied to the whole file structure by passing it as a parameter to the `accept()` method, hence retrieving the formatted files' structure as text and providing it to the opened `FilesDialog` modal.
+لما بيتم تصدير معلومات الملفات وعرضها في النافذة المنبثقة عبر الميثود `showFilesDialog()`، ويدجت المثال مش فارق معاه الزائر المختار طول ما بينفّذ الواجهة `IVisitor`. الزائر المختار بيتطبّق على كل هيكل الملفات بإنه يتتمرّر كبارامتر للميثود `accept()`، وعشان كده بنجيب هيكل الملفات منسّق كنص ونقدّمه للنافذة `FilesDialog` اللي اتفتحت.
 
 ```dart
 class VisitorExample extends StatefulWidget {

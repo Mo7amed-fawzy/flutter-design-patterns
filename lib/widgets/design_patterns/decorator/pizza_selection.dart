@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-const _labels = ['Pizza Margherita', 'Pizza Pepperoni', 'Custom'];
+import '../../../themes.dart';
+
+const _labels = ['بيتزا مارغريتا', 'بيتزا بيبروني', 'مخصصة'];
 
 class PizzaSelection extends StatelessWidget {
   final int selectedIndex;
@@ -14,7 +16,7 @@ class PizzaSelection extends StatelessWidget {
       data: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
           if (states.contains(WidgetState.selected)) {
-            return Colors.black;
+            return appPrimary;
           }
           return null;
         }),

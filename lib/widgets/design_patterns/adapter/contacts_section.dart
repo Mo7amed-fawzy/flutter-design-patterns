@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/adapter/adapter.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'contact_card.dart';
 
@@ -50,10 +51,10 @@ class _ContactsSectionContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return contacts.isEmpty
         ? PlatformButton(
-            materialColor: Colors.black,
+            materialColor: appPrimary,
             materialTextColor: Colors.white,
             onPressed: onPressed,
-            text: 'Get contacts',
+            text: 'هات جهات الاتصال',
           )
         : Column(children: <Widget>[for (final contact in contacts) ContactCard(contact: contact)]);
   }

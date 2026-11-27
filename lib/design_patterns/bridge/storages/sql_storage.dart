@@ -5,7 +5,7 @@ class SqlStorage implements IStorage {
   final Map<Type, List<EntityBase>> sqlStorage = {};
 
   @override
-  String getTitle() => 'SQL Storage';
+  String getTitle() => 'تخزين SQL';
 
   @override
   List<T> fetchAll<T extends EntityBase>() => sqlStorage.containsKey(T) ? sqlStorage[T]! as List<T> : [];

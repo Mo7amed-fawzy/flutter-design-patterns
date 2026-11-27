@@ -1,159 +1,159 @@
 [
   {
     "id": "creational",
-    "title": "Creational",
-    "color": "0xFFF3D250",
+    "title": "أنماط إنشائية",
+    "color": "0xFF4F46E5",
     "patterns": [
       {
         "id": "abstract-factory",
-        "title": "Abstract Factory",
-        "description": "Provide an interface for creating families of related or dependent objects without specifying their concrete classes.",
+        "title": "المصنع المجرّد (Abstract Factory)",
+        "description": "دلّي واجهة واحدة بتطلّع مجموعة كائنات مرتبطة ببعض، من غير ما ت تحديد الكلاسات الفعلية. كده تقدر تبدّل المجموعة كلها بسهولة.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-11-abstract-factory"
       },
       {
         "id": "builder",
-        "title": "Builder",
-        "description": "Separate the construction of a complex object from its representation so that the same construction process can create different representations.",
+        "title": "الباني (Builder)",
+        "description": "افصل بين بناء كائن معقّد وشكله النهائي، فتقدر تستخدم نفس الخطوات تعمل أكتر من شكل مختلف.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-18-builder"
       },
       {
         "id": "factory-method",
-        "title": "Factory Method",
-        "description": "Define an interface for creating an object, but let subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to sub­classes.",
+        "title": "طريقة المصنع (Factory Method)",
+        "description": "عرّف واجهة لعمل كائن، وخلّي الكلاسات الفرعية تقرر هي تعمل أنه كلاس. كده الكلاس بيأجّل قرار الإنشاء لوقت الاستخدام.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-10-factory-method"
       },
       {
         "id": "prototype",
-        "title": "Prototype",
-        "description": "Specify the kinds of objects to create using a prototypical instance, and create new objects by copying this prototype.",
+        "title": "النسّاخ (Prototype)",
+        "description": "بدل ما تعمل كائن من الصفر، خلّي عندك نموذج جاهز وانسخ منه. أسرع وأسهل لما تكون الكائنات متشابهة.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-14-prototype"
       },
       {
         "id": "singleton",
-        "title": "Singleton",
-        "description": "Ensure a class only has one instance, and provide a global point of access to it.",
+        "title": "المفرد (Singleton)",
+        "description": "تأكد إن الكلاس له نسخة واحدة بس، وادي وصول لها من أي مكان في التطبيق.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-1-singleton"
       }
     ]
   },
   {
     "id": "structural",
-    "title": "Structural",
-    "color": "0xFF90CCF4",
+    "title": "أنماط هيكلية",
+    "color": "0xFF0F766E",
     "patterns": [
       {
         "id": "adapter",
-        "title": "Adapter",
-        "description": "Convert the interface of a class into another interface clients expect. Adapter lets classes work together that couldn't otherwise because of incompatible interfaces.",
+        "title": "المحوّل (Adapter)",
+        "description": "بدّل واجهة كلاس لواجهة تانية العميل يتوقّعها. كده كائنات ماكانوش يشتغلوا مع بعض يقدروا يتعاملوا بسهولة.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-2-adapter"
       },
       {
         "id": "bridge",
-        "title": "Bridge",
-        "description": "Decouple an abstraction from its implementation so that the two can vary independently.",
+        "title": "الجسر (Bridge)",
+        "description": "افصل بين التفكير والتنفيذ، فكل واحد يتغيّر لوحده من غير ما يأثّر على التاني.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-17-bridge"
       },
       {
         "id": "composite",
-        "title": "Composite",
-        "description": "Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly.",
+        "title": "المركّب (Composite)",
+        "description": "رتّب الكائنات في شكل شجرة، وتعامل القطعة والمجموعة بنفس الطريقة. ده بيخلي الكود أسهل بكتير.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-4-composite"
       },
       {
         "id": "decorator",
-        "title": "Decorator",
-        "description": "Attach additional responsibilities to an object dynamically. Decorators provide a flexible alternative to subclassing for extending functionality.",
+        "title": "المزيّن (Decorator)",
+        "description": "ضيف مسؤوليات جديدة لكائن وقت التشغيل من غير ما تورّث كلاسات كتير. زي ما تضيف طبقات على البيتزا.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-16-decorator"
       },
       {
         "id": "facade",
-        "title": "Facade",
-        "description": "Provide an unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.",
+        "title": "الواجهة المجمّعة (Facade)",
+        "description": "دلّي واجهة واحدة بسيطة لنظام فيه واجهات كتير، فتخلي التعامل معاه أسهل بكتير.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-7-facade"
       },
       {
         "id": "flyweight",
-        "title": "Flyweight",
-        "description": "Use sharing to support large numbers of fine-grained objects efficiently.",
+        "title": "الوزن الخفيف (Flyweight)",
+        "description": "شارك الكائنات الصغيرة المتكررة بدل ما تعمل نسخة من كل واحدة، فتوفّر ذاكرة كتير.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-19-flyweight"
       },
       {
         "id": "proxy",
-        "title": "Proxy",
-        "description": "Provide a surrogate or placeholder for another object to control access to it.",
+        "title": "الوكيل (Proxy)",
+        "description": "حط كائن نايب مكان كائن تاني عشان تتحكّم في الوصول له. زي بوابة قبل ما تدخل البيانات.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-15-proxy"
       }
     ]
   },
   {
     "id": "behavioral",
-    "title": "Behavioral",
-    "color": "0xFFF78888",
+    "title": "أنماط سلوكية",
+    "color": "0xFFB45309",
     "patterns": [
       {
         "id": "chain-of-responsibility",
-        "title": "Chain of Responsibility",
-        "description": "Avoid coupling the sender of a request to its receiver by giving more than one object a chance to handle the request. Chain the receiving objects and pass the request along the chain until an object handles it.",
+        "title": "سلسلة المسؤولية (Chain of Responsibility)",
+        "description": "بدل ما الطلب يروح لمستلم واحد، خلّي أكتر من كائن ياخد فرصة يتعامل معه. الطلب يمشي على السلسلة لحد ما حد يتولّاه.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-20-chain-of-responsibility"
       },
       {
         "id": "command",
-        "title": "Command",
-        "description": "Encapsulate a request as an object, thereby letting you parameterize clients with different requests, queue or log requests, and support undoable opera­tions.",
+        "title": "الأمر (Command)",
+        "description": "حوّل الطلب لكائن، فتقدر تمرّره، تخزّنه، وتعمل تراجع بسهولة.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-12-command"
       },
       {
         "id": "interpreter",
-        "title": "Interpreter",
-        "description": "Given a language, define a representation for its grammar along with an inter­preter that uses the representation to interpret sentences in the language.",
+        "title": "المفسّر (Interpreter)",
+        "description": "عرّف قواعد لغة أو تعبير، وحط مفسّر يقرأ الجمل ويحسب قيمتها.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-8-interpreter"
       },
       {
         "id": "iterator",
-        "title": "Iterator",
-        "description": "Provide a way to access the elements of an aggregate object sequentially without exposing its underlying representation.",
+        "title": "المكرّر (Iterator)",
+        "description": "امشي على عناصر مجموعة بالترتيب من غير ما تفضح شكلها الداخلي.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-9-iterator"
       },
       {
         "id": "mediator",
-        "title": "Mediator",
-        "description": "Define an object that encapsulates how a set of objects interact. Mediator promotes loose coupling by keeping objects from referring to each other explicitly, and it lets you vary their interaction independently.",
+        "title": "الوسيط (Mediator)",
+        "description": "خلّي كائن واحد هو اللي بينسّق التواصل بين مجموعة كائنات، فمفيش كائن يحتاج يعرف التاني مباشرة. وده بيقلّل الاقتران بينهم.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-22-mediator"
       },
       {
         "id": "memento",
-        "title": "Memento",
-        "description": "Without violating encapsulation, capture and externalize an object's internal state so that the object can be restored to this state later.",
+        "title": "الذكرى (Memento)",
+        "description": "خد نسخة من الحالة الداخلية لكائن من غير ما تكسر تغليفه، وارجّعها لما تحتاج. زي زرار التراجع بالظبط.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-13-memento"
       },
       {
         "id": "observer",
-        "title": "Observer",
-        "description": "Define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.",
+        "title": "المراقب (Observer)",
+        "description": "خلّي كائن يبلّغ كل اللي بيتابعوه لما حالته تتغيّر، من غير ما يعرفهم بالاسم.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-23-observer"
       },
       {
         "id": "state",
-        "title": "State",
-        "description": "Allow an object to alter its behavior when its internal state changes. The object will appear to change its class.",
+        "title": "الحالة (State)",
+        "description": "خلّي سلوك الكائن يتغيّر لما حالته الداخلية تتغيّر. هيبقى شكله كأنه كلاس تاني.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-6-state"
       },
       {
         "id": "strategy",
-        "title": "Strategy",
-        "description": "Define a family of algorithms, encapsulate each one, and make them interchange­able. Strategy lets the algorithm vary independently from clients that use it.",
+        "title": "الاستراتيجية (Strategy)",
+        "description": "حط مجموعة خوارزميات في كلاسات منفصلة وخلّيهم قابلين للتبديل. التطبيق يتغيّر من غير ما تلمس الكود اللي بيستخدمه.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-5-strategy"
       },
       {
         "id": "template-method",
-        "title": "Template Method",
-        "description": "Define the skeleton of an algorithm in an operation, deferring some steps to sub­classes. Template Method lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure.",
+        "title": "طريقة القالب (Template Method)",
+        "description": "ارسم هيكل خوارزمية في كلاس أساسي وسيب خطوات معيّنة للكلاسات الفرعية تعدّلها، من غير ما تغيّر الهيكل نفسه.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-3-template-method"
       },
       {
         "id": "visitor",
-        "title": "Visitor",
-        "description": "Represent an operation to be performed on the elements of an object structure. Visitor lets you define a new operation without changing the classes of the elements on which it operates.",
+        "title": "الزائر (Visitor)",
+        "description": "ضيف عملية جديدة على عناصر موجودة من غير ما تعدّل كلاساتها. الزائر هو اللي بيعمل الشغل.",
         "articleUrl": "https://kazlauskas.dev/blog/flutter-design-patterns-21-visitor"
       }
     ]

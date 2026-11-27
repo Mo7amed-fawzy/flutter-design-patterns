@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../design_patterns/abstract_factory/abstract_factory.dart';
+import '../../../themes.dart';
 
 class FactorySelection extends StatelessWidget {
   final List<IWidgetsFactory> widgetsFactoryList;
@@ -15,7 +16,7 @@ class FactorySelection extends StatelessWidget {
       data: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
           if (states.contains(WidgetState.selected)) {
-            return Colors.black;
+            return appPrimary;
           }
           return null;
         }),

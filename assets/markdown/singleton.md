@@ -1,18 +1,18 @@
-## Class diagram
+## مخطط الكلاس
 
-![Singleton Class Diagram](resource:assets/images/singleton/singleton.png)
+![مخطط كلاس المفرد](resource:assets/images/singleton/singleton.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The diagram shows only the Singleton implementation by definition (`ExampleStateByDefinition` class). This class diagram is selected because it represents a general Singleton's class diagram the most accurately.
+المخطط بيوضّح تنفيذ نمط المفرد بالتعريف بس (كلاس `ExampleStateByDefinition`). اختاروا مخطط الكلاس ده لأنه بيمثّل مخطط كلاس المفرد العام بشكل أدقّ.
 
-![Singleton Implementation Class Diagram](resource:assets/images/singleton/singleton_implementation.png)
+![مخطط تنفيذ نمط المفرد](resource:assets/images/singleton/singleton_implementation.png)
 
 ### ExampleStateBase
 
-A base class for the abstraction of example's state which contains an initial text value, a single text property and methods to operate it.
+كلاس أساسي لتجريد حالة المثال، وفيه قيمة نص ابتدائية وخاصية نص واحدة وميثودز للتعامل معاها.
 
 ```dart
 base class ExampleStateBase {
@@ -32,11 +32,11 @@ base class ExampleStateBase {
 }
 ```
 
-### Example's state implementations
+### تنفيذات حالة المثال
 
-Example's state is implemented in 3 different ways:
+حالة المثال متنفّذة بـ3 طرق مختلفة:
 
-- ExampleStateByDefinition - example's state is a Singleton which is implemented by definition.
+- ExampleStateByDefinition - حالة المثال مفرد متنفّذ بالتعريف.
 
 ```dart
 final class ExampleStateByDefinition extends ExampleStateBase {
@@ -53,7 +53,7 @@ final class ExampleStateByDefinition extends ExampleStateBase {
 }
 ```
 
-- ExampleState - example's state is a Singleton which is implemented using the Dart language capabilities.
+- ExampleState - حالة المثال مفرد متنفّذ باستخدام إمكانيات لغة Dart.
 
 ```dart
 final class ExampleState extends ExampleStateBase {
@@ -70,7 +70,7 @@ final class ExampleState extends ExampleStateBase {
 }
 ```
 
-- ExampleStateWithoutSingleton - example's state is implemented without using a Singleton design pattern.
+- ExampleStateWithoutSingleton - حالة المثال متنفّذة من غير استخدام نمط المفرد.
 
 ```dart
 final class ExampleStateWithoutSingleton extends ExampleStateBase {
@@ -82,9 +82,9 @@ final class ExampleStateWithoutSingleton extends ExampleStateBase {
 }
 ```
 
-### Example
+### مثال
 
-Example uses all three different implementations of the state. Singleton implementations (`ExampleStateByDefinition` and `ExampleState`) create a new state object only on the first creation of the `SingletonExample` widget, but the `ExampleStateWithoutSingleton` instance is created on each creation of the `SingletonExample` widget.
+المثال بيستخدم كل التنفيذات الثلاثة للحالة. تنفيذات المفرد (`ExampleStateByDefinition` و`ExampleState`) بيعملوا كائن حالة جديد بس أول مرّة يتعمل فيها ويدجت `SingletonExample`، أما نسخة `ExampleStateWithoutSingleton` فبتتعمل كل مرّة يتعمل فيها ويدجت `SingletonExample`.
 
 ```dart
 class SingletonExample extends StatefulWidget {

@@ -2,7 +2,7 @@ import '../ingredient.dart';
 
 class Cheese extends Ingredient {
   Cheese() {
-    name = 'Cheese';
-    allergens = ['Milk', 'Soy'];
+    name = 'جبنة';
+    allergens = ['لبن', 'صويا'];
   }
 }

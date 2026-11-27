@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../themes.dart';
+
 class ModeSwitcher extends StatelessWidget {
   final String title;
   final bool activated;
@@ -11,7 +13,7 @@ class ModeSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     return SwitchListTile.adaptive(
       title: Text(title),
-      activeTrackColor: Colors.black,
+      activeTrackColor: appPrimary,
       value: activated,
       onChanged: onChanged,
     );

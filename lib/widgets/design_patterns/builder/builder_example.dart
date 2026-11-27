@@ -24,10 +24,10 @@ class _BuilderExampleState extends State<BuilderExample> {
     super.initState();
 
     _burgerMenuItems.addAll([
-      BurgerMenuItem(label: 'Hamburger', burgerBuilder: HamburgerBuilder()),
-      BurgerMenuItem(label: 'Cheeseburger', burgerBuilder: CheeseburgerBuilder()),
-      BurgerMenuItem(label: 'Big Mac\u00AE', burgerBuilder: BigMacBuilder()),
-      BurgerMenuItem(label: 'McChicken\u00AE', burgerBuilder: McChickenBuilder()),
+      BurgerMenuItem(label: 'همبرجر', burgerBuilder: HamburgerBuilder()),
+      BurgerMenuItem(label: 'تشيز برجر', burgerBuilder: CheeseburgerBuilder()),
+      BurgerMenuItem(label: 'ماك بيغ\u00AE', burgerBuilder: BigMacBuilder()),
+      BurgerMenuItem(label: 'ماك تشيكن\u00AE', burgerBuilder: McChickenBuilder()),
     ]);
 
     _selectedBurgerMenuItem = _burgerMenuItems[0];
@@ -55,7 +55,7 @@ class _BuilderExampleState extends State<BuilderExample> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(children: <Widget>[Text('Select menu item:', style: Theme.of(context).textTheme.titleLarge)]),
+            Row(children: <Widget>[Text('اختار من القائمة:', style: Theme.of(context).textTheme.titleLarge)]),
             DropdownButton(
               value: _selectedBurgerMenuItem,
               items: _burgerMenuItems
@@ -66,7 +66,7 @@ class _BuilderExampleState extends State<BuilderExample> {
               onChanged: _onBurgerMenuItemChanged,
             ),
             const SizedBox(height: LayoutConstants.spaceL),
-            Row(children: <Widget>[Text('Information:', style: Theme.of(context).textTheme.titleLarge)]),
+            Row(children: <Widget>[Text('المعلومات:', style: Theme.of(context).textTheme.titleLarge)]),
             const SizedBox(height: LayoutConstants.spaceM),
             BurgerInformationColumn(burger: _selectedBurger),
           ],

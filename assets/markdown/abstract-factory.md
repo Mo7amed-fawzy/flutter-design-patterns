@@ -1,35 +1,35 @@
-## Class diagram
+## مخطط الكلاس
 
-![Abstract Factory Class Diagram](resource:assets/images/abstract_factory/abstract_factory.png)
+![مخطط كلاس نمط مصنع الأشكال المجرد](resource:assets/images/abstract_factory/abstract_factory.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Abstract Factory** design pattern.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **مصنع الأشكال المجرد**.
 
-![Abstract Factory Implementation Class Diagram](resource:assets/images/abstract_factory/abstract_factory_implementation.png)
+![مخطط كلاس تنفيذ مصنع الأشكال المجرد](resource:assets/images/abstract_factory/abstract_factory_implementation.png)
 
-`IWidgetsFactory` defines a common interface for all the specific widget factories:
+`IWidgetsFactory` بيعرّف واجهة مشتركة لكل مصانع الويدجتات المحددة:
 
-- `getTitle()` - returns the title of the factory. Used in the UI;
-- `createActivityIndicator()` - returns the specific implementation (UI component/widget) of the activity (process) indicator implementing the `IActivityIndicator` interface;
-- `createSlider()` - returns the specific implementation (UI component/widget) of the slider implementing the `ISlider` interface;
-- `createSwitch()` - returns the specific implementation (UI component/widget) of the switch button implementing the `ISwitch` interface.
+- `getTitle()` - بيرجّع عنوان المصنع. بيُستخدم في الواجهة;
+- `createActivityIndicator()` - بيرجّع التنفيذ المحدد (مكوّن/ويدجت واجهة) لمؤشر النشاط (العملية) اللي بينفّذ الواجهة `IActivityIndicator`;
+- `createSlider()` - بيرجّع التنفيذ المحدد (مكوّن/ويدجت واجهة) للسلايدر اللي بينفّذ الواجهة `ISlider`;
+- `createSwitch()` - بيرجّع التنفيذ المحدد (مكوّن/ويدجت واجهة) لزر المفتاح اللي بينفّذ الواجهة `ISwitch`.
 
-`MaterialWidgetsFactory` and `CupertinoWidgetsFactory` are concrete implementations of the `IWidgetsFactory` interface. `MaterialWidgetsFactory` creates Material style components (widgets) while the `CupertinoWidgetsFactory` creates Cupertino style widgets.
+`MaterialWidgetsFactory` و`CupertinoWidgetsFactory` هما تنفيذان ملموسان للواجهة `IWidgetsFactory`. `MaterialWidgetsFactory` بيخلق مكوّنات (ويدجتات) بستايل Material، و`CupertinoWidgetsFactory` بيخلق ويدجتات بستايل Cupertino.
 
-`IActivityIndicator`, `ISlider` and `ISwitch` are interfaces that define the `render()` method for each component. These classes are implemented by both - Material and Cupertino - widgets.
+`IActivityIndicator` و`ISlider` و`ISwitch` واجهات بتعرّف دالة `render()` لكل مكوّن. والويدجتات بتاعة Material وCupertino كلها بتنفّذها.
 
-`AndroidActivityIndicator`, `AndroidSlider` and `AndroidSwitch` are concrete implementations of the Material widgets implementing the `render()` method of corresponding interfaces.
+`AndroidActivityIndicator` و`AndroidSlider` و`AndroidSwitch` هم تنفيذات ملموسة لويدجتات Material، وبيطبّقوا دالة `render()` بتاعة الواجهات المناظرة.
 
-`IosActivityIndicator`, `IosSlider` and `IosSwitch` are concrete implementations of the Cupertino widgets implementing the `render()` method of corresponding interfaces.
+`IosActivityIndicator` و`IosSlider` و`IosSwitch` هم تنفيذات ملموسة لويدجتات Cupertino، وبيطبّقوا دالة `render()` بتاعة الواجهات المناظرة.
 
-`AbstractFactoryExample` contains a list of factories implementing the `IWidgetsFactory` interface. After selecting the specific factory, the example widget uses its methods to create the corresponding widgets/UI components.
+`AbstractFactoryExample` فيه ليستة مصانع بتنفّذ الواجهة `IWidgetsFactory`. بعد ما تختار مصنع معيّن، المثال بيستخدم دواله لخلق الويدجتات/مكوّنات الواجهة المناظرة.
 
 ### IWidgetsFactory
 
-An interface that defines methods to be implemented by the specific factory classes. These methods are used to create components (widgets) of the specific type defined by the concrete factory.
+واجهة بتعرّف دوال لازم مصانع معيّنة تنفّذها. الدوال دي بتُستخدم لخلق مكوّنات (ويدجتات) من النوع اللي المصنع الملموس بيحدّده.
 
 ```dart
 abstract interface class IWidgetsFactory {
@@ -40,9 +40,9 @@ abstract interface class IWidgetsFactory {
 }
 ```
 
-### Widget factories
+### مصانع الويدجتات
 
-- `MaterialWidgetsFactory` - a concrete factory class that implements the `IWidgetsFactory` interface and its methods creating the Material style widgets.
+- `MaterialWidgetsFactory` - مصنع ملموس بينفّذ الواجهة `IWidgetsFactory` ودوالها، وبيخلق ويدجتات بستايل Material.
 
 ```dart
 class MaterialWidgetsFactory implements IWidgetsFactory {
@@ -63,7 +63,7 @@ class MaterialWidgetsFactory implements IWidgetsFactory {
 }
 ```
 
-- `CupertinoWidgetsFactory` - a concrete factory class that implements the `IWidgetsFactory` interface and its methods creating the Cupertino style widgets.
+- `CupertinoWidgetsFactory` - مصنع ملموس بينفّذ الواجهة `IWidgetsFactory` ودوالها، وبيخلق ويدجتات بستايل Cupertino.
 
 ```dart
 class CupertinoWidgetsFactory implements IWidgetsFactory {
@@ -85,7 +85,7 @@ class CupertinoWidgetsFactory implements IWidgetsFactory {
 
 ### IActivityIndicator
 
-An interface that defines the `render()` method to render the activity indicator component (widget).
+واجهة بتعرّف دالة `render()` لرسم مكوّن مؤشر النشاط (الويدجت).
 
 ```dart
 abstract interface class IActivityIndicator {
@@ -93,9 +93,9 @@ abstract interface class IActivityIndicator {
 }
 ```
 
-### Activity indicator widgets
+### ويدجتات مؤشر النشاط
 
-- `AndroidActivityIndicator` - a specific implementation of the activity indicator component returning the Material style widget `CircularProgressIndicator`.
+- `AndroidActivityIndicator` - تنفيذ محدد لمكوّن مؤشر النشاط، بيرجّع الويدجت بتاع Material `CircularProgressIndicator`.
 
 ```dart
 class AndroidActivityIndicator implements IActivityIndicator {
@@ -113,7 +113,7 @@ class AndroidActivityIndicator implements IActivityIndicator {
 }
 ```
 
-- `IosActivityIndicator` - a specific implementation of the activity indicator component returning the Cupertino style widget `CupertinoActivityIndicator`.
+- `IosActivityIndicator` - تنفيذ محدد لمكوّن مؤشر النشاط، بيرجّع الويدجت بتاع Cupertino `CupertinoActivityIndicator`.
 
 ```dart
 class IosActivityIndicator implements IActivityIndicator {
@@ -128,7 +128,7 @@ class IosActivityIndicator implements IActivityIndicator {
 
 ### ISlider
 
-An interface that defines the `render()` method to render the slider component (widget).
+واجهة بتعرّف دالة `render()` لرسم مكوّن السلايدر (الويدجت).
 
 ```dart
 abstract interface class ISlider {
@@ -136,9 +136,9 @@ abstract interface class ISlider {
 }
 ```
 
-### Slider widgets
+### ويدجتات السلايدر
 
-- `AndroidSlider` - a specific implementation of the slider component returning the Material style widget `Slider`.
+- `AndroidSlider` - تنفيذ محدد لمكوّن السلايدر، بيرجّع الويدجت بتاع Material `Slider`.
 
 ```dart
 class AndroidSlider implements ISlider {
@@ -157,7 +157,7 @@ class AndroidSlider implements ISlider {
 }
 ```
 
-- `IosSlider` - a specific implementation of the slider component returning the Cupertino style widget `CupertinoSlider`.
+- `IosSlider` - تنفيذ محدد لمكوّن السلايدر، بيرجّع الويدجت بتاع Cupertino `CupertinoSlider`.
 
 ```dart
 class IosSlider implements ISlider {
@@ -176,7 +176,7 @@ class IosSlider implements ISlider {
 
 ### ISwitch
 
-An interface that defines the `render()` method to render the switch component (widget).
+واجهة بتعرّف دالة `render()` لرسم مكوّن المفتاح (الويدجت).
 
 ```dart
 abstract interface class ISwitch {
@@ -184,9 +184,9 @@ abstract interface class ISwitch {
 }
 ```
 
-### Switch widgets
+### ويدجتات المفتاح
 
-- `AndroidSwitch` - a specific implementation of the switch button component returning the Material style widget `Switch`.
+- `AndroidSwitch` - تنفيذ محدد لمكوّن زر المفتاح، بيرجّع الويدجت بتاع Material `Switch`.
 
 ```dart
 class AndroidSwitch implements ISwitch {
@@ -203,7 +203,7 @@ class AndroidSwitch implements ISwitch {
 }
 ```
 
-- `IosSwitch` - a specific implementation of the switch button component returning the Cupertino style widget `CupertinoSwitch`.
+- `IosSwitch` - تنفيذ محدد لمكوّن زر المفتاح، بيرجّع الويدجت بتاع Cupertino `CupertinoSwitch`.
 
 ```dart
 class IosSwitch implements ISwitch {
@@ -219,11 +219,11 @@ class IosSwitch implements ISwitch {
 }
 ```
 
-### Example
+### المثال
 
-`AbstractFactoryExample` contains a list of `IWidgetsFactory` objects (factories). After selecting the specific factory from the list, corresponding widgets are created using the factory methods and provided to the UI.
+`AbstractFactoryExample` فيه ليستة كائنات `IWidgetsFactory` (مصانع). بعد اختيار مصنع من الليستة، الويدجتات المناظرة تتخلق بدوال المصنع وتتقدَّم للواجهة.
 
-As you can see in the `build()` method, the example widget does not care about the selected concrete factory as long as it implements the `IWidgetsFactory` interface which methods return components implementing the corresponding common interfaces among all the factories and providing the `render()` methods used in the UI. Also, the implementation of the specific widgets is encapsulated and defined in separate widget classes implementing the `render()` method. Hence, the UI logic is not tightly coupled to any factory or component class which implementation details could be changed independently without affecting the implementation of the UI itself.
+زي ما تشوف في دالة `build()`، مثال الويدجت مش مهتم بالمصنع الملموس المختار طول ما بينفّذ الواجهة `IWidgetsFactory`، ودوالها بترجّع مكوّنات بتنفّذ الواجهات المشتركة بين كل المصانع وتوفّر دوال `render()` اللي الواجهة بتستخدمها. كمان تنفيذ الويدجتات المحددة مخفي وجوه كلاسات ويدجت منفصلة بتنفّذ `render()`. يعني منطق الواجهة مش مرتبط بقوة بأي مصنع أو كلاس مكوّن، وتقدر تغيّر تفاصيل التنفيذ من غير ما تلمس تنفيذ الواجهة نفسها.
 
 ```dart
 class AbstractFactoryExample extends StatefulWidget {

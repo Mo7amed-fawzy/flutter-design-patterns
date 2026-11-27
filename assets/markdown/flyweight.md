@@ -1,32 +1,32 @@
-## Class diagram
+## مخطط الكلاس
 
-![Flyweight Class Diagram](resource:assets/images/flyweight/flyweight.png)
+![مخطط كلاس وزن خفيف](resource:assets/images/flyweight/flyweight.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Flyweight** design pattern:
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **وزن خفيف**:
 
-![Flyweight Implementation Class Diagram](resource:assets/images/flyweight/flyweight_implementation.png)
+![مخطط تنفيذ كلاس وزن خفيف](resource:assets/images/flyweight/flyweight_implementation.png)
 
-The `ShapeType` is an enumerator class defining possible shape types - Circle and Square.
+`ShapeType` كلاس تعداد بيعرّف أنواع الأشكال الممكنة - دايرة ومربع.
 
-`IPositionedShape` defines a common interface for the specific shape classes:
+`IPositionedShape` بيعرّف واجهة مشتركة لكلاسات الأشكال المحددة:
 
-- `render()` - renders the shape - returns the positioned shape widget. Also, the **extrinsic** state (x and y coordinates) are passed to this method to render the shape in the exact position.
+- `render()` - بيرسم الشكل - بيرجّع ويدجت الشكل في مكانه. كمان الحالة **الخارجية** (إحداثيات x وy) بتمرّ للميثود عشان الشكل يترسم في المكان بالظبط.
 
-`Circle` and `Square` are concrete positioned shape implementations of the `IPositionedShape` interface. Both of these shapes have their own **intrinsic** state: circle defines `color` and `diameter` properties while square contains `color`, `width` properties and a getter `height` which returns the same value as `width`.
+`Circle` و`Square` كلاسات ملموسة للأشكال ذات الموضع بتنفّذ واجهة `IPositionedShape`. وكل شكل من دول عنده حالة **داخلية** خاصة: الدايرة بتعرّف خاصيّات `color` و`diameter`، أما المربع ففيه خاصيّات `color` و`width` وجيتر `height` بيرجّع نفس قيمة `width`.
 
-The `ShapeFactory` is a simple factory class which creates and returns a specific shape object via the `createShape()` method by providing the `ShapeType`.
+`ShapeFactory` كلاس مصنع بسيط بينشئ ويرجّع كائن شكل محدد عن طريق ميثود `createShape()` لما نديه `ShapeType`.
 
-The `ShapeFlyweightFactory` is a flyweight factory which contains a map of flyweight objects - `shapesMap`. When the concrete flyweight is requested via the `getShape()` method, the flyweight factory checks whether it exists in the map and returns it from there. Otherwise, a new instance of the shape is created using the `ShapeFactory` and persisted in the map object for further usage.
+`ShapeFlyweightFactory` مصنع وزن خفيف فيه خريطة بكائنات الوزن الخفيف - `shapesMap`. لما نطلب وزن خفيف محدد عن طريق ميثود `getShape()`، المصنع بيتأكد إن كان موجود في الخريطة ويرجّعه منها. لو مش موجود، نسخة جديدة من الشكل تتعمل باستخدام `ShapeFactory` وتتخزّن في الخريطة عشان نستخدمها بعدين.
 
-The `FlyweightExample` initialises and contains the `ShapeFlyweightFactory` object. Also, it contains a list of positioned shape - `shapesList` - which is built using the `ShapeFlyweightFactory` and flyweight positioned shape objects.
+`FlyweightExample` بيهيّئ ويحتوي على كائن `ShapeFlyweightFactory`. كمان فيه قائمة بالأشكال ذات الموضع - `shapesList` - اتبنت باستخدام `ShapeFlyweightFactory` وكائنات الأشكال ذات الموضع بتاعة الوزن الخفيف.
 
 ### ShapeType
 
-A special kind of class - `enumeration` - to define different shape types.
+نوع خاص من الكلاسات - `enumeration` - لتعريف أنواع الأشكال المختلفة.
 
 ```dart
 enum ShapeType {
@@ -37,7 +37,7 @@ enum ShapeType {
 
 ### IPositionedShape
 
-An interface that defines the `render()` method to be implemented by concrete shape classes.
+واجهة بتعرّف ميثود `render()` اللي لازم كلاسات الأشكال الملموسة تنفّذها.
 
 ```dart
 abstract interface class IPositionedShape {
@@ -45,9 +45,9 @@ abstract interface class IPositionedShape {
 }
 ```
 
-### Concrete shapes
+### الأشكال الملموسة
 
-- `Circle` - a specific implementation of the `IPositionedShape` interface representing the shape of a circle.
+- `Circle` - تنفيذ محدد لواجهة `IPositionedShape` بيمثّل شكل الدايرة.
 
 ```dart
 class Circle implements IPositionedShape {
@@ -77,7 +77,7 @@ class Circle implements IPositionedShape {
 }
 ```
 
-- `Square` - a specific implementation of the `IPositionedShape` interface representing the shape of a square.
+- `Square` - تنفيذ محدد لواجهة `IPositionedShape` بيمثّل شكل المربع.
 
 ```dart
 class Square implements IPositionedShape {
@@ -108,7 +108,7 @@ class Square implements IPositionedShape {
 
 ### ShapeFactory
 
-A simple factory class that defines the `createShape()` method to create a concrete shape by providing its type.
+كلاس مصنع بسيط بيعرّف ميثود `createShape()` عشان ينشئ شكل ملموس لما نديه نوعه.
 
 ```dart
 class ShapeFactory {
@@ -129,7 +129,7 @@ class ShapeFactory {
 
 ### ShapeFlyweightFactory
 
-A flyweight factory class that keeps track of all the flyweight objects and creates them if needed.
+كلاس مصنع وزن خفيف بيتتبّع كل كائنات الوزن الخفيف وينشئها لو محتاجينها.
 
 ```dart
 class ShapeFlyweightFactory {
@@ -152,11 +152,11 @@ class ShapeFlyweightFactory {
 }
 ```
 
-### Example
+### مثال
 
-`FlyweightExample` initialises and contains the `ShapeFlyweightFactory` class object. Also, for demonstration purposes, the `ShapeFactory` object is initialised here, too. Based on the selected option, either the `ShapeFactory` or `ShapeFlyweightFactory` is used to populate a list of `IPositionedShape` objects which are rendered in the background of the example screen.
+`FlyweightExample` بيهيّئ ويحتوي على كائن كلاس `ShapeFlyweightFactory`. وكمان، عشان نوضّح الفكرة، كلاس `ShapeFactory` اتهيّأ هنا كمان. حسب الاختيار، بنستخدم إما `ShapeFactory` أو `ShapeFlyweightFactory` عشان نملأ قائمة بكائنات `IPositionedShape` اللي بتترسم في خلفية شاشة المثال.
 
-With the `ShapeFlyweightFactory`, client - `FlyweightExample` widget - does not care about the flyweight objects' creation or management. `IPositionedShape` objects are requested from the factory by passing the `ShapeType`, flyweight factory keeps all the instances of the needed shapes itself, only returns references to them. Hence, only a single instance of a shape object per type could be created and reused when needed.
+مع `ShapeFlyweightFactory`، العميل - ويدجت `FlyweightExample` - مش مهمّه إنشاء أو إدارة كائنات الوزن الخفيف. كائنات `IPositionedShape` بطلبوها من المصنع بتمرير `ShapeType`، ومصنع الوزن الخفيف بيحتفظ بنسخ الأشكال المطلوبة كلها عنده، وبرجّع بس إشارات ليها. فبيمكننا ننشئ نسخة واحدة بس من كل نوع شكل ونعيد استخدامها لما نحتاجها.
 
 ```dart
 class FlyweightExample extends StatefulWidget {

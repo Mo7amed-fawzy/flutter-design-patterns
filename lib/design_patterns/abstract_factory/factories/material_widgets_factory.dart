@@ -10,7 +10,7 @@ class MaterialWidgetsFactory implements IWidgetsFactory {
   const MaterialWidgetsFactory();
 
   @override
-  String getTitle() => 'Android widgets';
+  String getTitle() => 'ويدجتس Android';
 
   @override
   IActivityIndicator createActivityIndicator() => const AndroidActivityIndicator();

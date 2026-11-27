@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../constants/constants.dart';
 import '../../../../design_patterns/prototype/prototype.dart';
+import '../../../../themes.dart';
 import '../../../platform_specific/platform_button.dart';
 
 class ShapeColumn extends StatelessWidget {
@@ -25,11 +26,11 @@ class ShapeColumn extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
             Expanded(
-              child: _ShapeWithLabel(label: 'Original shape', child: shape.render()),
+              child: _ShapeWithLabel(label: 'الشكل الأصلي', child: shape.render()),
             ),
             Expanded(
               child: _ShapeWithLabel(
-                label: 'Cloned shape',
+                label: 'الشكل المستنسخ',
                 child: shapeClone == null
                     ? const SizedBox(height: 120.0, width: 120.0, child: Placeholder())
                     : shapeClone!.render(),
@@ -38,16 +39,16 @@ class ShapeColumn extends StatelessWidget {
           ],
         ),
         PlatformButton(
-          materialColor: Colors.black,
+          materialColor: appPrimary,
           materialTextColor: Colors.white,
           onPressed: onRandomisePropertiesPressed,
-          text: 'Randomise properties',
+          text: 'خلي الخصائص عشوائية',
         ),
         PlatformButton(
-          materialColor: Colors.black,
+          materialColor: appPrimary,
           materialTextColor: Colors.white,
           onPressed: onClonePressed,
-          text: 'Clone',
+          text: 'انسخ',
         ),
       ],
     );

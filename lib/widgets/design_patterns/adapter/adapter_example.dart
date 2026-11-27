@@ -16,9 +16,9 @@ class AdapterExample extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            ContactsSection(adapter: JsonContactsAdapter(), headerText: 'Contacts from JSON API:'),
+            ContactsSection(adapter: JsonContactsAdapter(), headerText: 'جهات الاتصال من API بتاع JSON:'),
             SizedBox(height: LayoutConstants.spaceL),
-            ContactsSection(adapter: XmlContactsAdapter(), headerText: 'Contacts from XML API:'),
+            ContactsSection(adapter: XmlContactsAdapter(), headerText: 'جهات الاتصال من API بتاع XML:'),
           ],
         ),
       ),

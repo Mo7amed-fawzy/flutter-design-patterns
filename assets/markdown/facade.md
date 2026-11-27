@@ -1,29 +1,29 @@
-## Class diagram
+## مخطط الكلاس
 
-![Facade Class Diagram](resource:assets/images/facade/facade.png)
+![مخطط كلاس واجهة مجمّعة](resource:assets/images/facade/facade.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of **Facade** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **واجهة مجمّعة**.
 
-![Facade Implementation Class Diagram](resource:assets/images/facade/facade_implementation.png)
+![مخطط تنفيذ كلاس واجهة مجمّعة](resource:assets/images/facade/facade_implementation.png)
 
-There are several APIs provided to communicate with smart devices (turn them on and off): `AudioApi`, `CameraApi`, `PlaystationApi`, `SmartHomeApi` and `TvApi`. `NetflixApi` provides methods to connect to the Netflix platform, disconnect from it and play the selected movie.
+فيه كذا API عشان نتواصل مع الأجهزة الذكية (نشغّلها ونطفّيها): `AudioApi`، `CameraApi`، `PlaystationApi`، `SmartHomeApi` و`TvApi`. و`NetflixApi` بيوفّر دوالات عشان نتصل بمنصة نتفليكس، نفصل منها، ونشغّل الفيلم المختار.
 
-APIs are used by the facade classes:
+الـ APIs بيستخدموها كلاسات الواجهة المجمّعة:
 
-- `GamingFacade` - uses the `PlaystationApi` and `CameraApi` and provides methods related to gaming and streaming actions;
-- `SmartHomeFacade` - uses the `AudioApi`, `CameraApi`, `SmartHomeApi`, `TvApi` and `NetflixApi`. It provides methods for gaming, streaming actions (`GamingFacade` is reused with some additional communication together with other smart devices) and actions related to playing a movie from the Netflix platform.
+- `GamingFacade` - بيستخدم `PlaystationApi` و`CameraApi` وبيوفّر دوالات متعلقة بالألعاب والبث؛
+- `SmartHomeFacade` - بيستخدم `AudioApi`، `CameraApi`، `SmartHomeApi`، `TvApi` و`NetflixApi`. وبيوفّر دوالات للألعاب والبث (`GamingFacade` اتستخدم تاني مع تواصل إضافي مع الأجهزة الذكية التانية) ودوالات متعلقة بتشغيل فيلم من منصة نتفليكس.
 
-Both of the facades use the `SmartHomeState` class to save the current state of smart devices.
+الواجهتين الاتنين بيستخدموا كلاس `SmartHomeState` عشان يحفظوا الحالة الحالية للأجهزة الذكية.
 
-`FacadeExample` widget contains the `SmartHomeFacade` to communicate with the smart devices using the provided action methods in the facade.
+ويدجت `FacadeExample` بيحتوي على `SmartHomeFacade` عشان يتواصل مع الأجهزة الذكية بالدوالات اللي الواجهة بتوفّرها.
 
-### APIs
+### الـ APIs
 
-- `AudioApi` - an API to turn the smart speakers ON/OFF.
+- `AudioApi` - API لتشغيل وإطفاء السماعات الذكية.
 
 ```dart
 class AudioApi {
@@ -35,7 +35,7 @@ class AudioApi {
 }
 ```
 
-- `CameraApi` - an API to turn the streaming camera ON/OFF.
+- `CameraApi` - API لتشغيل وإطفاء كاميرا البث.
 
 ```dart
 class CameraApi {
@@ -47,7 +47,7 @@ class CameraApi {
 }
 ```
 
-- `NetflixApi` - an API to connect to the Netflix platform, disconnect from it and play the movie.
+- `NetflixApi` - API عشان نتصل بمنصة نتفليكس، نفصل منها، ونشغّل الفيلم.
 
 ```dart
 class NetflixApi {
@@ -64,7 +64,7 @@ class NetflixApi {
 }
 ```
 
-- `PlaystationApi` - an API to turn the gaming console (PlayStation) ON/OFF.
+- `PlaystationApi` - API لتشغيل وإطفاء جهاز الألعاب (PlayStation).
 
 ```dart
 class PlaystationApi {
@@ -76,7 +76,7 @@ class PlaystationApi {
 }
 ```
 
-- `SmartHomeApi` - an API to turn the smart lights ON/OFF.
+- `SmartHomeApi` - API لتشغيل وإطفاء الإضاءة الذكية.
 
 ```dart
 class SmartHomeApi {
@@ -88,7 +88,7 @@ class SmartHomeApi {
 }
 ```
 
-- `TvApi` - an API to turn the smart TV ON/OFF.
+- `TvApi` - API لتشغيل وإطفاء التلفزيون الذكي.
 
 ```dart
 class TvApi {
@@ -102,7 +102,7 @@ class TvApi {
 
 ### SmartHomeState
 
-A class that holds the current state of all the smart devices at home.
+كلاس بيخزّن الحالة الحالية لكل الأجهزة الذكية في البيت.
 
 ```dart
 class SmartHomeState {
@@ -117,12 +117,12 @@ class SmartHomeState {
 
 ### GamingFacade
 
-A facade class that uses APIs of the PlayStation and streaming camera and provides simplified methods to use them:
+كلاس واجهة مجمّعة بيستخدم APIs بتاعة PlayStation وكاميرا البث وبيوفّر دوالات مبسّطة لاستخدامهم:
 
-- `startGaming()` - uses the `PlaystationApi` to turn the gaming console on;
-- `stopGaming()` - uses the `PlaystationApi` to turn the gaming console off;
-- `startStreaming()` - uses the `CameraApi` to turn the streaming camera on and calls the `startGaming` method;
-- `stopStreaming()` - uses the `CameraApi` to turn the streaming camera off and calls the `stopGaming` method.
+- `startGaming()` - بيستخدم `PlaystationApi` عشان يشغّل جهاز الألعاب؛
+- `stopGaming()` - بيستخدم `PlaystationApi` عشان يطفّي جهاز الألعاب؛
+- `startStreaming()` - بيستخدم `CameraApi` عشان يشغّل كاميرا البث وبيستدعي ميثود `startGaming`؛
+- `stopStreaming()` - بيستخدم `CameraApi` عشان يطفّي كاميرا البث وبيستدعي ميثود `stopGaming`.
 
 ```dart
 class GamingFacade {
@@ -156,14 +156,14 @@ class GamingFacade {
 
 ### SmartHomeFacade
 
-A facade class that uses APIs of the smart TV, audio devices, Netflix platform and smart home equipment. Also, `GamingFacade` is used. Several methods are provided to simplify smart home actions:
+كلاس واجهة مجمّعة بيستخدم APIs بتاعة التلفزيون الذكي والأجهزة الصوتية ومنصة نتفليكس ومعدات البيت الذكي. كمان بيستخدم `GamingFacade`. وفيه كذا ميثود عشان تبسّط أفعال البيت الذكي:
 
-- `startMovie()` - uses several different APIs to turn off the lights, turn on the smart TV and speakers, connect to the Netflix platform and start playing the selected movie;
-- `stopMovie()` - uses several different APIs to disconnect from the Netflix, turn off the smart TV and speakers, also turns the lights back on;
-- `startGaming()` - uses the `SmartHomeApi` to turn the lights off, turns the smart TV on via the `TvApi` and calls the `GamingFacade` to start the gaming session;
-- `stopGaming()` - uses the `GamingFacade` to stop the gaming session, turns the smart TV off using the `TvApi` and turns the lights back on via `SmartHomeApi`;
-- `startStreaming()` - uses the `SmartHomeApi` to turn the lights on, turns the smart TV on via the `TvApi` and calls the `GamingFacade` to start the streaming session;
-- `stopStreaming()` - uses the `GamingFacade` to stop the streaming session, turns the smart TV off using the `TvApi` and turns the lights back on via `SmartHomeApi`.
+- `startMovie()` - بيستخدم كذا API مختلف عشان يطفّي النور، يشغّل التلفزيون والسماعات، يتصل بمنصة نتفليكس، ويبدأ تشغيل الفيلم المختار؛
+- `stopMovie()` - بيستخدم كذا API مختلف عشان يفصل من نتفليكس، يطفّي التلفزيون والسماعات، ويرجّع النور شغّال؛
+- `startGaming()` - بيستخدم `SmartHomeApi` عشان يطفّي النور، يشغّل التلفزيون عن طريق `TvApi`، وبيستدعي `GamingFacade` عشان يبدأ جلسة الألعاب؛
+- `stopGaming()` - بيستخدم `GamingFacade` عشان يوقف جلسة الألعاب، يطفّي التلفزيون بـ`TvApi`، ويرجّع النور شغّال بـ`SmartHomeApi`؛
+- `startStreaming()` - بيستخدم `SmartHomeApi` عشان يشغّل النور، يشغّل التلفزيون عن طريق `TvApi`، وبيستدعي `GamingFacade` عشان يبدأ جلسة البث؛
+- `stopStreaming()` - بيستخدم `GamingFacade` عشان يوقف جلسة البث، يطفّي التلفزيون بـ`TvApi`، ويرجّع النور شغّال بـ`SmartHomeApi`.
 
 ```dart
 class SmartHomeFacade {
@@ -222,9 +222,9 @@ class SmartHomeFacade {
 }
 ```
 
-### Example
+### مثال
 
-`FacadeExample` widget contains the `SmartHomeState` which holds the current state of smart devices and `SmartHomeFacade` to simplify the "smart actions". This widget only knows the simplified methods provided by the smart home facade but does not care about their implementation details, dependencies between classes or other facades and the amount of different APIs used to execute the single action. This allows implementing a complicated logic to handle the smart home actions just by turning the switch ON/OFF in `ModeSwitcher` widgets. Also, the implementation details of the smart devices' handling methods in the `SmartHomeFacade` could be changed/improved without affecting the UI code.
+ويدجت `FacadeExample` بيحتوي على `SmartHomeState` اللي بيخزّن الحالة الحالية للأجهزة الذكية و`SmartHomeFacade` عشان يبسّط "الأفعال الذكية". الويدجت ده بيعرف بس الدوالات المبسّطة اللي واجهة البيت الذكي بتقدّمها، ومش مهمّه تفاصيل تنفيذها أو التبعيات بين الكلاسات أو الواجهات التانية أو عدد الـ APIs المختلفة اللي بتنفّذ فعل واحد. ده بيخلّينا ننفّذ منطق معقّد للتعامل مع أفعال البيت الذكي بمجرّد إننا نفتح أو نغلق المفتاح في ويدجتات `ModeSwitcher`. كمان تفاصيل تنفيذ دوالات التعامل مع الأجهزة الذكية في `SmartHomeFacade` ممكن تتغيّر أو تتحسّن من غير ما تؤثّر على كود الـ UI.
 
 ```dart
 class FacadeExample extends StatefulWidget {

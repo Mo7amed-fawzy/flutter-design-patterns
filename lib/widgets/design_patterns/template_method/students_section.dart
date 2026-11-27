@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/template_method/template_method.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'students_data_table.dart';
 
@@ -50,10 +51,10 @@ class _StudentsSectionContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return students.isEmpty
         ? PlatformButton(
-            materialColor: Colors.black,
+            materialColor: appPrimary,
             materialTextColor: Colors.white,
             onPressed: onPressed,
-            text: "Calculate BMI and get students' data",
+            text: "احسب مؤشر كتلة الجسم وهات بيانات الطلاب",
           )
         : StudentsDataTable(students: students);
   }

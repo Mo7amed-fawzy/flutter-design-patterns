@@ -6,14 +6,14 @@ class IosAlertDialog extends CustomDialog {
   const IosAlertDialog();
 
   @override
-  String getTitle() => 'iOS Alert Dialog';
+  String getTitle() => 'مربع حوار تنبيه iOS';
 
   @override
   Widget create(BuildContext context) {
     return CupertinoAlertDialog(
       title: Text(getTitle()),
-      content: const Text('This is the cupertino-style alert dialog!'),
-      actions: <Widget>[CupertinoButton(onPressed: Navigator.of(context).pop, child: const Text('Close'))],
+      content: const Text('ده مربع حوار بطراز Cupertino!'),
+      actions: <Widget>[CupertinoButton(onPressed: Navigator.of(context).pop, child: const Text('إغلاق'))],
     );
   }
 }

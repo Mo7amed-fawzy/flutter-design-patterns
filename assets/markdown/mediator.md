@@ -1,37 +1,37 @@
-## Class diagram
+## مخطط الكلاس
 
-![Mediator Class Diagram](resource:assets/images/mediator/mediator.png)
+![مخطط كلاس الوسيط](resource:assets/images/mediator/mediator.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Mediator** design pattern:
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **الوسيط**:
 
-![Mediator Implementation Class Diagram](resource:assets/images/mediator/mediator_implementation.png)
+![مخطط تنفيذ كلاس الوسيط](resource:assets/images/mediator/mediator_implementation.png)
 
-`TeamMember` is a base class that is used by all the specific team member classes. The class contains `name`, `lastNotification` and `notificationHub` properties, provides several methods:
+`TeamMember` كلاس أساسي بتستخدمه كل كلاسات أعضاء الفريق المحددة. الكلاس فيه خاصيّات `name` و`lastNotification` و`notificationHub`، وبيوفّر كذا ميثود:
 
-- `receive()` - receives the notification from the notification hub;
-- `send()` - sends a notification;
-- `sendTo<T>()` - sends a notification to specific team members.
+- `receive()` - بيتلقّى الإشعار من مركز الإشعارات؛
+- `send()` - بيبعّت إشعار؛
+- `sendTo<T>()` - بيبعّت إشعار لأعضاء فريق محددين.
 
-`Admin`, `Developer` and `Tester` are concrete team member classes that extend the abstract class `TeamMember` as well as override the default `toString()` method.
+`Admin` و`Developer` و`Tester` كلاسات أعضاء فريق ملموسة بترث من الكلاس المجرّد `TeamMember` وكمان بيعملوا override للميثود الافتراضي `toString()`.
 
-`NotificationHub` defines an interface for all the specific notification hubs:
+`NotificationHub` بيعرّف واجهة لكل مراكز الإشعارات المحددة:
 
-- `getTeamMembers()` - returns a list of team members of the hub;
-- `register()` - registers a team member to the hub;
-- `send()` - sends a notification to registered team members;
-- `sendTo<T>()` - sends a notification to specific registered team members.
+- `getTeamMembers()` - بيرجّع قائمة بأعضاء الفريق في المركز؛
+- `register()` - بيسجّل عضو فريق في المركز؛
+- `send()` - بيبعّت إشعار للأعضاء المسجّلين؛
+- `sendTo<T>()` - بيبعّت إشعار لأعضاء مسجّلين محددين.
 
-`TeamNotificationHub` is a concrete notification hub that implements the `NotificationHub` interface. Also, this class contain a list of registered team members - `teamMembers`.
+`TeamNotificationHub` مركز إشعارات ملموس بينفّذ واجهة `NotificationHub`. وكمان الكلاس ده فيه قائمة بالأعضاء المسجّلين - `teamMembers`.
 
-`MediatorExample` initialises and contains a notification hub property to send and receive notifications, register team members to the hub.
+`MediatorExample` بيهيّئ ويحتوي على خاصية مركز إشعارات عشان يبعّت ويستقبل الإشعارات ويسجّل أعضاء الفريق في المركز.
 
 ### TeamMember
 
-A base class implementing methods for all the specific team member classes. Method `receive()` sets the `lastNotification` value, `send()` and `sendTo<T>()` methods send notification by using the corresponding `notificationHub` methods.
+كلاس أساسي بينفّذ دوالات لكل كلاسات أعضاء الفريق المحددة. ميثود `receive()` بتحط قيمة `lastNotification`، وميثودي `send()` و`sendTo<T>()` بيبعّتوا إشعار باستخدام ميثودات `notificationHub` المناسبة.
 
 ```dart
 base class TeamMember {
@@ -58,11 +58,11 @@ base class TeamMember {
 }
 ```
 
-### Concrete team member classes
+### كلاسات أعضاء الفريق الملموسة
 
-All of the specific team member classes extend the `TeamMember` and override the default `toString()` method.
+كل كلاسات أعضاء الفريق المحددة بترث من `TeamMember` وبتعمل override للميثود الافتراضي `toString()`.
 
-- `Admin` - a team member class representing the admin role.
+- `Admin` - كلاس عضو فريق بيمثّل دور المدير.
 
 ```dart
 final class Admin extends TeamMember {
@@ -75,7 +75,7 @@ final class Admin extends TeamMember {
 }
 ```
 
-- `Developer` - a team member class representing the developer role.
+- `Developer` - كلاس عضو فريق بيمثّل دور المطوّر.
 
 ```dart
 final class Developer extends TeamMember {
@@ -88,7 +88,7 @@ final class Developer extends TeamMember {
 }
 ```
 
-- `Tester` - a team member class representing the tester (QA) role.
+- `Tester` - كلاس عضو فريق بيمثّل دور المختبر (QA).
 
 ```dart
 final class Tester extends TeamMember {
@@ -103,7 +103,7 @@ final class Tester extends TeamMember {
 
 ### NotificationHub
 
-An abstract interface class that defines methods to be implemented by specific notification hub classes. Method `getTeamMembers()` returns a list of registered team members to the hub, `register()` registers a new member to the hub. Method `send()` sends the notification to all the registered team members to the hub (excluding sender) while `sendTo<T>()` sends the notification to team members of a specific type (excluding sender).
+كلاس واجهة مجرّد بيعرّف دوالات لازم كلاسات مراكز الإشعارات المحددة تنفّذها. ميثود `getTeamMembers()` بترجّع قائمة بالأعضاء المسجّلين في المركز، و`register()` بيسجّل عضو جديد فيه. ميثود `send()` بتبعّت الإشعار لكل الأعضاء المسجّلين في المركز (ما عدا اللي بعت)، أما `sendTo<T>()` فبتبعّت الإشعار لأعضاء من نوع معيّن (ما عدا اللي بعت).
 
 ```dart
 abstract interface class NotificationHub {
@@ -116,7 +116,7 @@ abstract interface class NotificationHub {
 
 ### TeamNotificationHub
 
-A specific notification hub implementing `NotificationHub` interface. The class also contains private `teamMembers` property - a list of registered team members to the hub.
+مركز إشعارات محدد بينفّذ واجهة `NotificationHub`. الكلاس كمان فيه خاصية خاصة `teamMembers` - قائمة بالأعضاء المسجّلين في المركز.
 
 ```dart
 class TeamNotificationHub implements NotificationHub {
@@ -159,11 +159,11 @@ class TeamNotificationHub implements NotificationHub {
 }
 ```
 
-### Example
+### مثال
 
-The `MediatorExample` widget initialises the `TeamNotificationHub` and later uses it to send notifications between team members.
+ويدجت `MediatorExample` بيهيّئ `TeamNotificationHub` وبعدين بيستخدمه عشان يبعّت الإشعارات بين أعضاء الفريق.
 
-Specific team members do not contain any reference about the others, they are completely decoupled. For communication, the notification hub is used that handles all the necessary logic to send and receive notifications from the team.
+أعضاء الفريق المحددين ما عندهم أي إشارة لبعضهم، وهم منفصلين تماماً. عشان يتواصلوا، بيستخدموا مركز الإشعارات اللي بيتولّى كل المنطق المطلوب لإرسال واستقبال إشعارات الفريق.
 
 ```dart
 class MediatorExample extends StatefulWidget {

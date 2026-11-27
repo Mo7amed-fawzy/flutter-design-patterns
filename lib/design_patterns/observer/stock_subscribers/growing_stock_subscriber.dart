@@ -4,7 +4,7 @@ import '../stock_subscriber.dart';
 
 class GrowingStockSubscriber extends StockSubscriber {
   GrowingStockSubscriber() {
-    title = 'Growing stocks';
+    title = 'الأسهم الصاعدة';
   }
 
   @override

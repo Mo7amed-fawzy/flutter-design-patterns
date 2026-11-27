@@ -19,22 +19,22 @@ class StudentsDataTable extends StatelessWidget {
         dataRowMinHeight: LayoutConstants.spaceXL,
         columns: const <DataColumn>[
           DataColumn(
-            label: Text('Name', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الاسم', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
           ),
           DataColumn(
-            label: Text('Age', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('العمر', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
             numeric: true,
           ),
           DataColumn(
-            label: Text('Height', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الطول', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
             numeric: true,
           ),
           DataColumn(
-            label: Text('Weight', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الوزن', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
             numeric: true,
           ),
           DataColumn(
-            label: Text('BMI', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('مؤشر كتلة الجسم', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
             numeric: true,
           ),
         ],

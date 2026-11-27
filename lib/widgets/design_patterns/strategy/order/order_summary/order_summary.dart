@@ -21,13 +21,13 @@ class OrderSummary extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Order summary', style: Theme.of(context).textTheme.titleLarge),
+            Text('ملخص الطلب', style: Theme.of(context).textTheme.titleLarge),
             const Divider(),
-            OrderSummaryRow(fontFamily: 'Roboto', label: 'Subtotal', value: order.price),
+            OrderSummaryRow(fontFamily: 'Tajawal', label: 'المجموع الفرعي', value: order.price),
             const SizedBox(height: LayoutConstants.spaceM),
-            OrderSummaryRow(fontFamily: 'Roboto', label: 'Shipping', value: shippingPrice),
+            OrderSummaryRow(fontFamily: 'Tajawal', label: 'الشحن', value: shippingPrice),
             const Divider(),
-            OrderSummaryRow(fontFamily: 'RobotoMedium', label: 'Order total', value: total),
+            OrderSummaryRow(fontFamily: 'Tajawal', label: 'إجمالي الطلب', value: total),
           ],
         ),
       ),

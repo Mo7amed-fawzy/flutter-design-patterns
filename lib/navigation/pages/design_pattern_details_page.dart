@@ -25,14 +25,13 @@ class DesignPatternDetailsPage extends ConsumerWidget {
           return TabsLayout(designPattern: pattern);
         },
       ),
-      loading: () => Center(
+      loading: () => const Center(
         child: CircularProgressIndicator(
-          backgroundColor: lightBackgroundColor,
-          valueColor: AlwaysStoppedAnimation<Color>(Colors.black.withValues(alpha: 0.65)),
+          backgroundColor: appSoftSurface,
+          valueColor: AlwaysStoppedAnimation<Color>(appPrimary),
         ),
       ),
-      error: (_, _) =>
-          Center(child: Text('Welcome to the Dart side...', style: Theme.of(context).textTheme.titleMedium)),
+      error: (_, _) => Center(child: Text('آه، حصل حاجة غلط...', style: Theme.of(context).textTheme.titleMedium)),
     );
   }
 }

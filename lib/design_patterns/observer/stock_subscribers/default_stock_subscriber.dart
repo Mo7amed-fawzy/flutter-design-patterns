@@ -3,7 +3,7 @@ import '../stock_subscriber.dart';
 
 class DefaultStockSubscriber extends StockSubscriber {
   DefaultStockSubscriber() {
-    title = 'All stocks';
+    title = 'كل الأسهم';
   }
 
   @override

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../../design_patterns/flyweight/flyweight.dart';
+import '../../../themes.dart';
 import 'positioned_shape_wrapper.dart';
 
 class FlyweightExample extends StatefulWidget {
@@ -74,18 +75,15 @@ class _FlyweightExampleState extends State<FlyweightExample> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             SwitchListTile.adaptive(
-              title: const Text('Use flyweight factory', style: TextStyle(fontWeight: FontWeight.bold)),
-              activeTrackColor: Colors.black,
+              title: const Text('استخدم مصنع الوزن الخفيف', style: TextStyle(fontWeight: FontWeight.bold)),
+              activeTrackColor: appPrimary,
               value: _useFlyweightFactory,
               onChanged: _toggleUseFlyweightFactory,
             ),
           ],
         ),
         Center(
-          child: Text(
-            'Shape instances count: $_shapeInstancesCount',
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
+          child: Text('عدد نسخ الأشكال: $_shapeInstancesCount', style: const TextStyle(fontWeight: FontWeight.bold)),
         ),
       ],
     );

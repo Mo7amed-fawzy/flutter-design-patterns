@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/command/index.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'command_history_column.dart';
 import 'shape_container.dart';
@@ -50,29 +51,29 @@ class _CommandExampleState extends State<CommandExample> {
             ShapeContainer(shape: _shape),
             const SizedBox(height: LayoutConstants.spaceM),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _changeColor,
-              text: 'Change color',
+              text: 'غيّر اللون',
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _changeHeight,
-              text: 'Change height',
+              text: 'غيّر الارتفاع',
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _changeWidth,
-              text: 'Change width',
+              text: 'غيّر العرض',
             ),
             const Divider(),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _commandHistory.isEmpty ? null : _undo,
-              text: 'Undo',
+              text: 'تراجع',
             ),
             const SizedBox(height: LayoutConstants.spaceM),
             Row(children: <Widget>[CommandHistoryColumn(commandList: _commandHistory.commandHistoryList)]),

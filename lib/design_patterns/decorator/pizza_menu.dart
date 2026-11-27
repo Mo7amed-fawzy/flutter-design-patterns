@@ -5,13 +5,13 @@ import 'pizza_toppings/pizza_toppings.dart';
 
 class PizzaMenu {
   final Map<int, PizzaToppingData> _pizzaToppingsDataMap = {
-    1: PizzaToppingData('Basil'),
-    2: PizzaToppingData('Mozzarella'),
-    3: PizzaToppingData('Olive Oil'),
-    4: PizzaToppingData('Oregano'),
-    5: PizzaToppingData('Pecorino'),
-    6: PizzaToppingData('Pepperoni'),
-    7: PizzaToppingData('Sauce'),
+    1: PizzaToppingData('ريحان'),
+    2: PizzaToppingData('موزاريلا'),
+    3: PizzaToppingData('زيت زيتون'),
+    4: PizzaToppingData('أوريجانو'),
+    5: PizzaToppingData('بيكورينو'),
+    6: PizzaToppingData('ببروني'),
+    7: PizzaToppingData('صوص'),
   };
 
   Map<int, PizzaToppingData> getPizzaToppingsDataMap() => _pizzaToppingsDataMap;
@@ -24,7 +24,7 @@ class PizzaMenu {
   };
 
   Pizza _getMargherita() {
-    Pizza pizza = const PizzaBase('Pizza Margherita');
+    Pizza pizza = const PizzaBase('بيتزا مارغريتا');
     pizza = Sauce(pizza);
     pizza = Mozzarella(pizza);
     pizza = Basil(pizza);
@@ -36,7 +36,7 @@ class PizzaMenu {
   }
 
   Pizza _getPepperoni() {
-    Pizza pizza = const PizzaBase('Pizza Pepperoni');
+    Pizza pizza = const PizzaBase('بيتزا بيبروني');
     pizza = Sauce(pizza);
     pizza = Mozzarella(pizza);
     pizza = Pepperoni(pizza);
@@ -46,7 +46,7 @@ class PizzaMenu {
   }
 
   Pizza _getCustom(Map<int, PizzaToppingData> pizzaToppingsDataMap) {
-    Pizza pizza = const PizzaBase('Custom Pizza');
+    Pizza pizza = const PizzaBase('بيتزا مخصصة');
 
     if (pizzaToppingsDataMap[1]!.selected) pizza = Basil(pizza);
     if (pizzaToppingsDataMap[2]!.selected) pizza = Mozzarella(pizza);

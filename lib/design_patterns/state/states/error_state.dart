@@ -15,7 +15,7 @@ class ErrorState implements IState {
   @override
   Widget render() {
     return const Text(
-      'Oops! Something went wrong...',
+      'أوه! حصلت مشكلة...',
       style: TextStyle(color: Colors.red, fontSize: 24.0),
       textAlign: TextAlign.center,
     );

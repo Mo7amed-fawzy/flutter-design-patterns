@@ -19,10 +19,10 @@ class OrdersDatatable extends StatelessWidget {
         dataRowMinHeight: LayoutConstants.spaceXL,
         columns: const <DataColumn>[
           DataColumn(
-            label: Text('Dishes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الأطباق', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
           ),
           DataColumn(
-            label: Text('Total', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+            label: Text('الإجمالي', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
             numeric: true,
           ),
         ],

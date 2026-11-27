@@ -11,31 +11,31 @@ class CompositeExample extends StatelessWidget {
   const CompositeExample();
 
   Widget _buildMediaDirectory() {
-    final musicDirectory = Directory('Music')
+    final musicDirectory = Directory('موسيقى')
       ..addFile(const AudioFile(title: 'Darude - Sandstorm.mp3', size: 2612453))
       ..addFile(const AudioFile(title: 'Toto - Africa.mp3', size: 3219811))
       ..addFile(const AudioFile(title: 'Bag Raiders - Shooting Stars.mp3', size: 3811214));
 
-    final moviesDirectory = Directory('Movies')
+    final moviesDirectory = Directory('أفلام')
       ..addFile(const VideoFile(title: 'The Matrix.avi', size: 951495532))
       ..addFile(const VideoFile(title: 'The Matrix Reloaded.mp4', size: 1251495532));
 
-    final catPicturesDirectory = Directory('Cats')
-      ..addFile(const ImageFile(title: 'Cat 1.jpg', size: 844497))
-      ..addFile(const ImageFile(title: 'Cat 2.jpg', size: 975363))
-      ..addFile(const ImageFile(title: 'Cat 3.png', size: 1975363));
+    final catPicturesDirectory = Directory('قطط')
+      ..addFile(const ImageFile(title: 'قط 1.jpg', size: 844497))
+      ..addFile(const ImageFile(title: 'قط 2.jpg', size: 975363))
+      ..addFile(const ImageFile(title: 'قط 3.png', size: 1975363));
 
-    final picturesDirectory = Directory('Pictures')
+    final picturesDirectory = Directory('صور')
       ..addFile(catPicturesDirectory)
-      ..addFile(const ImageFile(title: 'Not a cat.png', size: 2971361));
+      ..addFile(const ImageFile(title: 'مش قط.png', size: 2971361));
 
-    final mediaDirectory = Directory('Media', isInitiallyExpanded: true)
+    final mediaDirectory = Directory('وسائط', isInitiallyExpanded: true)
       ..addFile(musicDirectory)
       ..addFile(musicDirectory)
       ..addFile(moviesDirectory)
       ..addFile(picturesDirectory)
-      ..addFile(Directory('New Folder'))
-      ..addFile(const TextFile(title: 'Nothing suspicious there.txt', size: 430791))
+      ..addFile(Directory('مجلد جديد'))
+      ..addFile(const TextFile(title: 'مفيش حاجة غريبة هنا.txt', size: 430791))
       ..addFile(const TextFile(title: 'TeamTrees.txt', size: 104));
 
     return mediaDirectory;

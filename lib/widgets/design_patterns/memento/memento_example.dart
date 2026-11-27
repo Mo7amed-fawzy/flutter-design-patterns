@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/memento/memento.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'shape_container.dart';
 
@@ -39,17 +40,17 @@ class _MementoExampleState extends State<MementoExample> {
             ShapeContainer(shape: _originator.state),
             const SizedBox(height: LayoutConstants.spaceM),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _randomiseProperties,
-              text: 'Randomise properties',
+              text: 'خلي الخصائص عشوائية',
             ),
             const Divider(),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _commandHistory.isEmpty ? null : _undo,
-              text: 'Undo',
+              text: 'تراجع',
             ),
             const SizedBox(height: LayoutConstants.spaceM),
           ],

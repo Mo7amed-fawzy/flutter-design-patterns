@@ -1,27 +1,27 @@
-## Class diagram
+## مخطط الكلاس
 
-![Strategy Class Diagram](resource:assets/images/strategy/strategy.png)
+![مخطط كلاس الاستراتيجية](resource:assets/images/strategy/strategy.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Strategy** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **الاستراتيجية**.
 
-![Strategy Implementation Class Diagram](resource:assets/images/strategy/strategy_implementation.png)
+![مخطط تنفيذ نمط الاستراتيجية](resource:assets/images/strategy/strategy_implementation.png)
 
-`IShippingCostsStrategy` defines a common interface for all the specific strategies:
+`IShippingCostsStrategy` بيعرّف واجهة مشتركة لكل الاستراتيجيات المحددة:
 
-- `label` - a text label of the strategy which is used in UI;
-- `calculate()` - method to calculate shipping costs for the order. It uses information from the Order class object passed as a parameter.
+- `label` - عنوان نصي للاستراتيجية بيُستخدم في الواجهة؛
+- `calculate()` - ميثود لحساب تكلفة الشحن للطلب. بتستخدم معلومات من كائن كلاس Order اللي اتمرّر كبارامتر.
 
-`InStorePickupStrategy`, `ParcelTerminalShippingStrategy` and `PriorityShippingStrategy` are concrete implementations of the `IShippingCostsStrategy` interface. Each of the strategies provides a specific algorithm for the shipping costs calculation and defines it in the `calculate()` method.
+`InStorePickupStrategy` و`ParcelTerminalShippingStrategy` و`PriorityShippingStrategy` تنفيذات محددة للواجهة `IShippingCostsStrategy`. كل استراتيجية بتوفّر خوارزمية معيّنة لحساب تكلفة الشحن ومعرّفة جوّه الميثود `calculate()`.
 
-`StrategyExample` widget stores all different shipping costs calculation strategies in the `shippingCostsStrategyList` variable.
+ويدجت `StrategyExample` بيخزّن كل استراتيجيات حساب تكلفة الشحن المختلفة في المتغيّر `shippingCostsStrategyList`.
 
 ### IShippingCostsStrategy
 
-An interface that defines methods and properties to be implemented by all supported algorithms.
+واجهة بعرّف ميثودز وخصائص لازم كل الخوارزميات المدعومة تنفّذها.
 
 ```
 abstract interface class IShippingCostsStrategy {
@@ -30,9 +30,9 @@ abstract interface class IShippingCostsStrategy {
 }
 ```
 
-### Specific implementations of the `IShippingCostsStrategy` interface
+### تنفيذات محددة للواجهة `IShippingCostsStrategy`
 
-- `InStorePickupStrategy` - implements the shipping strategy which requires the customer to pick-up the order in the store. Hence, there are no shipping costs and the `calculate()` method returns 0.
+- `InStorePickupStrategy` - بينفّذ استراتيجية الشحن اللي بيتطلب من العميل يستلم الطلب من المحل. عشان كده مفيش تكاليف شحن والميثود `calculate()` بترجّع 0.
 
 ```dart
 class InStorePickupStrategy implements IShippingCostsStrategy {
@@ -44,7 +44,7 @@ class InStorePickupStrategy implements IShippingCostsStrategy {
 }
 ```
 
-- `ParcelTerminalShippingStrategy` - implements the shipping strategy when order is delivered using the parcel terminal service. When using parcel terminals, each order item is sent separately and the shipping cost depends on the parcel size. The final shipping price is calculated by adding up the separate shipping cost of each order item.
+- `ParcelTerminalShippingStrategy` - بينفّذ استراتيجية الشحن لما الطلب يتوصّل عبر خدمة نقاط استلام الطرود. لما بنستخدم نقاط الطرود، كل صنف في الطلب بيتشحن لوحده وتكلفة الشحن بتعتمد على حجم الطرد. وسعر الشحن النهائي بيتحسب بجمع تكاليف الشحن لكل صنف على حدة.
 
 ```dart
 class ParcelTerminalShippingStrategy implements IShippingCostsStrategy {
@@ -67,7 +67,7 @@ class ParcelTerminalShippingStrategy implements IShippingCostsStrategy {
 }
 ```
 
-- `PriorityShippingStrategy` - implements the shipping strategy which has a fixed shipping cost for a single order. In this case, the `calculate()` method returns a specific price of 9.99.
+- `PriorityShippingStrategy` - بينفّذ استراتيجية الشحن اللي ليها تكلفة ثابتة للطلب الواحد. في الحالة دي الميثود `calculate()` بترجّع سعر محدد وهو 9.99.
 
 ```dart
 class PriorityShippingStrategy implements IShippingCostsStrategy {
@@ -81,7 +81,7 @@ class PriorityShippingStrategy implements IShippingCostsStrategy {
 
 ### Order
 
-A simple class to store an order's information. `Order` class contains a list of order items, provides a method to add a new `OrderItem` to the order, also defines a getter method `price` which returns the total price of the order (without shipping).
+كلاس بسيط لتخزين معلومات الطلب. كلاس `Order` فيه قائمة بأصناف الطلب، وبيوفّر ميثود تضيف `OrderItem` جديد للطلب، وكمان بيعرّف getter اسمه `price` بيرجّع السعر الإجمالي للطلب (من غير الشحن).
 
 ```dart
 class Order {
@@ -96,7 +96,7 @@ class Order {
 
 ### OrderItem
 
-A simple class to store information of a single order item. `OrderItem` class contains properties to store order item's title, price and the package (parcel) size. Also, the class exposes a named factory constructor `OrderItem.random()` which allows creating/generating an `OrderItem` with random property values.
+كلاس بسيط لتخزين معلومات صنف واحد في الطلب. كلاس `OrderItem` فيه خصائص لتخزين عنوان الصنف وسعره وحجم الطرد. والكلاس كمان بيعرض مصنع باسم `OrderItem.random()` بيسمح بإنشاء/توليد `OrderItem` بقيم خصائص عشوائية.
 
 ```dart
 class OrderItem {
@@ -124,7 +124,7 @@ class OrderItem {
 
 ### PackageSize
 
-A special kind of class - `enumeration` - to define different package size of the order item.
+نوع خاص من الكلاسات - `enumeration` - عشان يعرّف أحجام الطرد المختلفة لصنف الطلب.
 
 ```dart
 enum PackageSize {
@@ -135,9 +135,9 @@ enum PackageSize {
 }
 ```
 
-### Example
+### مثال
 
-- `StrategyExample` - implements the example widget of the Strategy design pattern. It contains a list of different shipping strategies (`shippingCostsStrategyList`) and provides it to the `ShippingOptions` widget where the index of a specific strategy is selected by triggering the `setSelectedStrategyIndex()` method. Then, the selected strategy is injected into the `OrderSummary` widget where the final price of the order is calculated.
+- `StrategyExample` - بينفّذ ويدجت المثال لنمط الاستراتيجية. فيه قائمة باستراتيجيات شحن مختلفة (`shippingCostsStrategyList`) وبيقدّمها لويدجت `ShippingOptions` اللي بيتم اختيار فيها فهرس استراتيجية معيّنة عن طريق تحفيز الميثود `setSelectedStrategyIndex()`. وبعدين الاستراتيجية المختارة بتتحقن في ويدجت `OrderSummary` اللي بيحسب فيه السعر النهائي للطلب.
 
 ```dart
 class StrategyExample extends StatefulWidget {
@@ -212,7 +212,7 @@ class _StrategyExampleState extends State<StrategyExample> {
 }
 ```
 
-- `ShippingOptions` - handles the selection of a specific shipping strategy. The widget provides a radio button list item for each strategy in the `shippingOptions` list. After selecting a specific shipping strategy, the `onChanged()` method is triggered and the selected index is passed to the parent widget (`StrategyExample`). This implementation allows us to change the specific shipping costs calculation strategy at run-time.
+- `ShippingOptions` - بيتولّي اختيار استراتيجية الشحن المحددة. الويدجت بيوفّر عنصر قائمة بزرار اختيار (radio) لكل استراتيجية في القائمة `shippingOptions`. بعد اختيار استراتيجية معيّنة، الميثود `onChanged()` بتتنفّذ والفهرس المختار بيتبعت للويدجت الأب (`StrategyExample`). التنفيذ ده بيخلّينا نغيّر استراتيجية حساب تكلفة الشحن أثناء التشغيل.
 
 ```dart
 class ShippingOptions extends StatelessWidget {
@@ -255,7 +255,7 @@ class ShippingOptions extends StatelessWidget {
 }
 ```
 
-- `OrderSummary` - uses the injected shipping strategy of type `IShippingCostsStrategy` for the final order's price calculation. The widget only cares about the type of a shipping strategy, but not its specific implementation. Hence, we can provide different shipping costs calculation strategies of type `IShippingCostsStrategy` without making any changes to the UI.
+- `OrderSummary` - بيستخدم استراتيجية الشحن المحقونة من نوع `IShippingCostsStrategy` لحساب السعر النهائي للطلب. الويدجت مش فارق معاه غير نوع استراتيجية الشحن، مش تنفيذها المحدد. عشان كده نقدر نقدّم استراتيجيات مختلفة لحساب تكلفة الشحن من نوع `IShippingCostsStrategy` من غير أي تغيير في الواجهة.
 
 ```dart
 class OrderSummary extends StatelessWidget {

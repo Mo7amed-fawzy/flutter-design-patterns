@@ -30,7 +30,7 @@ class _ProxyExampleState extends State<ProxyExample> {
         child: Column(
           children: <Widget>[
             Text(
-              'Press on the list tile to see more information about the customer',
+              'اضغط على العنصر في القائمة عشان تشوف معلومات أكتر عن العميل',
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),

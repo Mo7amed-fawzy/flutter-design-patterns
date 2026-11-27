@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/strategy/strategy.dart';
+import '../../../themes.dart';
 
 class ShippingOptions extends StatelessWidget {
   final List<IShippingCostsStrategy> shippingOptions;
@@ -18,14 +19,14 @@ class ShippingOptions extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Select shipping type:', style: Theme.of(context).textTheme.titleMedium),
+            Text('اختار نوع الشحن:', style: Theme.of(context).textTheme.titleMedium),
             RadioTheme(
               data: RadioThemeData(
                 fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
                   if (states.contains(WidgetState.selected)) {
-                    return Colors.black;
+                    return appPrimary;
                   }
-                  return Colors.black;
+                  return appPrimary;
                 }),
               ),
               child: RadioGroup<int>(

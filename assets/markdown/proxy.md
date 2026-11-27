@@ -1,30 +1,30 @@
-## Class diagram
+## مخطط الكلاس
 
-![Proxy Class Diagram](resource:assets/images/proxy/proxy.png)
+![مخطط كلاس الوكيل](resource:assets/images/proxy/proxy.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Proxy** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **الوكيل**.
 
-![Proxy Implementation Class Diagram](resource:assets/images/proxy/proxy_implementation.png)
+![مخطط تنفيذ نمط الوكيل](resource:assets/images/proxy/proxy_implementation.png)
 
-`Customer` class is used to store information about the customer. One of its properties is the `CustomerDetails` which stores additional data about the customer e.g. its email, hobby and position.
+كلاس `Customer` بيُستخدم لتخزين معلومات العميل. واحدة من خصائصه هي `CustomerDetails` اللي بتخزّن بيانات إضافية عن العميل زي الإيميل والهواية والمسمى الوظيفي.
 
-`ICustomerDetailsService` defines an interface for the customer details service:
+`ICustomerDetailsService` بيعرّف واجهة لخدمة بيانات العميل:
 
-- `getCustomerDetails()` - returns details for the specific customer.
+- `getCustomerDetails()` - بيرجّع بيانات العميل المحدد.
 
-`CustomerDetailsService` is the "real" customer details service that implements the `ICustomerDetailsService` interface.
+`CustomerDetailsService` هي خدمة بيانات العميل "الحقيقية" اللي بتنفّذ الواجهة `ICustomerDetailsService`.
 
-`CustomerDetailsServiceProxy` is a proxy service which contains the cache (dictionary object) and sends the request to the real `CustomerDetailsService` only if the customer details object is not available in the cache.
+`CustomerDetailsServiceProxy` خدمة وكيل فيها الكاش (كائن قاموس) وبيبعت الطلب لخدمة `CustomerDetailsService` الحقيقية بس لو كائن بيانات العميل مش موجود في الكاش.
 
-`ProxyExample` initialises and contains the proxy object of the real customer details service. When a user selects the option to see more details about the customer, the dialog window appears and loads details about the customer. If the details object is already stored inside the cache, the proxy service returns that object instantly. Otherwise, a request is sent to the real customer details service and the details object is returned from there.
+`ProxyExample` بجهّز ويحتوي على كائن الوكيل بتاع خدمة بيانات العميل الحقيقية. لما المستخدم يختار إنه يشوف تفاصيل أكتر عن العميل، بتظهر نافذة حوارية وبتحمّل بيانات العميل. لو كائن البيانات موجود أصلاً في الكاش، خدمة الوكيل بترجّعه فورًا. غير كده، بيتبعت طلب لخدمة بيانات العميل الحقيقية وبيترجّع كائن البيانات منها.
 
 ### Customer
 
-A simple class to store information about the customer: its id, name and details. Also, the constructor generates random id and name values when initialising the Customer object.
+كلاس بسيط لتخزين معلومات العميل: المعرّف والاسم والتفاصيل. وكمان الكونستركتور بيولّد قيم عشوائية للمعرّف والاسم لما بيعمل تهيئة لكائن العميل.
 
 ```dart
 class Customer {
@@ -40,7 +40,7 @@ class Customer {
 
 ### CustomerDetails
 
-A simple class to store information about customer details: id to map the details information with the corresponding customer, e-mail address, hobby and the current position (job title).
+كلاس بسيط لتخزين معلومات تفاصيل العميل: معرّف لربط معلومات التفاصيل بالعميل المناسب، وعنوان الإيميل، والهواية، والمسمى الحالي (المسمى الوظيفي).
 
 ```dart
 class CustomerDetails {
@@ -60,7 +60,7 @@ class CustomerDetails {
 
 ### ICustomerDetailsService
 
-An interface that defines the `getCustomerDetails()` method to be implemented by the customer details service and its proxy.
+واجهة بعرّف الميثود `getCustomerDetails()` اللي لازم خدمة بيانات العميل والوكيل بتاعها ينفّذوها.
 
 ```dart
 abstract interface class ICustomerDetailsService {
@@ -70,7 +70,7 @@ abstract interface class ICustomerDetailsService {
 
 ### CustomerDetailsService
 
-A specific implementation of the `ICustomerDetailsService` interface - the real customer details service. The `getCustomerDetails()` method mocks the real behaviour of the service and generates random values of customer details.
+تنفيذ محدد للواجهة `ICustomerDetailsService` - خدمة بيانات العميل الحقيقية. الميثود `getCustomerDetails()` بتحاكي سلوك الخدمة الحقيقية وبتولّد قيم عشوائية لبيانات العميل.
 
 ```dart
 class CustomerDetailsService implements ICustomerDetailsService {
@@ -91,7 +91,7 @@ class CustomerDetailsService implements ICustomerDetailsService {
 
 ### CustomerDetailsServiceProxy
 
-A specific implementation of the `ICustomerDetailsService` interface - a proxy for the real customer details service. Before making a call to the customer details service, the proxy service checks whether the customer details are already fetched and saved in the cache. If yes, the customer details object is returned from the cache, otherwise, a request is sent to the real customer service and its value is saved to the cache and returned.
+تنفيذ محدد للواجهة `ICustomerDetailsService` - وكيل لخدمة بيانات العميل الحقيقية. قبل ما خدمة الوكيل تنادي خدمة بيانات العميل، بتشيك لو البيانات جاية ومحفوظة في الكاش. لو موجودة، كائن بيانات العميل بيرجع من الكاش، وغير كده بيتبعت طلب لخدمة العميل الحقيقية وقيمتها بتتحفظ في الكاش وترجع.
 
 ```dart
 class CustomerDetailsServiceProxy implements ICustomerDetailsService {
@@ -112,9 +112,9 @@ class CustomerDetailsServiceProxy implements ICustomerDetailsService {
 }
 ```
 
-### Example
+### مثال
 
-`ProxyExample` contains the proxy object of the real customer details service. When the user wants to see customer details, the `showDialog()` method is triggered (via the `showCustomerDetails()` method) which opens the dialog window of type `CustomerDetailsDialog` and passes the proxy object via its constructor as well as the selected customer's information - the `Customer` object.
+`ProxyExample` فيه كائن الوكيل بتاع خدمة بيانات العميل الحقيقية. لما المستخدم عايز يشوف بيانات العميل، الميثود `showDialog()` بتتنفّذ (عن طريق `showCustomerDetails()`) وبتفتح نافذة حوارية من نوع `CustomerDetailsDialog` وتبعت كائن الوكيل عبر الكونستركتور بتاعها، وكمان معلومات العميل المختار - كائن `Customer`.
 
 ```dart
 class ProxyExample extends StatefulWidget {
@@ -178,7 +178,7 @@ class _ProxyExampleState extends State<ProxyExample> {
 }
 ```
 
-The `CustomerDetailsDialog` class uses the passed proxy service on its state's initialisation, hence loading details of the selected customer.
+كلاس `CustomerDetailsDialog` بيستخدم خدمة الوكيل اللي اتبعتت له أثناء تهيئة الحالة بتاعته، وعشان كده بيحمّل بيانات العميل المختار.
 
 ```dart
 class CustomerDetailsDialog extends StatefulWidget {
@@ -243,4 +243,4 @@ class _CustomerDetailsDialogState extends State<CustomerDetailsDialog> {
 }
 ```
 
-The `CustomerDetailsDialog` class does not care about the specific type of customer details service as long as it implements the `ICustomerDetailsService` interface. As a result, an additional caching layer could be used by sending the request through the proxy service, hence improving the general performance of the application, possibly saving some additional network data and reducing the number of requests sent to the real customer details service as well. Also, if you want to call the real customer details service directly, you can just simply pass it via the _CustomerDetailsDialog_ constructor - no additional changes are needed in the UI code since both the real service and its proxy implements the same interface.
+كلاس `CustomerDetailsDialog` مش فارق معاه النوع المحدد لخدمة بيانات العميل طول ما بينفّذ الواجهة `ICustomerDetailsService`. عشان كده ممكن تستخدم طبقة كاش إضافية بإنك تبعت الطلب خلال خدمة الوكيل، وده بيحسّن أداء التطبيق بشكل عام، ويمكن كمان يوفّر بيانات شبكة ويقلّل عدد الطلبات اللي بتتبعت لخدمة بيانات العميل الحقيقية. ولو عايز تنادي خدمة بيانات العميل الحقيقية مباشرة، تقدر تبعتها ببساطة عبر كونستركتور _CustomerDetailsDialog_ - مفيش أي تغييرات إضافية مطلوبة في كود الواجهة، لأن الخدمة الحقيقية والوكيل بينفّذوا نفس الواجهة.

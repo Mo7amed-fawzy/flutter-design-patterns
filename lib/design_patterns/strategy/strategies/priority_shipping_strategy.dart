@@ -3,7 +3,7 @@ import '../order/order.dart';
 
 class PriorityShippingStrategy implements IShippingCostsStrategy {
   @override
-  String label = 'Priority shipping';
+  String label = 'شحن بأولوية';
 
   @override
   double calculate(Order order) => 9.99;

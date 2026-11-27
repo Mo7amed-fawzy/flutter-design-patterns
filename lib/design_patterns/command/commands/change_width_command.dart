@@ -10,7 +10,7 @@ class ChangeWidthCommand implements Command {
   Shape shape;
 
   @override
-  String getTitle() => 'Change width';
+  String getTitle() => 'غيّر العرض';
 
   @override
   void execute() => shape.width = random.integer(150, min: 50).toDouble();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 
 class FilesDialog extends StatelessWidget {
@@ -10,7 +11,7 @@ class FilesDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Files'),
+      title: const Text('الملفات'),
       content: ScrollConfiguration(
         behavior: const ScrollBehavior(),
         child: SingleChildScrollView(
@@ -19,10 +20,10 @@ class FilesDialog extends StatelessWidget {
       ),
       actions: <Widget>[
         PlatformButton(
-          materialColor: Colors.black,
+          materialColor: appPrimary,
           materialTextColor: Colors.white,
           onPressed: Navigator.of(context).pop,
-          text: 'Close',
+          text: 'إغلاق',
         ),
       ],
     );

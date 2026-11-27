@@ -4,7 +4,7 @@ class Mozzarella extends PizzaDecorator {
   const Mozzarella(super.pizza);
 
   @override
-  String getDescription() => '${pizza.getDescription()}\n- Mozzarella';
+  String getDescription() => '${pizza.getDescription()}\n- موزاريلا';
 
   @override
   double getPrice() => pizza.getPrice() + 0.5;

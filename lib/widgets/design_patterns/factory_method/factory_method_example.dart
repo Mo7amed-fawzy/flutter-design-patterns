@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/factory_method/factory_method.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'dialog_selection.dart';
 
@@ -44,10 +45,10 @@ class _FactoryMethodExampleState extends State<FactoryMethodExample> {
             ),
             const SizedBox(height: LayoutConstants.spaceL),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: () => _showCustomDialog(context),
-              text: 'Show Dialog',
+              text: 'اظهر مربع الحوار',
             ),
           ],
         ),

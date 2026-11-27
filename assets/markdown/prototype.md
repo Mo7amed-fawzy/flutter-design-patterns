@@ -1,31 +1,31 @@
-## Class diagram
+## مخطط الكلاس
 
-![Prototype Class Diagram](resource:assets/images/prototype/prototype.png)
+![مخطط كلاس النسّاخ](resource:assets/images/prototype/prototype.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Prototype** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **النسّاخ**.
 
-![Prototype Implementation Class Diagram](resource:assets/images/prototype/prototype_implementation.png)
+![مخطط تنفيذ نمط النسّاخ](resource:assets/images/prototype/prototype_implementation.png)
 
-`Shape` is an abstract class which is used as a base class for all the specific shapes. The class contains a `color` property and defines several abstract methods:
+`Shape` كلاس مجرّد بيُستخدم كأساس لكل الأشكال المحددة. الكلاس فيه خاصية `color` وبيعرّف عدة ميثودز مجرّدة:
 
-- `clone()` - clones (copies) the specific shape;
-- `randomiseProperties()` - randomises property values of the shape;
-- `render()` - renders the shape. The method is used in UI.
+- `clone()` - بينسخ الشكل المحدد (يعمل نسخة منه)؛
+- `randomiseProperties()` - بيخلّي قيم خصائص الشكل عشوائية؛
+- `render()` - بيرسم الشكل. الميثود بتتستخدم في الواجهة.
 
-`Circle` and `Rectangle` are concrete shape classes which extend the abstract class `Shape` and implement its abstract methods.
+`Circle` و`Rectangle` كلاسات أشكال محددة بترث من الكلاس المجرّد `Shape` وبتنفّذ ميثودزها المجرّدة.
 
-`PrototypeExample` initializes and contains several `Shape` objects. These objects are rendered in the UI using the `render()` method. Also, specific shape objects could be copied using `clone()` and their properties could be randomised using `randomiseProperties()` methods respectively.
+`PrototypeExample` بيجهّز ويحتوي على عدة كائنات من `Shape`. الكائنات دي بتترسم في الواجهة باستخدام الميثود `render()`. وكمان تقدر تنسخ أشكال معيّنة بـ`clone()` وتخلّي خصائصها عشوائية بـ`randomiseProperties()`.
 
 ### Shape
 
-An abstract class that stores the shape's colour and defines several abstract methods. Also, this class contains several constructors:
+كلاس مجرّد بيخزّن لون الشكل وبيعرّف عدة ميثودز مجرّدة. وزيادة على كده، الكلاس ده فيه أكتر من كونستركتور:
 
-- `Shape()` - a basic constructor to create a shape object with the provided colour value;
-- `Shape.clone()` - a named constructor to create a shape object as a copy of the provided `Shape` value.
+- `Shape()` - كونستركتور أساسي لإنشاء كائن شكل باللون اللي يتم تمريره؛
+- `Shape.clone()` - كونستركتور باسم لإنشاء كائن شكل كنسخة من قيمة `Shape` اللي اتمرّرت.
 
 ```dart
 abstract class Shape {
@@ -41,9 +41,9 @@ abstract class Shape {
 }
 ```
 
-### Shapes
+### الأشكال
 
-- `Circle` - a specific class that defines a shape of a circle. The class defines a `radius` property, extends the `Shape` class and implements its abstract methods `clone()`, `randomiseProperties()` and `render()`.
+- `Circle` - كلاس محدد بيعرّف شكل الدائرة. الكلاس بيعرّف خاصية `radius`، وبيورث من كلاس `Shape` وينفّذ ميثودزه المجرّدة `clone()` و`randomiseProperties()` و`render()`.
 
 ```dart
 class Circle extends Shape {
@@ -95,7 +95,7 @@ class Circle extends Shape {
 }
 ```
 
-- `Rectangle` - a specific class that defines a shape of a rectangle. The class defines `height` and `width` properties, extends the `Shape` class and implements its abstract methods `clone()`, `randomiseProperties()` and `render()`.
+- `Rectangle` - كلاس محدد بيعرّف شكل المستطيل. الكلاس بيعرّف خاصيتي `height` و`width`، وبيورث من كلاس `Shape` وينفّذ ميثودزه المجرّدة `clone()` و`randomiseProperties()` و`render()`.
 
 ```dart
 class Rectangle extends Shape {
@@ -151,11 +151,11 @@ class Rectangle extends Shape {
 }
 ```
 
-### Example
+### مثال
 
-`PrototypeExample` contains a couple of `Shape` objects - `Circle` and `Rectangle`. By pressing the `Randomise properties` button, the values of shape's properties are randomised (the `randomiseProperties()` method is called on the shape). Also, if the `Clone` button is pressed, the `clone()` method is called on the shape and a copy of that particular shape is crated with the exact same values of all the properties.
+`PrototypeExample` فيه كائنين من `Shape` - `Circle` و`Rectangle`. لما تضغط زرار `Randomise properties`، قيم خصائص الشكل بتتخلّى عشوائية (يعني الميثود `randomiseProperties()` بتتنادى على الشكل). ولو ضغطت زرار `Clone`، الميثود `clone()` بتتنادى على الشكل ويتعمل نسخة منه بنفس قيم كل الخصائص بالظبط.
 
-The `PrototypeExample` does not care about the specific type of shape object as long as it extends the `Shape` abstract class and implements all of its abstract methods. As a result, the `clone()` method could be called on any shape, all of its properties are copied even though these are different on different shapes e.g. the circle has only the `radius` property which is specific for that particular shape, while the rectangle has two different properties - `height` and `width`.
+`PrototypeExample` مش فارق معاه نوع الشكل المحدد طول ما بيورث من الكلاس المجرّد `Shape` وينفّذ كل ميثودزه المجرّدة. عشان كده تقدر تنادي `clone()` على أي شكل، وكل خصائصه بتتنقل للنسخة حتى لو الخصائص مختلفة من شكل لشكل - زي الدائرة اللي عندها خاصية `radius` بس واللي بتكون مخصصة ليها، في حين إن المستطيل عنده خاصيتين مختلفتين - `height` و`width`.
 
 ```dart
 class PrototypeExample extends StatefulWidget {

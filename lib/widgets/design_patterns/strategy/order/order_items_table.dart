@@ -17,13 +17,13 @@ class OrderItemsTable extends StatelessWidget {
       dataRowMinHeight: LayoutConstants.spaceXL,
       columns: const <DataColumn>[
         DataColumn(
-          label: Text('Title', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+          label: Text('العنوان', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
         ),
         DataColumn(
-          label: Text('Package Size', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+          label: Text('حجم العبوة', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
         ),
         DataColumn(
-          label: Text('Price', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
+          label: Text('السعر', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0)),
           numeric: true,
         ),
       ],

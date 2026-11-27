@@ -1,38 +1,38 @@
-## Class diagram
+## مخطط الكلاس
 
-![Observer Class Diagram](resource:assets/images/observer/observer.png)
+![مخطط كلاس المراقب](resource:assets/images/observer/observer.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Observer** design pattern:
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **المراقب**:
 
-![Observer Implementation Class Diagram](resource:assets/images/observer/observer_implementation.png)
+![مخطط تنفيذ نمط المراقب](resource:assets/images/observer/observer_implementation.png)
 
-`StockTicker` is a base class that is used by all the specific stock ticker classes. The class contains `title`, `stockTimer` and `stock` properties, `subscribers` list, provides several methods:
+`StockTicker` هو كلاس أساسي بتستخدمه كل الكلاسات المحددة بتاعة شريط الأسهم. الكلاس فيه خصائص `title` و`stockTimer` و`stock`، وقائمة `subscribers`، وبيقدّم عدة ميثودز:
 
-- `subscribe()` - subscribes to the stock ticker;
-- `unsubscribe()` - unsubscribes from the stock ticker;
-- `notifySubscribers()` - notifies subscribers about the stock change;
-- `setStock()` - sets stock value;
-- `stopTicker()` - stops ticker emitting stock events.
+- `subscribe()` - بيشترك في شريط الأسهم؛
+- `unsubscribe()` - بيلغي الاشتراك من شريط الأسهم؛
+- `notifySubscribers()` - بيبلّغ المشتركين بتغيّر السهم؛
+- `setStock()` - بيضبط قيمة السهم؛
+- `stopTicker()` - بيوقّف شريط الأسهم من إرسال أحداث السهم.
 
-`GameStopStockTicker`, `GoogleStockTicker` and `TeslaStockTicker` are concrete stock ticker classes that extend the base `StockTicker` class.
+`GameStopStockTicker` و`GoogleStockTicker` و`TeslaStockTicker` كلاسات محددة لشريط الأسهم بترث من الكلاس الأساسي `StockTicker`.
 
-`Stock` class contains `symbol`, `changeDirection`, `price` and `changeAmount` properties to store info about the stock.
+كلاس `Stock` فيه خصائص `symbol` و`changeDirection` و`price` و`changeAmount` عشان يخزّن معلومات السهم.
 
-`StockTickerSymbol` is an enumerator class defining supported stock ticker symbols - GME, GOOGL and TSLA.
+`StockTickerSymbol` كلاس تعدادي بيعرّف رموز شريط الأسهم المدعومة - GME وGOOGL وTSLA.
 
-`StockChangeDirection` is an enumerator class defining stock change directions - growing and falling.
+`StockChangeDirection` كلاس تعدادي بيعرّف اتجاهات تغيّر السهم - صاعد وهابط.
 
-`StockSubscriber` is an abstract class that is used as a base class for all the specific stock subscriber classes. The class contains `title`, `id` and `stockStreamController` properties, `stockStream` getter and defines the abstract `update()` method to update subscriber state.
+`StockSubscriber` كلاس مجرّد بيُستخدم كأساس لكل الكلاسات المحددة بتاعة مشتركين الأسهم. الكلاس فيه خصائص `title` و`id` و`stockStreamController`، وgetter اسمه `stockStream`، وبيعرّف الميثود المجرّدة `update()` عشان تحدّث حالة المشترك.
 
-`DefaultStockSubscriber` and `GrowingStockSubscriber` are concrete stock subscriber classes that extend the abstract class `StockSubscriber`.
+`DefaultStockSubscriber` و`GrowingStockSubscriber` كلاسات محددة لمشتركين الأسهم بترث من الكلاس المجرّد `StockSubscriber`.
 
 ### StockTicker
 
-A base class implementing methods for all the specific stock ticker classes. Property `title` is used in the UI for stock ticker selection, `stockTimer` periodically emits a new stock value that is stored in the `stock` property by using the `setStock()` method. The class also stores a list of stock subscribers that can subscribe to the stock ticker and unsubscribe from it by using the `subscribe()` and `unsubscribe()` respectively. Stock ticker subscribers are notified about the value change by calling the `notifySubscribers()` method. The stock timer could be stopped by calling the `stopTicker()` method.
+كلاس أساسي بيطبّق الميثودز لكل الكلاسات المحددة بتاعة شريط الأسهم. خاصية `title` بتتستخدم في الواجهة لاختيار شريط الأسهم، و`stockTimer` بيطلع قيمة سهم جديدة بشكل دوريّ بتتخزّن في خاصية `stock` عن طريق الميثود `setStock()`. الكلاس كمان بيخزّن قائمة بمشتركين الأسهم اللي يقدروا يشتركوا في شريط الأسهم أو يلغوا الاشتراك باستخدام `subscribe()` و`unsubscribe()`. المشتركين بيتبلّغوا بتغيّر القيمة عن طريق استدعاء الميثود `notifySubscribers()`. وممكن توقّف مؤقّت السهم باستدعاء الميثود `stopTicker()`.
 
 ```dart
 base class StockTicker {
@@ -74,11 +74,11 @@ base class StockTicker {
 }
 ```
 
-### Concrete stock ticker classes
+### كلاسات شريط الأسهم المحددة
 
-All of the specific stock ticker classes extend the abstract `StockTicker` class.
+كل الكلاسات المحددة بتاعة شريط الأسهم بترث من الكلاس المجرّد `StockTicker`.
 
-- `GameStopStockTicker` - a stock ticker of the GameStop stocks that emits a new stock event every 2 seconds.
+- `GameStopStockTicker` - شريط أسهم بتاع أسهم GameStop بيطلع حدث سهم جديد كل 2 ثانية.
 
 ```dart
 final class GameStopStockTicker extends StockTicker {
@@ -95,7 +95,7 @@ final class GameStopStockTicker extends StockTicker {
 }
 ```
 
-- `TeslaStockTicker` - a stock ticker of the Tesla stocks that emits a new stock event every 3 seconds.
+- `TeslaStockTicker` - شريط أسهم بتاع أسهم Tesla بيطلع حدث سهم جديد كل 3 ثواني.
 
 ```dart
 final class TeslaStockTicker extends StockTicker {
@@ -112,7 +112,7 @@ final class TeslaStockTicker extends StockTicker {
 }
 ```
 
-- `GoogleStockTicker` - a stock ticker of the Google stocks that emits a new stock event every 5 seconds.
+- `GoogleStockTicker` - شريط أسهم بتاع أسهم Google بيطلع حدث سهم جديد كل 5 ثواني.
 
 ```dart
 final class GoogleStockTicker extends StockTicker {
@@ -131,7 +131,7 @@ final class GoogleStockTicker extends StockTicker {
 
 ### Stock
 
-A simple class to store information about the stock. `Stock` class contains data about the stocker ticker symbol, stock change direction, current price and the change amount.
+كلاس بسيط لتخزين معلومات السهم. كلاس `Stock` فيه بيانات رمز شريط الأسهم واتجاه تغيّر السهم والسعر الحالي ومقدار التغيّر.
 
 ```dart
 class Stock {
@@ -151,7 +151,7 @@ class Stock {
 
 ### StockTickerSymbol
 
-A special kind of class - `enumeration` - to define supported stock ticker symbols.
+نوع خاص من الكلاسات - `enumeration` - عشان يعرّف رموز شريط الأسهم المدعومة.
 
 ```dart
 enum StockTickerSymbol {
@@ -163,7 +163,7 @@ enum StockTickerSymbol {
 
 ### StockChangeDirection
 
-A special kind of class - `enumeration` - to define stock change directions.
+نوع خاص من الكلاسات - `enumeration` - عشان يعرّف اتجاهات تغيّر السهم.
 
 ```dart
 enum StockChangeDirection {
@@ -174,7 +174,7 @@ enum StockChangeDirection {
 
 ### StockSubscriber
 
-An abstract class containing base properties for all the specific stock ticker classes. Property `title` is used in the UI for stock subscriber selection, `id` uniquely identifies the subscriber. Updated stock values are added to the `stockStreamController` and emitted via the `stockStream`. Abstract method `update()` is defined and must be implemented by all the concrete stock subscriber classes.
+كلاس مجرّد فيه الخصائص الأساسية لكل الكلاسات المحددة بتاعة شريط الأسهم. خاصية `title` بتتستخدم في الواجهة لاختيار مشترك الأسهم، و`id` بيميّز المشترك بشكل فريد. قيم الأسهم المحدّثة بتتضاف لـ`stockStreamController` وبتطلع عبر `stockStream`. الميثود المجرّدة `update()` معرّفة ولازم كل الكلاسات المحددة بتاعة مشتركين الأسهم تنفّذها.
 
 ```dart
 abstract class StockSubscriber {
@@ -192,9 +192,9 @@ abstract class StockSubscriber {
 }
 ```
 
-### Concrete stock subscriber classes
+### كلاسات مشتركين الأسهم المحددة
 
-- `DefaultStockSubscriber` - a default stock subscriber that emits every stock change on update.
+- `DefaultStockSubscriber` - مشترك أسهم افتراضي بيطلع كل تغيّر في السهم لما يتحدّث.
 
 ```dart
 class DefaultStockSubscriber extends StockSubscriber {
@@ -209,7 +209,7 @@ class DefaultStockSubscriber extends StockSubscriber {
 }
 ```
 
-- `GrowingStockSubscriber` - a growing stock subscriber that emits only growing stock changes on update.
+- `GrowingStockSubscriber` - مشترك أسهم بيطلع بس تغيّرات الأسهم الصاعدة لما يتحدّث.
 
 ```dart
 class GrowingStockSubscriber extends StockSubscriber {
@@ -226,11 +226,11 @@ class GrowingStockSubscriber extends StockSubscriber {
 }
 ```
 
-### Example
+### مثال
 
-`ObserverExample` contains a list of `StockSubscriber` as well as a list of `StockTickerModel` objects (specific `StockTicker` class with a flag of whether the user is subscribed to the stock ticker or not).
+`ObserverExample` فيه قائمة من `StockSubscriber` وكمان قائمة من كائنات `StockTickerModel` (كلاس محدد لـ`StockTicker` مع علامة بتبيّن لو المستخدم مشترك في شريط الأسهم ولا لا).
 
-A specific subscriber class could be easily changed by using the `StockSubscriberSelection` widget. Also, `StockTickerSelection` allows easily subscribe/unsubscribe from the specific stock ticker at run-time.
+تقدر تغيّر كلاس المشترك المحدد بسهولة باستخدام ويدجت `StockSubscriberSelection`. وكمان `StockTickerSelection` بيسمح لك تشترك أو تلغي الاشتراك في شريط أسهم معيّن أثناء التشغيل.
 
 ```dart
 class ObserverExample extends StatefulWidget {

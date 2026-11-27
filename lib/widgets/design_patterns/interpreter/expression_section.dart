@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/interpreter/interpreter.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 
 class ExpressionSection extends StatefulWidget {
@@ -24,7 +25,7 @@ class _ExpressionSectionState extends State<ExpressionSection> {
 
     solutionSteps
       ..addAll(_expressionContext.getSolutionSteps())
-      ..add('Result: $result');
+      ..add('النتيجة: $result');
 
     setState(() => _solutionSteps.addAll(solutionSteps));
   }
@@ -39,10 +40,10 @@ class _ExpressionSectionState extends State<ExpressionSection> {
         AnimatedCrossFade(
           duration: const Duration(milliseconds: 250),
           firstChild: PlatformButton(
-            materialColor: Colors.black,
+            materialColor: appPrimary,
             materialTextColor: Colors.white,
             onPressed: _solvePrefixExpression,
-            text: 'Solve',
+            text: 'احل',
           ),
           secondChild: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

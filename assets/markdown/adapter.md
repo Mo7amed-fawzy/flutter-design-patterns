@@ -1,20 +1,20 @@
-## Class diagram
+## مخطط الكلاس
 
-![Adapter Class Diagram](resource:assets/images/adapter/adapter.png)
+![مخطط كلاس نمط المحوّل](resource:assets/images/adapter/adapter.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of Adapter design pattern using **object adapter** method.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط المحوّل باستخدام طريقة **محوّل الكائن** (object adapter).
 
-![Adapter Implementation Class Diagram](resource:assets/images/adapter/adapter_implementation.png)
+![مخطط كلاس تنفيذ المحوّل](resource:assets/images/adapter/adapter_implementation.png)
 
-First of all, there are two APIs: `JsonContactsApi` and `XmlContactsApi`. These two APIs have different methods to return contacts information in two different formats — JSON and XML. Hence, two different adapters should be created to convert the specific contacts’ representation to the required format which is needed in the `ContactsSection` component (widget) — list of `Contact` objects. To unify the contract (interface) of adapters, `IContactsAdapter` abstract interface class is created which requires implementing the `getContacts()` method in all the implementations of this interface. `JsonContactsAdapter` implements the `IContactsAdapter`, uses the `JsonContactsApi` to retrieve contacts information as a JSON string, then parses it to a list of `Contact` objects and returns it via `getContacts()` method. Accordingly, `XmlContactsAdapter` is implemented in the same manner, but it receives the data from `XmlContactsApi` in XML format.
+أول حاجة، في اتنين API: `JsonContactsApi` و`XmlContactsApi`. الاتنين بيرجّعوا معلومات جهات الاتصال بصيغتين مختلفتين — JSON وXML. علشان كده محتاجين محوّلين مختلفين يحوّلوا تمثيل جهات الاتصال إلى الصيغة المطلوبة في مكوّن `ContactsSection` (الويدجت) — ليستة من كائنات `Contact`. وعلشان نوحّد الاتفاق (الواجهة) بتاع المحوّلين، اتعملت كلاس مجرّد واجهة اسمها `IContactsAdapter` بتطلب من كل تنفيذاتها إنها تنفّذ دالة `getContacts()`. `JsonContactsAdapter` بينفّذ `IContactsAdapter`، بيستخدم `JsonContactsApi` عشان يجيب معلومات جهات الاتصال كنص JSON، وبعدين بيحلّها لليستة كائنات `Contact` وبيرجّعها عبر دالة `getContacts()`. ونفس الفكرة بالظبط في `XmlContactsAdapter`، بس بياناته من `XmlContactsApi` بصيغة XML.
 
 ### Contact
 
-A simple class to store the contact's information.
+كلاس بسيط لتخزين معلومات جهة الاتصال.
 
 ```dart
 class Contact {
@@ -32,7 +32,7 @@ class Contact {
 
 ### JsonContactsApi
 
-A fake API which returns contacts' information as JSON string.
+API وهمي بيرجّع معلومات جهات الاتصال كنص JSON.
 
 ```dart
 class JsonContactsApi {
@@ -66,7 +66,7 @@ class JsonContactsApi {
 
 ### XmlContactsApi
 
-A fake API which returns contacts' information as XML string.
+API وهمي بيرجّع معلومات جهات الاتصال كنص XML.
 
 ```dart
 class XmlContactsApi {
@@ -99,7 +99,7 @@ class XmlContactsApi {
 
 ### IContactsAdapter
 
-A contract (interface) which unifies adapters and requires them to implement the method `getContacts()`.
+اتفاق (واجهة) بيوحّد المحوّلين وبيطلب منهم ينفّذوا دالة `getContacts()`.
 
 ```dart
 abstract interface class IContactsAdapter {
@@ -109,7 +109,7 @@ abstract interface class IContactsAdapter {
 
 ### JsonContactsAdapter
 
-An adapter, which implements the `getContacts()` method. Inside the method, contacts' information is retrieved from `JsonContactsApi` and parsed to the required return type.
+محوّل بينفّذ دالة `getContacts()`. جوّه الدالة بنجيب معلومات جهات الاتصال من `JsonContactsApi` ونحلّها للنوع المطلوب في الإرجاع.
 
 ```dart
 class JsonContactsAdapter implements IContactsAdapter {
@@ -147,7 +147,7 @@ class JsonContactsAdapter implements IContactsAdapter {
 
 ### XmlContactsAdapter
 
-An adapter, which implements the `getContacts()` method. Inside the method, contacts' information is retrieved from `XmlContactsApi` and parsed to the required return type.
+محوّل بينفّذ دالة `getContacts()`. جوّه الدالة بنجيب معلومات جهات الاتصال من `XmlContactsApi` ونحلّها للنوع المطلوب في الإرجاع.
 
 ```dart
 class XmlContactsAdapter implements IContactsAdapter {
@@ -190,9 +190,9 @@ class XmlContactsAdapter implements IContactsAdapter {
 }
 ```
 
-### Example
+### المثال
 
-- AdapterExample - implements the example widget. This widget uses `ContactsSection` component which requires a specific adapter of type `IContactsAdapter` to be injected via constructor.
+- AdapterExample - بينفّذ مثال الويدجت. الويدجت بيستخدم مكوّن `ContactsSection` اللي محتاج محوّل من نوع `IContactsAdapter` يتحقن له عبر الـ constructor.
 
 ```dart
 class AdapterExample extends StatelessWidget {
@@ -226,7 +226,7 @@ class AdapterExample extends StatelessWidget {
 }
 ```
 
-- ContactsSection - uses the injected adapter of type `IContactsAdapter`. The widget only cares about the adapter's type, but not its specific implementation. Hence, we can provide different adapters of type `IContactsAdapter` which load the contacts' information from different data sources without making any changes to the UI.
+- ContactsSection - بيستخدم المحوّل المتحقن من نوع `IContactsAdapter`. الويدجت مهمّش بنوع المحوّل بس، مش بتنفيذه المحدد. علشان كده نقدر ندي محوّلات مختلفة من نوع `IContactsAdapter` بتحمّل بيانات جهات الاتصال من مصادر مختلفة من غير أي تغيير في الواجهة.
 
 ```dart
 class ContactsSection extends StatefulWidget {

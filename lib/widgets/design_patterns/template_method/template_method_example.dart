@@ -16,13 +16,13 @@ class TemplateMethodExample extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            StudentsSection(bmiCalculator: StudentsXmlBmiCalculator(), headerText: 'Students from XML data source:'),
+            StudentsSection(bmiCalculator: StudentsXmlBmiCalculator(), headerText: 'الطلاب من مصدر بيانات XML:'),
             SizedBox(height: LayoutConstants.spaceL),
-            StudentsSection(bmiCalculator: StudentsJsonBmiCalculator(), headerText: 'Students from JSON data source:'),
+            StudentsSection(bmiCalculator: StudentsJsonBmiCalculator(), headerText: 'الطلاب من مصدر بيانات JSON:'),
             SizedBox(height: LayoutConstants.spaceL),
             StudentsSection(
               bmiCalculator: TeenageStudentsJsonBmiCalculator(),
-              headerText: 'Students from JSON data source (teenagers only):',
+              headerText: 'الطلاب من مصدر بيانات JSON (المراهقين بس):',
             ),
           ],
         ),

@@ -4,7 +4,7 @@ class OliveOil extends PizzaDecorator {
   const OliveOil(super.pizza);
 
   @override
-  String getDescription() => '${pizza.getDescription()}\n- Olive Oil';
+  String getDescription() => '${pizza.getDescription()}\n- زيت زيتون';
 
   @override
   double getPrice() => pizza.getPrice() + 0.1;

@@ -4,7 +4,7 @@ final class ExampleStateByDefinition extends ExampleStateBase {
   static ExampleStateByDefinition? _instance;
 
   ExampleStateByDefinition._internal() {
-    initialText = "A new 'ExampleStateByDefinition' instance has been created.";
+    initialText = "اتعملت نسخة جديدة من 'ExampleStateByDefinition'.";
     stateText = initialText;
   }
 

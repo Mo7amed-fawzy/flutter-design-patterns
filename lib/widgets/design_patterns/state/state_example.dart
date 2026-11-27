@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/state/state.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 
 class StateExample extends StatefulWidget {
@@ -33,10 +34,10 @@ class _StateExampleState extends State<StateExample> {
         child: Column(
           children: <Widget>[
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _changeState,
-              text: 'Load names',
+              text: 'حمّل الأسماء',
             ),
             const SizedBox(height: LayoutConstants.spaceL),
             StreamBuilder<IState>(

@@ -1,35 +1,35 @@
-## Class diagram
+## مخطط الكلاس
 
-![State Class Diagram](resource:assets/images/state/state.png)
+![مخطط كلاس الحالة](resource:assets/images/state/state.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **State** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **الحالة**.
 
-![State Implementation Class Diagram](resource:assets/images/state/state_implementation.png)
+![مخطط تنفيذ نمط الحالة](resource:assets/images/state/state_implementation.png)
 
-`IState` defines a common interface for all the specific states:
+`IState` بيعرّف واجهة مشتركة لكل الحالات المحددة:
 
-- `nextState()` - changes the current state in `StateContext` object to the next state;
-- `render()` - renders the UI of a specific state.
+- `nextState()` - بيغيّر الحالة الحالية في كائن `StateContext` للحالة اللي بعدها؛
+- `render()` - بيرسم واجهة حالة محددة.
 
-`NoResultsState`, `ErrorState`, `LoadingState` and `LoadedState` are concrete implementations of the `IState` interface. Each of the states defines its representational UI component via `render()` method, also uses a specific state (or states, if the next state is chosen from several possible options based on the context) of type `IState` in `nextState()`, which will be changed by calling the `nextState()` method. In addition to this, `LoadedState` contains a list of names, which is injected using the state's constructor, and `LoadingState` uses the `FakeApi` to retrieve a list of randomly generated names.
+`NoResultsState` و`ErrorState` و`LoadingState` و`LoadedState` تنفيذات محددة للواجهة `IState`. كل حالة بتعرّف مكوّن الواجهة بتاعها عبر الميثود `render()`، وكمان بتستخدم حالة (أو حالات، لو الحالة الجاية بتتختار من أكتر من خيار حسب السياق) من نوع `IState` في `nextState()`، واللي بتتغيّر باستدعاء الميثود `nextState()`. وغير كده، `LoadedState` فيها قائمة أسماء بتيجي عبر كونستركتور الحالة، و`LoadingState` بتستخدم `FakeApi` عشان تجيب قائمة أسماء متولّدة عشوائيًا.
 
-`StateContext` saves the current state of type `IState` in private `currentState` property, defines several methods:
+`StateContext` بيحفظ الحالة الحالية من نوع `IState` في الخاصية الخاصة `currentState`، وبيعرّف عدة ميثودز:
 
-- `setState()` - changes the current state;
-- `nextState()` - triggers the `nextState()` method on the current state;
-- `dispose()` - safely closes the `stateStream` stream.
+- `setState()` - بيغيّر الحالة الحالية؛
+- `nextState()` - بيطلق الميثود `nextState()` على الحالة الحالية؛
+- `dispose()` - بيقفل الـstream بتاع `stateStream` بأمان.
 
-The current state is exposed to the UI by using the `outState` stream.
+الحالة الحالية بتتعرَض للواجهة باستخدام الـstream `outState`.
 
-`StateExample` widget contains the `StateContext` object to track and trigger state changes, also uses the `NoResultsState` as the initial state for the example.
+ويدجت `StateExample` فيه كائن `StateContext` عشان يتتبّع تغيّرات الحالة ويطلّقها، وكمان بيستخدم `NoResultsState` كحالة ابتدائية للمثال.
 
 ### IState
 
-An interface that defines methods to be implemented by all specific state classes.
+واجهة بعرّف ميثودز لازم كل كلاسات الحالة المحددة تنفّذها.
 
 ```dart
 abstract interface class IState {
@@ -40,7 +40,7 @@ abstract interface class IState {
 
 ### StateContext
 
-A class that holds the current state in `currentState` property and exposes it to the UI via `outState` stream. The state context also defines a `nextState()` method which is used by the UI to trigger the state's change. The current state itself is changed/set via the `setState()` method by providing the next state of type `IState` as a parameter to it.
+كلاس بيحتوي الحالة الحالية في الخاصية `currentState` وبيعرَضها للواجهة عبر الـstream `outState`. وسياق الحالة كمان بيعرّف الميثود `nextState()` اللي الواجهة بتستخدمها عشان تطلّق تغيير الحالة. والحالة نفسها بتتغيّر/تتضبط عبر الميثود `setState()` بإنك تمرّر الحالة الجاية من نوع `IState` كبارامتر.
 
 ```dart
 class StateContext {
@@ -78,9 +78,9 @@ class StateContext {
 }
 ```
 
-### Specific implementations of the `IState` interface
+### تنفيذات محددة للواجهة `IState`
 
-- `ErrorState` - implements the specific state which is used when an unhandled error occurs in API and the error widget should be shown.
+- `ErrorState` - بينفّذ الحالة المحددة اللي بتتستخدم لما يحصل خطأ غير متوقع في الـAPI ولازم يتعرض ويدجت الخطأ.
 
 ```dart
 class ErrorState implements IState {
@@ -105,7 +105,7 @@ class ErrorState implements IState {
 }
 ```
 
-- `LoadedState` - implements the specific state which is used when resources are loaded from the API without an error and the result widget should be provided to the screen.
+- `LoadedState` - بينفّذ الحالة المحددة اللي بتتستخدم لما الموارد تتحمّل من الـAPI من غير أخطاء ولازم يتعرض ويدجت النتيجة على الشاشة.
 
 ```dart
 class LoadedState implements IState {
@@ -140,7 +140,7 @@ class LoadedState implements IState {
 }
 ```
 
-- `NoResultsState` - implements the specific state which is used when a list of resources is loaded from the API without an error, but the list is empty. Also, this state is used initially in the `StateExample` widget.
+- `NoResultsState` - بينفّذ الحالة المحددة اللي بتتستخدم لما قائمة الموارد تتحمّل من الـAPI من غير خطأ، بس القائمة فاضية. وكمان الحالة دي بتتستخدم في البداية في ويدجت `StateExample`.
 
 ```dart
 class NoResultsState implements IState {
@@ -162,7 +162,7 @@ class NoResultsState implements IState {
 }
 ```
 
-- `LoadingState` - implements the specific state which is used on resources loading from the `FakeApi`. Also, based on the loaded result, the next state is set in `nextState()` method.
+- `LoadingState` - بينفّذ الحالة المحددة اللي بتتستخدم أثناء تحميل الموارد من `FakeApi`. وكمان الحالة اللي بعدها بتتضبط في الميثود `nextState()` بناءً على نتيجة التحميل.
 
 ```dart
 class LoadingState implements IState {
@@ -199,7 +199,7 @@ class LoadingState implements IState {
 
 ### FakeApi
 
-A fake API is used to randomly generate a list of person names. The method `getNames()` could return a list of names or throw an Exception (error) at random. Similarly, the `getRandomNames()` method randomly returns a list of names or an empty list. This behaviour is implemented because of demonstration purposes to show all the possible different states in the UI.
+API وهمي بيُستخدم لتوليد قائمة أسماء أشخاص عشوائيًا. الميثود `getNames()` ممكن ترجّع قائمة أسماء أو ترمي استثناء (خطأ) عشوائيًا. كمان الميثود `getRandomNames()` بترجّع عشوائيًا قائمة أسماء أو قائمة فاضية. السلوك ده اتنفّذ لأغراض العرض عشان يوري كل الحالات الممكنة والمختلفة في الواجهة.
 
 ```dart
 class FakeApi {
@@ -221,9 +221,9 @@ class FakeApi {
 }
 ```
 
-### Example
+### مثال
 
-`StateExample` widget contains the `StateContext`, subscribes to the current state's stream `outState` and provides an appropriate UI widget by executing the state's `render()` method. The current state could be changed by triggering the `changeState()` method (pressing the `Load names` button in UI). `StateExample` widget is only aware of the initial state class - `NoResultsState` but does not know any details about other possible states, since their handling is defined in `StateContext` class. This allows to separate business logic from the representational code, add new states of type `IState` to the application without applying any changes to the UI components.
+ويدجت `StateExample` فيه `StateContext`، وبيشترك في الـstream بتاع الحالة الحالية `outState` وبيقدّم ويدجت الواجهة المناسب بتنفيذ الميثود `render()` بتاعة الحالة. الحالة الحالية ممكن تتغيّر بتحفيز الميثود `changeState()` (بضغط زرار `Load names` في الواجهة). ويدجت `StateExample` بيعرف بس كلاس الحالة الابتدائية - `NoResultsState` - ومش عارف أي تفاصيل عن الحالات التانية المحتملة، لأن التعامل معاها متعرّف في كلاس `StateContext`. وده بيسمح بفصل منطق الأعمال عن كود العرض، وإضافة حالات جديدة من نوع `IState` للتطبيق من غير أي تغييرات في مكوّنات الواجهة.
 
 ```dart
 class StateExample extends StatefulWidget {

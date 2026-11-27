@@ -4,5 +4,5 @@ final class Admin extends TeamMember {
   Admin({required super.name});
 
   @override
-  String toString() => '$name (Admin)';
+  String toString() => '$name (أدمن)';
 }

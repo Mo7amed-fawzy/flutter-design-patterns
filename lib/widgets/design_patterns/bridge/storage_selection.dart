@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../design_patterns/bridge/bridge.dart';
+import '../../../themes.dart';
 
 class StorageSelection extends StatelessWidget {
   final List<IStorage> storages;
@@ -15,7 +16,7 @@ class StorageSelection extends StatelessWidget {
       data: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
           if (states.contains(WidgetState.selected)) {
-            return Colors.black;
+            return appPrimary;
           }
           return null;
         }),

@@ -38,10 +38,10 @@ class _CustomerDetailsDialogState extends State<CustomerDetailsDialog> {
       content: SizedBox(
         height: 200.0,
         child: widget.customer.details == null
-            ? Center(
+            ? const Center(
                 child: CircularProgressIndicator(
-                  backgroundColor: lightBackgroundColor,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black.withValues(alpha: 0.65)),
+                  backgroundColor: appSoftSurface,
+                  valueColor: AlwaysStoppedAnimation<Color>(appPrimary),
                 ),
               )
             : CustomerDetailsColumn(customerDetails: widget.customer.details!),
@@ -50,10 +50,10 @@ class _CustomerDetailsDialogState extends State<CustomerDetailsDialog> {
         Visibility(
           visible: widget.customer.details != null,
           child: PlatformButton(
-            materialColor: Colors.black,
+            materialColor: appPrimary,
             materialTextColor: Colors.white,
             onPressed: _closeDialog,
-            text: 'Close',
+            text: 'إغلاق',
           ),
         ),
       ],

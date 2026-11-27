@@ -13,11 +13,11 @@ class PizzaInformation extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text('Pizza details:', style: Theme.of(context).textTheme.titleLarge),
+        Text('تفاصيل البيتزا:', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: LayoutConstants.spaceL),
         Text(pizza.getDescription(), textAlign: TextAlign.justify),
         const SizedBox(height: LayoutConstants.spaceM),
-        Text('Price: \$${pizza.getPrice().toStringAsFixed(2)}'),
+        Text('السعر: \$${pizza.getPrice().toStringAsFixed(2)}'),
       ],
     );
   }

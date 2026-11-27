@@ -24,7 +24,7 @@ class _AbstractFactoryExampleState extends State<AbstractFactoryExample> {
 
   late ISwitch _switch;
   var _switchValue = false;
-  String get _switchValueString => _switchValue ? 'ON' : 'OFF';
+  String get _switchValueString => _switchValue ? 'مفتوح' : 'مغلق';
 
   @override
   void initState() {
@@ -65,17 +65,17 @@ class _AbstractFactoryExampleState extends State<AbstractFactoryExample> {
               onChanged: _setSelectedFactoryIndex,
             ),
             const SizedBox(height: LayoutConstants.spaceL),
-            Text('Widgets showcase', style: Theme.of(context).textTheme.titleLarge),
+            Text('عرض الويدجتس', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: LayoutConstants.spaceXL),
-            Text('Process indicator', style: Theme.of(context).textTheme.titleMedium),
+            Text('مؤشر التحميل', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: LayoutConstants.spaceL),
             _activityIndicator.render(),
             const SizedBox(height: LayoutConstants.spaceXL),
-            Text('Slider ($_sliderValueString%)', style: Theme.of(context).textTheme.titleMedium),
+            Text('شريط التمرير ($_sliderValueString%)', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: LayoutConstants.spaceL),
             _slider.render(_sliderValue, _setSliderValue),
             const SizedBox(height: LayoutConstants.spaceXL),
-            Text('Switch ($_switchValueString)', style: Theme.of(context).textTheme.titleMedium),
+            Text('المفتاح ($_switchValueString)', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: LayoutConstants.spaceL),
             _switch.render(value: _switchValue, onChanged: _setSwitchValue),
           ],

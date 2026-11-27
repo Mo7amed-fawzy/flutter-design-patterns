@@ -1,27 +1,27 @@
-## Class diagram
+## مخطط الكلاس
 
-![Template Method Class Diagram](resource:assets/images/template_method/template_method.png)
+![مخطط كلاس طريقة القالب](resource:assets/images/template_method/template_method.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of **Template Method** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط **طريقة القالب**.
 
-![Template Method Implementation Class Diagram](resource:assets/images/template_method/template_method_implementation.png)
+![مخطط تنفيذ نمط طريقة القالب](resource:assets/images/template_method/template_method_implementation.png)
 
-The main class in the diagram is `StudentsBmiCalculator`. Its primary purpose is to define a template of the BMI calculation algorithm which returns a list of `Student` objects (with the calculated BMI for each student) as a result via `calculateBmiAndReturnStudentList()` method. This abstract class is used as a template for the concrete implementations of the students' BMI calculation algorithm - `StudentsXmlBmiCalculator`, `StudentsJsonBmiCalculator` and `TeenageStudentsJsonBmiCalculator`. `StudentsXmlBmiCalculator` uses the `XmlStudentsApi` to retrieve students information as an XML string and returns it as a list of `Student` objects via the overridden `getStudentsData()` method. Both of the other two implementations (`StudentsJsonBmiCalculator` and `TeenageStudentsJsonBmiCalculator`) uses the `JsonStudentsApi` to retrieve students information in JSON format and returns the parsed data via the overridden `getStudentsData()` method. However, `TeenageStudentsJsonBmiCalculator` additionally reimplements (overrides) the `doStudentsFiltering()` hook method to filter out non-teenage students before calculating the BMI values. `StudentsSection` UI widget uses the `StudentsBmiCalculator` abstraction to retrieve and represent the calculated results in `TemplateMethodExample` widget.
+الكلاس الرئيسي في المخطط هو `StudentsBmiCalculator`. وظيفته الأساسية إنه يعرّف قالب لخوارزمية حساب الـBMI اللي بترجّع قائمة من كائنات `Student` (ومع كل طالب الـBMI المحسوب بتاعه) كنتيجة عبر الميثود `calculateBmiAndReturnStudentList()`. الكلاس المجرّد ده بيُستخدم كقالب للتنفيذات المحددة لخوارزمية حساب BMI بتاع الطلبة - `StudentsXmlBmiCalculator` و`StudentsJsonBmiCalculator` و`TeenageStudentsJsonBmiCalculator`. `StudentsXmlBmiCalculator` بيستخدم `XmlStudentsApi` عشان يجيب معلومات الطلبة كنص XML ويرجّعها كقائمة من كائنات `Student` عبر الميثود المعاد كتابتها `getStudentsData()`. والتنفيذين التانيين (`StudentsJsonBmiCalculator` و`TeenageStudentsJsonBmiCalculator`) بيستخدموا `JsonStudentsApi` عشان يجيبوا معلومات الطلبة بصيغة JSON ويرجّعوا البيانات بعد تحليلها عبر الميثود المعاد كتابتها `getStudentsData()`. بس `TeenageStudentsJsonBmiCalculator` كمان بيعيد تنفيذ (يتجاوز) ميثود الـhook `doStudentsFiltering()` عشان يستبعد الطلبة اللي مش مراهقين قبل حساب قيم الـBMI. وويدجت الواجهة `StudentsSection` بيستخدم تجريد `StudentsBmiCalculator` عشان يجيب النتائج المحسوبة ويعرضها في ويدجت `TemplateMethodExample`.
 
 ### StudentsBmiCalculator
 
-An abstract (template) class for the BMI calculation algorithm. The algorithm consists of several steps:
+كلاس مجرّد (قالب) لخوارزمية حساب الـBMI. الخوارزمية مكوّنة من عدة خطوات:
 
-1.  Retrieve students data - `getStudentsData()`;
-2.  Do students filtering (if needed) - `doStudentsFiltering()`;
-3.  Calculate the BMI for each student - ``calculateStudentsBmi()`;
-4.  Return students data - `return studentList`.
+1.  جلب بيانات الطلبة - `getStudentsData()`;
+2.  فلترة الطلبة (لو لازم) - `doStudentsFiltering()`;
+3.  حساب الـBMI لكل طالب - ``calculateStudentsBmi()`;
+4.  إرجاع بيانات الطلبة - `return studentList`.
 
-The first step is mandatory and should be implemented in each concrete implementation of the students BMI calculator - that is, the method `getStudentsData()` is abstract and must be overridden in the derived class. Students filtering step is optional, yet it could be overridden in the derived class. For this reason, `doStudentsFiltering()` method has a default implementation which does not change the workflow of the algorithm by default - this kind of method is called a **hook** method. Other steps are defined in the algorithm's template itself, are common for all implementations and could not be changed.
+الخطوة الأولى إلزامية ولازم تتنفّذ في كل تنفيذ محدد لحاسبة BMI الطلبة - يعني الميثود `getStudentsData()` مجرّدة ولازم الكلاس الفرعي يعيد كتابتها. خطوة فلترة الطلبة اختيارية، وممكن الكلاس الفرعي يعيد كتابتها. عشان كده الميثود `doStudentsFiltering()` ليها تنفيذ افتراضي ما بيغيّرش مسار الخوارزمية في الوضع الافتراضي - النوع ده من الميثودز بيسمّوه ميثود **hook**. باقي الخطوات متعرّفة في قالب الخوارزمية نفسه، ومشتركة بين كل التنفيذات وممكن تتغيّر.
 
 ```dart
 abstract class StudentsBmiCalculator {
@@ -58,7 +58,7 @@ abstract class StudentsBmiCalculator {
 
 ### StudentsXmlBmiCalculator
 
-A concrete implementation of the BMI calculation algorithm which uses `XmlStudentsApi` to retrieve data and implements the `getStudentsData()` method.
+تنفيذ محدد لخوارزمية حساب الـBMI بيستخدم `XmlStudentsApi` عشان يجيب البيانات وينفّذ الميثود `getStudentsData()`.
 
 ```dart
 class StudentsXmlBmiCalculator extends StudentsBmiCalculator {
@@ -100,7 +100,7 @@ class StudentsXmlBmiCalculator extends StudentsBmiCalculator {
 
 ### StudentsJsonBmiCalculator
 
-A concrete implementation of the BMI calculation algorithm which uses `JsonStudentsApi` to retrieve data and implements the `getStudentsData()` method.
+تنفيذ محدد لخوارزمية حساب الـBMI بيستخدم `JsonStudentsApi` عشان يجيب البيانات وينفّذ الميثود `getStudentsData()`.
 
 ```dart
 class StudentsJsonBmiCalculator extends StudentsBmiCalculator {
@@ -134,7 +134,7 @@ class StudentsJsonBmiCalculator extends StudentsBmiCalculator {
 
 ### TeenageStudentsJsonBmiCalculator
 
-A concrete implementation of the BMI calculation algorithm which uses `JsonStudentsApi` to retrieve data and implements the `getStudentsData()` method. Additionally, the `doStudentsFiltering()` hook method is overridden to filter out non-teenage students.
+تنفيذ محدد لخوارزمية حساب الـBMI بيستخدم `JsonStudentsApi` عشان يجيب البيانات وينفّذ الميثود `getStudentsData()`. وزيادة على كده، ميثود الـhook `doStudentsFiltering()` اتعاد كتابتها عشان تستبعد الطلبة اللي مش مراهقين.
 
 ```dart
 class TeenageStudentsJsonBmiCalculator extends StudentsBmiCalculator {
@@ -176,7 +176,7 @@ class TeenageStudentsJsonBmiCalculator extends StudentsBmiCalculator {
 
 ### Student
 
-A simple class to store the student's information.
+كلاس بسيط لتخزين معلومات الطالب.
 
 ```dart
 class Student {
@@ -197,7 +197,7 @@ class Student {
 
 ### JsonStudentsApi
 
-A fake API which returns students' information as JSON string.
+API وهمي بيرجّع معلومات الطلبة كنص JSON.
 
 ```dart
 class JsonStudentsApi {
@@ -240,7 +240,7 @@ class JsonStudentsApi {
 
 ### XmlStudentsApi
 
-A fake API which returns students' information as an XML string.
+API وهمي بيرجّع معلومات الطلبة كنص XML.
 
 ```dart
 class XmlStudentsApi {
@@ -280,9 +280,9 @@ class XmlStudentsApi {
 }
 ```
 
-### Example
+### مثال
 
-- TemplateMethodExample - implements the example widget. This widget uses `StudentsSection` component which requires a specific BMI calculator of type `StudentsBmiCalculator` to be provided via a constructor. For this example, we inject three different implementations of BMI calculator (`StudentsXmlBmiCalculator`, `StudentsJsonBmiCalculator` and `TeenageStudentsJsonBmiCalculator`) which extend the same template (base class) - `StudentsBmiCalculator` - to three different `StudentsSection` widgets.
+- TemplateMethodExample - بينفّذ ويدجت المثال. الويدجت ده بيستخدم مكوّن `StudentsSection` اللي بيطلب حاسبة BMI محددة من نوع `StudentsBmiCalculator` تتقدّم له عبر الكونستركتور. في المثال ده حقنّا ثلاث تنفيذات مختلفة لحاسبة الـBMI (`StudentsXmlBmiCalculator` و`StudentsJsonBmiCalculator` و`TeenageStudentsJsonBmiCalculator`) بيورثوا من نفس القالب (الكلاس الأساسي) - `StudentsBmiCalculator` - في ثلاث ويدجتات مختلفة من `StudentsSection`.
 
 ```dart
 class TemplateMethodExample extends StatelessWidget {
@@ -321,7 +321,7 @@ class TemplateMethodExample extends StatelessWidget {
 }
 ```
 
-- StudentsSection - uses the injected BMI calculator of type `StudentsBmiCalculator`. The widget does not care about the specific implementation of the BMI calculator as long as it uses (extends) the same template (base class). This lets us provide different students' BMI calculation algorithms/implementations without making any changes to the UI code.
+- StudentsSection - بيستخدم حاسبة الـBMI المحقونة من نوع `StudentsBmiCalculator`. الويدجت مش فارق معاه التنفيذ المحدد لحاسبة الـBMI طول ما بيستخدم (بيورث من) نفس القالب (الكلاس الأساسي). وده بيخلّينا نقدّم خوارزميات/تنفيذات مختلفة لحساب BMI الطلبة من غير أي تغيير في كود الواجهة.
 
 ```dart
 class StudentsSection extends StatefulWidget {

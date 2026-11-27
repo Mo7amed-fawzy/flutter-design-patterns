@@ -11,7 +11,7 @@ class ChangeColorCommand implements Command {
   Shape shape;
 
   @override
-  String getTitle() => 'Change color';
+  String getTitle() => 'غيّر اللون';
 
   @override
   void execute() => shape.color = Color.fromRGBO(random.integer(255), random.integer(255), random.integer(255), 1.0);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/constants.dart';
 import '../../../design_patterns/singleton/singleton.dart';
+import '../../../themes.dart';
 import '../../platform_specific/platform_button.dart';
 import 'singleton_example_card.dart';
 
@@ -19,7 +20,7 @@ class _SingletonExampleState extends State<SingletonExample> {
     ExampleStateWithoutSingleton(),
   ];
 
-  void _setTextValues([String text = 'Singleton']) {
+  void _setTextValues([String text = 'مفرد']) {
     for (final state in stateList) {
       state.setStateText(text);
     }
@@ -48,20 +49,20 @@ class _SingletonExampleState extends State<SingletonExample> {
               ),
             const SizedBox(height: LayoutConstants.spaceL),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _setTextValues,
-              text: "Change states' text to 'Singleton'",
+              text: "غيّر نص الحالات لـ 'مفرد'",
             ),
             PlatformButton(
-              materialColor: Colors.black,
+              materialColor: appPrimary,
               materialTextColor: Colors.white,
               onPressed: _reset,
-              text: 'Reset',
+              text: 'إعادة ضبط',
             ),
             const SizedBox(height: LayoutConstants.spaceXL),
             const Text(
-              "Note: change states' text and navigate the application (e.g. go to main menu, then go back to this example) to see how the Singleton state behaves!",
+              "ملاحظة: غيّر نص الحالات واتصفح التطبيق (زي مثلاً روح للقائمة الرئيسية وبعدين ارجع للمثال ده) عشان تشوف حالة المفرد بتتصرف إزاي!",
               textAlign: TextAlign.justify,
             ),
           ],

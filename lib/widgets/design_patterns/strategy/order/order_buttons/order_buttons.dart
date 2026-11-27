@@ -13,8 +13,8 @@ class OrderButtons extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.center,
       children: <Widget>[
-        OrderButton(iconData: Icons.add, title: 'Add random item', onPressed: onAdd),
-        OrderButton(iconData: Icons.clear, title: 'Clear', onPressed: onClear),
+        OrderButton(iconData: Icons.add, title: 'أضف صنف عشوائي', onPressed: onAdd),
+        OrderButton(iconData: Icons.clear, title: 'تفريغ', onPressed: onClear),
       ],
     );
   }

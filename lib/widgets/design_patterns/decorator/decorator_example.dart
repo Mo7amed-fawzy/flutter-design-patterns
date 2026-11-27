@@ -56,7 +56,7 @@ class _DecoratorExampleState extends State<DecoratorExample> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(children: <Widget>[Text('Select your pizza:', style: Theme.of(context).textTheme.titleLarge)]),
+            Row(children: <Widget>[Text('اختار البيتزا بتاعتك:', style: Theme.of(context).textTheme.titleLarge)]),
             PizzaSelection(selectedIndex: _selectedIndex, onChanged: _onSelectedIndexChanged),
             if (_selectedIndex == 2)
               CustomPizzaSelection(pizzaToppingsDataMap: _pizzaToppingsDataMap, onSelected: _onCustomPizzaChipSelected),

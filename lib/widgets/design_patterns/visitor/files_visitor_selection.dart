@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../design_patterns/visitor/visitor.dart';
+import '../../../themes.dart';
 
 class FilesVisitorSelection extends StatelessWidget {
   const FilesVisitorSelection({required this.visitorsList, required this.selectedIndex, required this.onChanged});
@@ -15,7 +16,7 @@ class FilesVisitorSelection extends StatelessWidget {
       data: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
           if (states.contains(WidgetState.selected)) {
-            return Colors.black;
+            return appPrimary;
           }
           return null;
         }),

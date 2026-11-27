@@ -1,35 +1,35 @@
-## Class diagram
+## مخطط الكلاس
 
-![Decorator Class Diagram](resource:assets/images/decorator/decorator.png)
+![مخطط كلاس نمط المزيّن](resource:assets/images/decorator/decorator.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Decorator** design pattern.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **المزيّن**.
 
-![Decorator Implementation Class Diagram](resource:assets/images/decorator/decorator_implementation.png)
+![مخطط كلاس تنفيذ المزيّن](resource:assets/images/decorator/decorator_implementation.png)
 
-`Pizza` defines a common interface for wrappers (decorators) and wrapped objects:
+`Pizza` بيعرّف واجهة مشتركة للأغلفة (المزيّنات) والكائنات المغلَّفة:
 
-- `getDescription()` - returns the description of the pizza;
-- `getPrice()` - returns the price of the pizza.
+- `getDescription()` - بيرجّع وصف البيتزا;
+- `getPrice()` - بيرجّع سعر البيتزا.
 
-`PizzaBase` represents the component object which implements the `Pizza` interface.
+`PizzaBase` بيمثّل كائن المكوّن اللي بينفّذ واجهة `Pizza`.
 
-`PizzaDecorator` references the `Pizza` object and forwards requests to it via the `getDescription()` and `getPrice()` methods.
+`PizzaDecorator` بيشير لكائن `Pizza` وبيمرّر له الطلبات بدوال `getDescription()` و`getPrice()`.
 
-`Basil`, `Mozzarella`, `OliveOil`, `Oregano`, `Pecorino`, `Pepperoni` and `Sauce` are concrete decorators extending the `PizzaDecorator` class and overriding its default behaviour by adding some extra functionality/calculations of their own.
+`Basil` و`Mozzarella` و`OliveOil` و`Oregano` و`Pecorino` و`Pepperoni` و`Sauce` هم مزيّنات ملموسة بتمدّد `PizzaDecorator` وبتغيّر سلوكه الافتراضي بإضافة وظائف/حسابات خاصة بيها.
 
-`PizzaToppingData` class stores information about the pizza topping's selection chip used in the UI - its label and whether it is selected or not.
+كلاس `PizzaToppingData` بيخزّن معلومات شريحة اختيار إضافة البيتزا في الواجهة — عنوانها ولو مختارة ولا لا.
 
-`PizzaMenu` class provides a `getPizzaToppingsDataMap()` method to retrieve the pizza topping's selection chip data. Also, `getPizza()` method is defined to return the specific `Pizza` object based on the selected index in the UI or the selected pizza toppings.
+كلاس `PizzaMenu` بيوفّر دالة `getPizzaToppingsDataMap()` لجلب بيانات شرائح اختيار إضافات البيتزا. وكمان فيه دالة `getPizza()` لرجوع كائن `Pizza` محدد حسب الفهرس المختار في الواجهة أو الإضافات المختارة.
 
-`DecoratorExample` initialises and contains the `PizzaMenu` class object to retrieve the selected `Pizza` object based on the user's selection in the UI.
+`DecoratorExample` بيهيّئ ويحتوي على كائن `PizzaMenu` عشان يجيب كائن `Pizza` المحدد حسب اختيار المستخدم في الواجهة.
 
 ### Pizza
 
-An interface of the `Pizza` component that defines a common contract for concrete component and decorator objects.
+واجهة مكوّن `Pizza` بعرّف اتفاق مشترك للمكوّن الملموس وكائنات المزيّن.
 
 ```dart
 abstract interface class Pizza {
@@ -40,7 +40,7 @@ abstract interface class Pizza {
 
 ### PizzaBase
 
-A concrete component that implements the `Pizza` interface methods. An object of this class (its behaviour) gets decorated by the specific decorator classes.
+مكوّن ملموس بينفّذ دوال واجهة `Pizza`. كائن من الكلاس ده (وسلوكه) بيتزيَّن بكلاسات المزيّن المحددة.
 
 ```dart
 class PizzaBase implements Pizza {
@@ -58,7 +58,7 @@ class PizzaBase implements Pizza {
 
 ### PizzaDecorator
 
-An abstract decorator class that maintains a reference to a component class and forwards requests to it.
+كلاس مزيّن مجرّد بيحتفظ بإشارة لكلاس المكوّن وبيمرّر له الطلبات.
 
 ```dart
 abstract class PizzaDecorator implements Pizza {
@@ -74,9 +74,9 @@ abstract class PizzaDecorator implements Pizza {
 }
 ```
 
-### Concrete pizza decorators
+### مزيّنات البيتزا الملموسة
 
-`Basil`, `Mozzarella`, `OliveOil`, `Oregano`, `Pecorino`, `Pepperoni` and `Sauce` are concrete decorator classes of the `Pizza` component. Each of these classes wraps the pizza object and adds additional value for the final price in the `getPrice()` method, also extends the final pizza's description in the `getDescription()` method.
+`Basil` و`Mozzarella` و`OliveOil` و`Oregano` و`Pecorino` و`Pepperoni` و`Sauce` هم كلاسات مزيّن ملموسة لمكوّن `Pizza`. كل كلاس منهم بيلفّ كائن البيتزا وبيضيف قيمة للسعر النهائي في دالة `getPrice()`، وكمان بيطوّل وصف البيتزا النهائي في دالة `getDescription()`.
 
 ```dart
 class Basil extends PizzaDecorator {
@@ -164,7 +164,7 @@ class Sauce extends PizzaDecorator {
 
 ### PizzaToppingData
 
-A simple class that contains data used by the pizza topping's selection chip in the UI. The data consists of the `label` property and the current selection state (whether the chip is currently selected or not) which could be changed by using the `setSelected()` method.
+كلاس بسيط فيه البيانات اللي شريحة اختيار إضافة البيتزا بتستخدمها في الواجهة. البيانات مكوّنة من خاصية `label` وحالة الاختيار الحالية (لو الشريحة مختارة ولا لا) اللي تتغيّر بدالة `setSelected()`.
 
 ```dart
 class PizzaToppingData {
@@ -179,9 +179,9 @@ class PizzaToppingData {
 
 ### PizzaMenu
 
-A simple class that provides a map of `PizzaToppingData` objects via the `getPizzaToppingsDataMap()` method for the pizza toppings selection in UI. Also, the class defines a `getPizza()` method which returns a `Pizza` object that is built by using the pre-defined concrete decorator classes based on the pizza recipe - Margherita, Pepperoni or custom (based on the selected pizza toppings).
+كلاس بسيط بيوفّر خريطة من كائنات `PizzaToppingData` بدالة `getPizzaToppingsDataMap()` لاختيار إضافات البيتزا في الواجهة. والكلاس كمان بيعرّف دالة `getPizza()` اللي بترجّع كائن `Pizza` اتبنى بكلاسات المزيّن المحددة الموجودة مسبقًا حسب وصفة البيتزا — مارجريتا، بيبروني، أو مخصصة (حسب الإضافات المختارة).
 
-This class (to be more specific, `getMargherita()`, `getPepperoni()` and `getCustom()` methods) represents the main idea of the decorator design pattern - a base component class is instantiated and then wrapped by the concrete decorator classes, hence extending the base class and its behaviour. As a result, it is possible to use wrapper classes and add or remove responsibilities from an object at runtime, for instance, as it is used in the `getCustom()` method where the appropriate decorator classes are used based on the selected pizza toppings data in the UI.
+الكلاس ده — وبالتحديد دوال `getMargherita()` و`getPepperoni()` و`getCustom()` — بيمثّل الفكرة الأساسية في نمط المزيّن: كلاس مكوّن أساسي بيتعمل منه كائن وبعدين كلاسات المزيّن الملموسة بيلفّوه، فبيوسّعوه هو وسلوكه. والنتيجة إنك تقدر تستخدم كلاسات الغلاف وتضيف أو تشيل مسؤوليات من كائن في وقت التشغيل — زي ما بيحصل في دالة `getCustom()` اللي بيتختاروا فيها كلاسات المزيّن المناسبة حسب بيانات إضافات البيتزا المختارة في الواجهة.
 
 ```dart
 class PizzaMenu {
@@ -243,9 +243,9 @@ class PizzaMenu {
 }
 ```
 
-### Example
+### المثال
 
-`DecoratorExample` contains the `PizzaMenu` object which is used to get the specific `Pizza` object based on the user's selection. Also, all the logic related to the decorator's design pattern and its implementation is extracted to the `PizzaMenu` class, the `DecoratorExample` widget only uses it to retrieve the necessary data to be represented in the UI.
+`DecoratorExample` فيه كائن `PizzaMenu` اللي بيُستخدم لجلب كائن `Pizza` المحدد حسب اختيار المستخدم. وكل المنطق المتعلق بنمط المزيّن وتنفيذه مجمّع في كلاس `PizzaMenu`، وويدجت `DecoratorExample` بيستخدمه بس لجلب البيانات اللي هتتعرض في الواجهة.
 
 ```dart
 class DecoratorExample extends StatefulWidget {

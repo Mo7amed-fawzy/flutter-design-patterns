@@ -1,32 +1,32 @@
-## Class diagram
+## مخطط الكلاس
 
-![Command Class Diagram](resource:assets/images/command/command.png)
+![مخطط كلاس نمط الأمر](resource:assets/images/command/command.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Command** design pattern.
+مخطط الكلاس اللي تحت بيوضّح إزاي اتطبّق نمط **الأمر**.
 
-![Command Implementation Class Diagram](resource:assets/images/command/command_implementation.png)
+![مخطط كلاس تنفيذ الأمر](resource:assets/images/command/command_implementation.png)
 
-`Command` defines a common interface for all the specific commands:
+`Command` بيعرّف واجهة مشتركة لكل الأوامر المحددة:
 
-- `execute()` - executes the command;
-- `getTitle()` - returns the command's title. Used in command history UI;
-- `undo()` - undoes the command and returns the receiver to the previous state.
+- `execute()` - بينفّذ الأمر;
+- `getTitle()` - بيرجّع عنوان الأمر. بيُستخدم في واجهة سجل الأوامر;
+- `undo()` - بيلغي الأمر وبيرجّع المستقبِل للحالة السابقة.
 
-`ChangeColorCommand`, `ChangeHeightCommand` and `ChangeWidthCommand` are concrete implementations of the `Command` interface.
+`ChangeColorCommand` و`ChangeHeightCommand` و`ChangeWidthCommand` هم تنفيذات ملموسة للواجهة `Command`.
 
-`Shape` is a receiver class which stores multiple properties defining the shape presented in UI: `color`, `height` and `width`.
+`Shape` كلاس مستقبِل بيخزّن خصائص كتير بتعرّف الشكل المعروض في الواجهة: `color` و`height` و`width`.
 
-`CommandHistory` is a simple class which stores a list of already executed commands (`commandList`) and provides methods to add a new command to the command history list (`add()`) and undo the last command from that list (`undo()`).
+`CommandHistory` كلاس بسيط بيخزّن ليستة الأوامر اللي اتنفّذت بالفعل (`commandList`) وبيوفّر دوال لإضافة أمر جديد لسجل الأوامر (`add()`) وإلغاء آخر أمر من الليستة (`undo()`).
 
-`CommandExample` initializes and contains `CommandHistory`, `Shape` objects. Also, this component contains multiple `PlatformButton` widgets which have a specific implementation of `Command` assigned to each of them. When the button is pressed, the command is executed and added to the command history list stored in `CommandHistory` object.
+`CommandExample` بيهيّئ ويحتوي على كائنَي `CommandHistory` و`Shape`. والكلاس كمان فيه ويدجتات `PlatformButton` كتير، كل واحد فيهم ليه تنفيذ محدد من `Command`. لما الزر يتضغط، الأمر يتنفّذ ويتضاف لليستة سجل الأوامر في كائن `CommandHistory`.
 
 ### Shape
 
-A simple class to store information about the shape: its color, height and width. Also, this class contains a named constructor to create a shape object with pre-defined initial values.
+كلاس بسيط لتخزين معلومات الشكل: لونه وارتفاعه وعرضه. والكلاس كمان فيه constructor عشان ينشئ كائن شكل بقيم ابتدائية محددة مسبقًا.
 
 ```dart
 class Shape {
@@ -43,7 +43,7 @@ class Shape {
 
 ### Command
 
-An interface that defines methods to be implemented by the specific command classes.
+واجهة بعرّف دوال لازم كلاسات الأوامر المحددة تنفّذها.
 
 ```dart
 abstract interface class Command {
@@ -53,9 +53,9 @@ abstract interface class Command {
 }
 ```
 
-### Commands
+### الأوامر
 
-- `ChangeColorCommand` - a specific implementation of the command which changes the color of the `Shape` object.
+- `ChangeColorCommand` - تنفيذ محدد للأمر بيغيّر لون كائن `Shape`.
 
 ```dart
 class ChangeColorCommand implements Command {
@@ -80,7 +80,7 @@ class ChangeColorCommand implements Command {
 }
 ```
 
-- `ChangeHeightCommand` - a specific implementation of the command which changes the height of the `Shape` object.
+- `ChangeHeightCommand` - تنفيذ محدد للأمر بيغيّر ارتفاع كائن `Shape`.
 
 ```dart
 class ChangeHeightCommand implements Command {
@@ -100,7 +100,7 @@ class ChangeHeightCommand implements Command {
 }
 ```
 
-- `ChangeWidthCommand` - a specific implementation of the command which changes the width of the `Shape` object.
+- `ChangeWidthCommand` - تنفيذ محدد للأمر بيغيّر عرض كائن `Shape`.
 
 ```dart
 class ChangeWidthCommand implements Command {
@@ -122,7 +122,7 @@ class ChangeWidthCommand implements Command {
 
 ### CommandHistory
 
-A simple class that stores a list of already executed commands. Also, this class provides `isEmpty` and `commandHistoryList` getter methods to return true if the command history list is empty and return a list of command names stored in the command history respectively. A new command could be added to the command history list via the `add()` method and the last command could be undone using the `undo()` method (if the command history list is not empty).
+كلاس بسيط بيخزّن ليستة الأوامر اللي اتنفّذت. والكلاس كمان بيوفّر getters `isEmpty` و`commandHistoryList` عشان يرجّعوا true لو ليستة سجل الأوامر فاضية، ويرجّعوا ليستة أسماء الأوامر المخزّنة في السجل بالترتيب. تقدر تضيف أمر جديد بدالة `add()` وتلغي آخر أمر بدالة `undo()` (لو الليستة مش فاضية).
 
 ```dart
 class CommandHistory {
@@ -142,11 +142,11 @@ class CommandHistory {
 }
 ```
 
-### Example
+### المثال
 
-`CommandExample` contains `CommandHistory` and `Shape` objects. Also, this widget contains several `PlatformButton` components, each of which uses a specific function executing a concrete command. After the command's execution, it is added to the command history list stored in the `CommandHistory` object. If the command history is not empty, the `Undo` button is enabled and the last command could be undone.
+`CommandExample` فيه كائنَي `CommandHistory` و`Shape`. والويدجت كمان فيه مكوّنات `PlatformButton` كتير، كل واحد بيستخدم دالة محددة تنفّذ أمر معيّن. بعد تنفيذ الأمر، بيتضاف لليستة سجل الأوامر في كائن `CommandHistory`. لو السجل مش فاضي، زر `Undo` بيكون مفعّل وتقدر تلغي آخر أمر.
 
-As you can see in this example, the client code (UI elements, command history, etc.) isn’t coupled to concrete command classes because it works with commands via the command interface. This approach allows introducing new commands into the application without breaking any existing code.
+زي ما تشوف في المثال، كود العميل (عناصر الواجهة، سجل الأوامر، إلخ) مش مرتبط بكلاسات الأوامر الملموسة لأنه بيتعامل مع الأوامر عبر واجهة الأوامر. الطريقة دي بتخلّي إضافة أوامر جديدة للتطبيق سهلة من غير ما تكسر أي كود موجود.
 
 ```dart
 class CommandExample extends StatefulWidget {

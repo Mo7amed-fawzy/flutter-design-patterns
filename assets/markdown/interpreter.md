@@ -1,31 +1,31 @@
-## Class diagram
+## مخطط الكلاس
 
-![Interpreter Class Diagram](resource:assets/images/interpreter/interpreter.png)
+![مخطط كلاس المفسّر](resource:assets/images/interpreter/interpreter.png)
 
-## Implementation
+## التنفيذ
 
-### Class diagram
+### مخطط الكلاس
 
-The class diagram below shows the implementation of the **Interpreter** design pattern.
+مخطط الكلاس اللي تحت بيوضّح تنفيذ نمط التصميم **المفسّر**.
 
-![Interpreter Implementation Class Diagram](resource:assets/images/interpreter/interpreter_implementation.png)
+![مخطط تنفيذ كلاس المفسّر](resource:assets/images/interpreter/interpreter_implementation.png)
 
-`IExpression` defines a common interface for both terminal and nonterminal expressions which implement the `interpret()` method:
+`IExpression` بيعرّف واجهة مشتركة للتعابير الطرفية وغير الطرفية اللي بتنفّذ ميثود `interpret()`:
 
-- `Number` - a terminal expression for numbers;
-- `Multiply` - a nonterminal expression of the multiplication operation;
-- `Subtract` - a nonterminal expression of the subtraction operation;
-- `Add` - a nonterminal expression of the addition operation.
+- `Number` - تعبير طرفي للأرقام؛
+- `Multiply` - تعبير غير طرفي لعملية الضرب؛
+- `Subtract` - تعبير غير طرفي لعملية الطرح؛
+- `Add` - تعبير غير طرفي لعملية الجمع.
 
-All of the nonterminal expressions contain left and right expressions of type `IExpression` which are used in the `interpret()` method to calculate the result of the operation.
+كل التعابير غير الطرفية فيها تعابير يسار ويمين من نوع `IExpression`، وبتتستخدم في ميثود `interpret()` عشان تحسب نتيجة العملية.
 
-`ExpressionContext` class contains the solution steps of the postfix expression and is used by the `ExpressionSection` widget to retrieve those steps and the `IExpression` interface implementing classes to add a specific solution step to the context.
+كلاس `ExpressionContext` فيه خطوات حل التعبير اللاحق (postfix)، وويدجت `ExpressionSection` بتستخدمه عشان تجيب الخطوات دي، والكلاسات اللي بتنفّذ واجهة `IExpression` بتستخدمه عشان تضيف خطوة حل معيّنة للسياق.
 
-`ExpressionSection` uses the `ExpressionHelpers` class to build the expression tree of the postfix expression and the `ExpressionContext` to retrieve the solution steps of the specific postfix expression.
+`ExpressionSection` بتستخدم كلاس `ExpressionHelpers` عشان تبني شجرة التعبير للتعبير اللاحق، وتستخدم `ExpressionContext` عشان تجيب خطوات حل التعبير اللاحق المحدد.
 
 ### IExpression
 
-An interface that defines the `interpret()` method to be implemented by the terminal and nonterminal expression classes.
+واجهة بتعرّف ميثود `interpret()` اللي لازم كلاسات التعابير الطرفية وغير الطرفية تنفّذها.
 
 ```
 abstract interface class IExpression {
@@ -35,7 +35,7 @@ abstract interface class IExpression {
 
 ### ExpressionContext
 
-A class to define the context which stores the solution steps of the postfix expression and is used by the `Client` and classes implementing the `IExpression` interface.
+كلاس بيعرّف السياق اللي بيخزّن خطوات حل التعبير اللاحق، والعميل والكلاسات اللي بتنفّذ واجهة `IExpression` بيستخدموه.
 
 ```dart
 class ExpressionContext {
@@ -54,7 +54,7 @@ class ExpressionContext {
 
 ### ExpressionHelpers
 
-A helper class which is used by the `Client` to build the expression tree from the provided postfix expression input.
+كلاس مساعد بيستخدمه العميل عشان يبني شجرة التعبير من إدخال التعبير اللاحق المُعطى.
 
 ```dart
 class ExpressionHelpers {
@@ -103,7 +103,7 @@ class ExpressionHelpers {
 
 ### Number
 
-A terminal expression class to define the number in postfix expression.
+كلاس تعبير طرفي بيعرّف الرقم في التعبير اللاحق.
 
 ```dart
 class Number implements IExpression {
@@ -116,9 +116,9 @@ class Number implements IExpression {
 }
 ```
 
-### Nonterminal expressions
+### التعابير غير الطرفية
 
-- `Add` - defines the addition operation and adds the addition solution step to the `ExpressionContext`. The result of this operation - left and right expressions' sum.
+- `Add` - بيعرّف عملية الجمع وبيضيف خطوة حل الجمع لـ`ExpressionContext`. نتيجة العملية دي هي مجموع التعبيرين الأيسر والأيمن.
 
 ```dart
 class Add implements IExpression {
@@ -140,7 +140,7 @@ class Add implements IExpression {
 }
 ```
 
-- `Subtract` - defines the subtraction operation and adds the subtraction solution step to the `ExpressionContext`. The result of this operation - left and right expressions' difference.
+- `Subtract` - بيعرّف عملية الطرح وبيضيف خطوة حل الطرح لـ`ExpressionContext`. النتيجة هي الفرق بين التعبيرين الأيسر والأيمن.
 
 ```dart
 class Subtract implements IExpression {
@@ -162,7 +162,7 @@ class Subtract implements IExpression {
 }
 ```
 
-- `Multiply` - defines the multiplication operation and adds the multiplication solution step to the `ExpressionContext`. The result of this operation - left and right expressions' product.
+- `Multiply` - بيعرّف عملية الضرب وبيضيف خطوة حل الضرب لـ`ExpressionContext`. النتيجة هي حاصل ضرب التعبيرين الأيسر والأيمن.
 
 ```dart
 class Multiply implements IExpression {
@@ -184,9 +184,9 @@ class Multiply implements IExpression {
 }
 ```
 
-### Example
+### مثال
 
-- `InterpreterExample` widget contains the list of postfix expressions. For each expression in the `_postfixExpressions` list, an `ExpressionSection` widget is created and a specific postfix expression is passed to it using the constructor.
+- ويدجت `InterpreterExample` فيه قائمة بالتعابير اللاحقة. لكل تعبير في القائمة `_postfixExpressions`، ويدجت `ExpressionSection` اتعمل وتمرّله نسخة التعبير اللاحق المحددة عن طريق الكونستراكتور.
 
 ```dart
 class InterpreterExample extends StatefulWidget {
@@ -225,7 +225,7 @@ class _InterpreterExampleState extends State<InterpreterExample> {
 }
 ```
 
-- `ExpressionSection` uses the provided `postfixExpression` and builds its expression tree using the `ExpressionHelpers` class on the 'Solve' button click. The `buildExpressionTree()` method returns a single nonterminal expression of type `IExpression` which is used to calculate the final result of the provided postfix expression. The widget/method itself does not care about the specific implementation of the nonterminal expression, it only calls the `interpret()` method on the expression to get the final result. Also, a list of solution steps to get the final result are retrieved from the `ExpressionContext` using the `getSolutionSteps()` method and presented in the UI.
+- `ExpressionSection` بتستخدم `postfixExpression` المُعطى وتبني شجرة التعبير باستخدام كلاس `ExpressionHelpers` لما نضغط زر 'Solve'. ميثود `buildExpressionTree()` بترجّع تعبير غير طرفي واحد من نوع `IExpression`، وبتتستخدم عشان تحسب النتيجة النهائية للتعبير اللاحق المُعطى. الويدجت/الميثود نفسها مش مهمّها التنفيذ المحدد للتعبير غير الطرفي، بس بتستدعي ميثود `interpret()` على التعبير عشان تجيب النتيجة النهائية. كمان قائمة خطوات الحل عشان نوصل للنتيجة النهائية بتتجيب من `ExpressionContext` باستخدام ميثود `getSolutionSteps()` وتتعرض في الـ UI.
 
 ```dart
 class ExpressionSection extends StatefulWidget {

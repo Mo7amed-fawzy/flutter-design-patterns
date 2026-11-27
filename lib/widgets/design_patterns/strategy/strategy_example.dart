@@ -47,7 +47,7 @@ class _StrategyExampleState extends State<StrategyExample> {
             Column(
               children: <Widget>[
                 if (_order.items.isEmpty)
-                  Text('Your order is empty', style: Theme.of(context).textTheme.titleLarge)
+                  Text('طلبك فاضي', style: Theme.of(context).textTheme.titleLarge)
                 else
                   OrderItemsTable(orderItems: _order.items),
                 const SizedBox(height: LayoutConstants.spaceM),

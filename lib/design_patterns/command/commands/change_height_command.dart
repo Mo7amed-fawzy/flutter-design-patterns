@@ -10,7 +10,7 @@ class ChangeHeightCommand implements Command {
   Shape shape;
 
   @override
-  String getTitle() => 'Change height';
+  String getTitle() => 'غيّر الارتفاع';
 
   @override
   void execute() => shape.height = random.integer(150, min: 50).toDouble();

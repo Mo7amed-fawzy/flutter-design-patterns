@@ -8,7 +8,7 @@ final class ExampleState extends ExampleStateBase {
   }
 
   ExampleState._internal() {
-    initialText = "A new 'ExampleState' instance has been created.";
+    initialText = "اتعملت نسخة جديدة من 'ExampleState'.";
     stateText = initialText;
   }
 }

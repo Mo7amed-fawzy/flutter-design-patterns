@@ -2,7 +2,7 @@ import '../../ingredient.dart';
 
 class RegularBun extends Ingredient {
   RegularBun() {
-    name = 'Regular Bun';
-    allergens = ['Wheat'];
+    name = 'خبز عادي';
+    allergens = ['قمح'];
   }
 }

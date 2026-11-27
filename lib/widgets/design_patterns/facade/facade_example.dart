@@ -25,7 +25,7 @@ class _FacadeExampleState extends State<FacadeExample> {
 
   void _changeHomeCinemaMode(bool activated) {
     if (activated) {
-      _smartHomeFacade.startMovie(_smartHomeState, 'Movie title');
+      _smartHomeFacade.startMovie(_smartHomeState, 'عنوان الفيلم');
     } else {
       _smartHomeFacade.stopMovie(_smartHomeState);
     }
@@ -62,17 +62,17 @@ class _FacadeExampleState extends State<FacadeExample> {
         child: Column(
           children: <Widget>[
             ModeSwitcher(
-              title: 'Home cinema mode',
+              title: 'وضع السينما المنزلية',
               activated: _homeCinemaModeOn,
               onChanged: !_isAnyModeOn || _homeCinemaModeOn ? _changeHomeCinemaMode : null,
             ),
             ModeSwitcher(
-              title: 'Gaming mode',
+              title: 'وضع الألعاب',
               activated: _gamingModeOn,
               onChanged: !_isAnyModeOn || _gamingModeOn ? _changeGamingMode : null,
             ),
             ModeSwitcher(
-              title: 'Streaming mode',
+              title: 'وضع البث',
               activated: _streamingModeOn,
               onChanged: !_isAnyModeOn || _streamingModeOn ? _changeStreamingMode : null,
             ),
