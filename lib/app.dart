@@ -12,7 +12,7 @@ class App extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'أنماط التصميم — النسخة المصرية',
+      title: 'design patterns',
       routerConfig: router,
       theme: lightTheme,
       debugShowCheckedModeBanner: false,

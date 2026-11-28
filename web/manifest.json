@@ -1,6 +1,6 @@
 {
-  "name": "أنماط التصميم — النسخة المصرية",
-  "short_name": "أنماط التصميم",
+  "name": "design patterns",
+  "short_name": "design patterns",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#EEF2FF",

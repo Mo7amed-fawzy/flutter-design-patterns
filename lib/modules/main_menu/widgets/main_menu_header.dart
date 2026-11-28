@@ -25,7 +25,7 @@ class MainMenuHeader extends StatelessWidget {
               children: [
                 Flexible(
                   child: Text(
-                    'أنماط التصميم',
+                    'design patterns',
                     style: Theme.of(context).textTheme.headlineMedium,
                     overflow: TextOverflow.ellipsis,
                   ),
